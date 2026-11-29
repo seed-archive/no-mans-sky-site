@@ -21,6 +21,8 @@
       "usedIn": "Used in",
       "more": "and {count} more",
       "home": "All its recipes",
+      "showMade": "Show these recipes",
+      "showUsed": "Show recipes with it",
       "close": "Close",
       "have": "Slot {number}",
       "want": "What you want to make",
