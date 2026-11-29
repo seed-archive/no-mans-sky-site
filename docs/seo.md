@@ -184,7 +184,7 @@ modules, ship types, frigates' boosts, space stations' other merchants).
   Gauntlet, `#every-exosuit-module`).
 - **An item's home** (the coordinator, 2026-11-30; the portal's `docs/crafting.md`, Pages). The section has no item
   database, so an item's home is the recipe page of the station that makes it the most ways, the refiner first, then
-  the Nutrient Processor, then crafting by hand on a tie: `/tools/<group>/<station>-recipes?result=<id>` opens that
+  the Nutrient Processor, then crafting by hand on a tie: `/tools/<group>/<station>-recipes?want=<id>` opens that
   page with the search on the item's recipes (`homePath` in `lib/crafting.ts`). An item no recipe makes has no home and its card no
   link. Every card and every item of a guide's recipe tree leads there; the query never changes the page's canonical.
 - **The prefix and the anchors here.** `withBase` in `lib/archive/content.ts` prefixes the links and pictures of the
