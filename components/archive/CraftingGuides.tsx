@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { FormattedMessage } from "react-intl";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -8,16 +8,22 @@ import Card from "@mui/material/Card";
 import Collapse from "@mui/material/Collapse";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { RecipeTree } from "@seed-archive/ui/crafting";
-import { SLOT_TILE, SlotTile } from "@seed-archive/ui/slot-tile";
+import {
+  RecipeTree,
+  TreeDrawing,
+  type Book,
+  type Sheet,
+  type TreeNode as SharedNode,
+} from "@seed-archive/ui/crafting";
 
 import { useBook } from "@/components/archive/RecipeBook";
 import { FULL_DEPTH, SHEETS, choose } from "@/lib/crafting";
 import type { ItemPart } from "@/lib/archive/statistics-format";
 import { BASE_PATH } from "@/lib/site";
 
-// The recipe trees of the Crafting guides: a dish with its whole recipe, drawn
-// by the shared `RecipeTree`, and the refiner loops, drawn here.
+// The recipe trees of the Crafting guides, drawn by the shared components: a
+// dish with its whole recipe (`RecipeTree`), and the refiner loops
+// (`TreeDrawing`), which the generator builds itself.
 
 // One dish of a guide: its id, its name, and what it raises.
 export type DishCard = { id: string; name: string; caption: string };
@@ -57,8 +63,8 @@ export function DishList(props: { dishes: DishCard[]; note: string }) {
 }
 
 // A loop as the generator writes it: what a round makes on top, what it takes
-// under it, down to the start that comes back. The shared tree cuts a loop where
-// an item comes again, so a loop keeps this drawing of its own.
+// under it, down to the start that comes back. The shared `tree` cuts a loop
+// where an item comes again, so the generator builds it and the page draws it.
 export type TreeNode = { item: ItemPart; parts: TreeNode[] };
 
 export type LoopVariant = {
@@ -71,115 +77,39 @@ export type LoopVariant = {
 // `path`: the circle in words, the start first and last.
 export type LoopGroup = { path: string; variants: LoopVariant[] };
 
-type Sprite = { src: string; columns: number };
+// The loop's sheet, as the book names it.
+const LOOP_SHEET = "loop";
 
-// The room a slot takes with its name over it: our own choice, a little wider
-// than the slot so a name of two words fits on one line in a small font.
-const NODE_WIDTH = SLOT_TILE + 44;
-// The length of each stroke of the bracket lines.
-const STEM = 12;
-
-const LINE = "1px solid";
-
-function Slot(props: { part: ItemPart; sprite: Sprite }) {
-  const [name, amount, tile] = props.part;
-  return (
-    <Stack spacing={0.5} sx={{ alignItems: "center", width: NODE_WIDTH }}>
-      <Typography
-        variant="caption"
-        noWrap
-        title={name}
-        sx={{ maxWidth: NODE_WIDTH, lineHeight: 1.2 }}
-      >
-        {name}
-      </Typography>
-      <Box sx={{ position: "relative" }}>
-        <SlotTile tile={tile} sprite={props.sprite} basePath={BASE_PATH} />
-        {amount > 0 ? (
-          <Typography
-            variant="caption"
-            sx={{
-              position: "absolute",
-              right: 4,
-              bottom: 2,
-              color: "#fff",
-              fontWeight: 600,
-              textShadow: "0 0 3px #000, 0 0 2px #000",
-            }}
-          >
-            {amount.toLocaleString("en")}
-          </Typography>
-        ) : null}
-      </Box>
-    </Stack>
-  );
+// A loop as the shared drawing takes it: each item named by its name, in a book
+// of its own that holds the names and pictures; a count of 0 prints none.
+function sharedLoop(root: TreeNode): { node: SharedNode; book: Book } {
+  const items: Book["items"] = {};
+  const convert = (node: TreeNode): SharedNode => {
+    const [name, amount, tile] = node.item;
+    items[name] ??= {
+      name,
+      ...(tile === null ? {} : { icon: { sheet: LOOP_SHEET, tile } }),
+    };
+    return {
+      item: name,
+      amount: { n: amount > 0 ? amount : null },
+      parts: node.parts.map(convert),
+      byproducts: [],
+    };
+  };
+  const node = convert(root);
+  return { node, book: { recipes: [], items } };
 }
 
-function Node(props: { node: TreeNode; sprite: Sprite }) {
-  const { node } = props;
+function LoopTree(props: { tree: TreeNode; sprite: Sheet }) {
+  const { node, book } = sharedLoop(props.tree);
   return (
-    <Stack sx={{ alignItems: "center" }}>
-      <Slot part={node.item} sprite={props.sprite} />
-      {node.parts.length ? (
-        <>
-          <Box
-            sx={{ height: STEM, borderLeft: LINE, borderColor: "divider" }}
-          />
-          <Stack direction="row">
-            {node.parts.map((part, at) => (
-              <Box
-                key={at}
-                sx={{
-                  position: "relative",
-                  pt: `${STEM}px`,
-                  px: 0.5,
-                  // The bracket: a stroke across to the next part, and one down.
-                  "&::before": {
-                    content: '""',
-                    position: "absolute",
-                    top: 0,
-                    left: at === 0 ? "50%" : 0,
-                    right: at === node.parts.length - 1 ? "50%" : 0,
-                    borderTop: node.parts.length > 1 ? LINE : "none",
-                    borderColor: "divider",
-                  },
-                  "&::after": {
-                    content: '""',
-                    position: "absolute",
-                    top: 0,
-                    left: "50%",
-                    height: STEM,
-                    borderLeft: LINE,
-                    borderColor: "divider",
-                  },
-                }}
-              >
-                <Node node={part} sprite={props.sprite} />
-              </Box>
-            ))}
-          </Stack>
-        </>
-      ) : null}
-    </Stack>
-  );
-}
-
-// A tree wider than its card scrolls inside it, opened at the middle so the item
-// on top is in view.
-function LoopTree(props: { tree: TreeNode; sprite: Sprite }) {
-  const frame = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const box = frame.current;
-    if (box) {
-      box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
-    }
-  }, []);
-  return (
-    <Box ref={frame} sx={{ overflowX: "auto", py: 1 }}>
-      <Box sx={{ width: "max-content", mx: "auto" }}>
-        <Node node={props.tree} sprite={props.sprite} />
-      </Box>
-    </Box>
+    <TreeDrawing
+      book={book}
+      sheets={{ [LOOP_SHEET]: props.sprite }}
+      basePath={BASE_PATH}
+      node={node}
+    />
   );
 }
 
@@ -202,7 +132,7 @@ function Gain(props: { variant: LoopVariant }) {
 // One circle of refiner recipes, titled by what it makes: its best variant
 // drawn, the others behind a button at the bottom right, each with its own tree
 // and gain.
-function LoopCard(props: { group: LoopGroup; sprite: Sprite }) {
+function LoopCard(props: { group: LoopGroup; sprite: Sheet }) {
   const [open, setOpen] = useState(false);
   const [best, ...others] = props.group.variants;
   return (
@@ -247,7 +177,7 @@ function LoopCard(props: { group: LoopGroup; sprite: Sprite }) {
 
 export function LoopList(props: {
   groups: LoopGroup[];
-  sprite: Sprite;
+  sprite: Sheet;
   note: string;
 }) {
   return (

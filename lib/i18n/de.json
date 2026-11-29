@@ -21,6 +21,8 @@
       "usedIn": "Verwendet in",
       "more": "und {count} weitere",
       "home": "Alle seine Rezepte",
+      "showMade": "Diese Rezepte anzeigen",
+      "showUsed": "Rezepte damit anzeigen",
       "close": "Schließen",
       "have": "Platz {number}",
       "want": "Was du herstellen möchtest",

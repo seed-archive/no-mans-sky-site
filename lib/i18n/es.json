@@ -21,6 +21,8 @@
       "usedIn": "Se usa en",
       "more": "y {count} más",
       "home": "Todas sus fórmulas",
+      "showMade": "Mostrar estas fórmulas",
+      "showUsed": "Mostrar fórmulas con él",
       "close": "Cerrar",
       "have": "Espacio {number}",
       "want": "Lo que quieres fabricar",

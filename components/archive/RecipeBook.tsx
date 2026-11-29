@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { FormattedMessage, useIntl } from "react-intl";
@@ -10,7 +10,7 @@ import Switch from "@mui/material/Switch";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
-import { ItemCard, RecipeFinder, type Book } from "@seed-archive/ui/crafting";
+import { RecipeFinder, type Book, type Depth } from "@seed-archive/ui/crafting";
 
 import { Article } from "@/components/archive/Article";
 import { useLanguage } from "@/components/providers/LanguageProvider";
@@ -93,41 +93,33 @@ function ItemFacts(props: { id: string }) {
 }
 
 // A dish that raises a scan by +6,000% or more opens its tree whole.
-const initialOf = (id: string) => (STORED[id]?.food?.full ? "full" : "short");
-
-// The card of the item the address asks for (`?result=<id>`, its home), opened
-// with the page.
-function AddressCard(props: { book: Book }) {
-  const { book } = props;
-  const asked = useSearchParams().get("result");
-  const [open, setOpen] = useState(asked && book.items[asked] ? asked : null);
-  return open ? (
-    <ItemCard
-      book={book}
-      sheets={SHEETS}
-      basePath={BASE_PATH}
-      item={open}
-      choose={choose}
-      depth={FULL_DEPTH}
-      initial={initialOf(open)}
-      onOpen={setOpen}
-      onClose={() => setOpen(null)}
-    >
-      <ItemFacts id={open} />
-    </ItemCard>
-  ) : null;
-}
+const initialOf = (id: string): Depth =>
+  STORED[id]?.food?.full ? "full" : "short";
 
 type Filter = { size: number; expeditions: boolean };
 
 // The station's recipes found by what you have and what you want; on the
 // refiner page the refiner picked limits the slots, and the crafts only an
-// expedition teaches wait behind their switch.
-function Finder(props: { station: Station }) {
+// expedition teaches wait behind their switch. `asked`: the item the address
+// asks for (`?result=<id>`, its home), the result the search starts from; an
+// item only an expedition teaches here starts with that switch on.
+function Finder(props: { station: Station; asked: string | null }) {
   const intl = useIntl();
   const book = useBook(props.station);
+  const asked =
+    props.asked &&
+    book.recipes.some((recipe) => recipe.out[0].item === props.asked)
+      ? props.asked
+      : null;
   const { control } = useForm<Filter>({
-    defaultValues: { size: SLOTS, expeditions: false },
+    defaultValues: {
+      size: SLOTS,
+      expeditions:
+        asked !== null &&
+        book.recipes.every(
+          (recipe) => recipe.out[0].item !== asked || recipe.unlock,
+        ),
+    },
   });
   const { size, expeditions } = useWatch({ control }) as Filter;
   const expeditionCount = book.recipes.filter((recipe) => recipe.unlock).length;
@@ -195,20 +187,33 @@ function Finder(props: { station: Station }) {
         slots={size}
         choose={choose}
         depth={FULL_DEPTH}
+        initial={initialOf}
+        values={asked ? { want: asked } : undefined}
         card={(id) => <ItemFacts id={id} />}
       />
-      <Suspense fallback={null}>
-        <AddressCard book={book} />
-      </Suspense>
     </Stack>
   );
+}
+
+// The search with the item the address asks for. The address is read in the
+// browser only, so the page stays static: the server draws the search without
+// it, and the browser draws it again from the address.
+function AskedFinder(props: { station: Station }) {
+  const asked = useSearchParams().get("result");
+  return <Finder station={props.station} asked={asked} />;
 }
 
 export function RecipeBook(props: { html: string; station: Station }) {
   return (
     <Article
       html={props.html}
-      widgets={{ book: () => <Finder station={props.station} /> }}
+      widgets={{
+        book: () => (
+          <Suspense fallback={<Finder station={props.station} asked={null} />}>
+            <AskedFinder station={props.station} />
+          </Suspense>
+        ),
+      }}
     />
   );
 }
