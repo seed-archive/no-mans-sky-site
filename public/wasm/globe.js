@@ -1,4 +1,41 @@
 /**
+ * The game's halo inputs, 24 numbers (`landing::globe::atmosphere`); empty for a body with no globe or no
+ * atmosphere.
+ * @param {string} seed
+ * @returns {Float32Array}
+ */
+export function globeAtmosphere(seed) {
+  const ptr0 = passStringToWasm0(
+    seed,
+    wasm.__wbindgen_malloc,
+    wasm.__wbindgen_realloc,
+  );
+  const len0 = WASM_VECTOR_LEN;
+  const ret = wasm.globeAtmosphere(ptr0, len0);
+  var v2 = getArrayF32FromWasm0(ret[0], ret[1]).slice();
+  wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+  return v2;
+}
+
+/**
+ * The game's cloud shell inputs, 14 numbers (`landing::globe::clouds`); empty for a body with no globe or no air.
+ * @param {string} seed
+ * @returns {Float32Array}
+ */
+export function globeClouds(seed) {
+  const ptr0 = passStringToWasm0(
+    seed,
+    wasm.__wbindgen_malloc,
+    wasm.__wbindgen_realloc,
+  );
+  const len0 = WASM_VECTOR_LEN;
+  const ret = wasm.globeClouds(ptr0, len0);
+  var v2 = getArrayF32FromWasm0(ret[0], ret[1]).slice();
+  wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+  return v2;
+}
+
+/**
  * `size`² palette bytes of `face`, rows going down, the top-left pixel centred at `u0`, `v0`, `step` face units a
  * pixel. `samples` is the most samples a pixel side, 1 to 3, the page's quality switch; 0, or the argument left out,
  * is the full count.
@@ -28,6 +65,23 @@ export function globeFace(seed, face, u0, v0, step, size, samples) {
   var v8 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
   wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
   return v8;
+}
+
+/**
+ * The planet's screen filter (`landing::globe::filter`): its `GcScreenFilters` value, or −1 for a body with no
+ * globe.
+ * @param {string} seed
+ * @returns {number}
+ */
+export function globeFilter(seed) {
+  const ptr0 = passStringToWasm0(
+    seed,
+    wasm.__wbindgen_malloc,
+    wasm.__wbindgen_realloc,
+  );
+  const len0 = WASM_VECTOR_LEN;
+  const ret = wasm.globeFilter(ptr0, len0);
+  return ret;
 }
 
 /**
@@ -82,9 +136,25 @@ function __wbg_get_imports() {
   };
 }
 
+function getArrayF32FromWasm0(ptr, len) {
+  ptr = ptr >>> 0;
+  return getFloat32ArrayMemory0().subarray(ptr / 4, ptr / 4 + len);
+}
+
 function getArrayU8FromWasm0(ptr, len) {
   ptr = ptr >>> 0;
   return getUint8ArrayMemory0().subarray(ptr / 1, ptr / 1 + len);
+}
+
+let cachedFloat32ArrayMemory0 = null;
+function getFloat32ArrayMemory0() {
+  if (
+    cachedFloat32ArrayMemory0 === null ||
+    cachedFloat32ArrayMemory0.byteLength === 0
+  ) {
+    cachedFloat32ArrayMemory0 = new Float32Array(wasm.memory.buffer);
+  }
+  return cachedFloat32ArrayMemory0;
 }
 
 let cachedUint8ArrayMemory0 = null;
@@ -157,6 +227,7 @@ function __wbg_finalize_init(instance, module) {
   wasmInstance = instance;
   wasm = instance.exports;
   wasmModule = module;
+  cachedFloat32ArrayMemory0 = null;
   cachedUint8ArrayMemory0 = null;
   wasm.__wbindgen_start();
   return wasm;

@@ -4,12 +4,13 @@ import type { Kind } from "@/lib/archive/kinds";
 import { recordPath } from "@/lib/archive/paths";
 import type { Database } from "@/lib/db/supabase.types";
 
-// A point the globe marks: a building with its latitude and longitude, and the
-// item found there, which the marker opens.
+// A point the globe marks: a building with its latitude and longitude, its
+// type as the generator names it, and the item found there with its record.
 export type GlobePoint = {
   lat: number;
   lon: number;
-  title: string;
+  building: string;
+  item: { name: string; kind: Kind } | null;
   href: string | null;
 };
 
@@ -70,7 +71,8 @@ export async function readGlobePlanets(
     const point: GlobePoint = {
       lat: building.latitude,
       lon: building.longitude,
-      title: item ? `${item.name} (${asset.name})` : asset.name,
+      building: building.building_type,
+      item: item ? { name: item.name, kind: item.kind as Kind } : null,
       href: item ? recordPath(item.kind as Kind, item.id) : null,
     };
     pointsOf.set(asset.parent_id, [
