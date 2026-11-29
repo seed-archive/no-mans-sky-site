@@ -62,9 +62,10 @@ home). An item no recipe makes has no home.
   `statistics.json`) each as the shared `RecipeTree`, under the same `Crafting` provider: one craft, whole, down to what
   you gather.
 - `LoopList` (`components/archive/LoopList`): the refiner loops, whose trees the generator writes into
-  `statistics.json` (each node `[name, amount, tile]` in the page's language). The shared tree would cut a loop where
-  its first item comes back, so the page draws each written tree with the shared `TreeDrawing`, under a provider of
-  its own whose book names the loop's items and holds no recipes; a count of 0 prints none.
+  `statistics.json` (each node `[name, amount, tile, id]`, the id of the item in `recipes.json`). The shared tree
+  would cut a loop where its first item comes back, so the page draws each written tree with the shared
+  `TreeDrawing`, by the ids, under the same `Crafting` provider: an item's name and picture come from the book, and a
+  click opens its card; a count of 0 prints none. A loop's own heading keeps the name in the page's language; the items in its tree carry the book's names.
 
 ## Messages
 
