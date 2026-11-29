@@ -1,71 +1,54 @@
----
-paths:
-  - "app/**"
-  - "components/**"
-  - "lib/**"
-  - "next.config.ts"
----
+<!-- Shared rule (stacks: site). Maintained outside this repository; local edits are overwritten. -->
 
-# Site code
+# Site code: the shared rules
 
-The stack, the principles, forms, localization and Supabase types follow the archive's `site-code.md`. Here besides:
+What every game's site and the portal share in their code. A site keeps its own specifics (its data helpers, charts,
+paths) in a rule of its own repository.
 
-- This Next.js is newer than most examples: read the guide in `node_modules/next/dist/docs/` before using an API
-  (`01-app/01-getting-started` covers server and client components, data, caching, metadata).
-- Material UI for every control and layout; theme tokens over literal colours.
-- Supabase types (`lib/db/supabase.types.ts`) come from `npm run supabase:generate`, then prettier.
+- The stack: Next.js (App Router), React, Material UI, React Hook Form, react-intl, each used the way its own
+  documentation recommends. KISS, DRY, YAGNI; delete code nothing uses.
+- Name every constant: a number with a meaning gets a name and a comment on where it comes from (a game file, the
+  game's generator, or "our own choice"). Layout numbers are exempt.
+- A page is a server component and static where it can be; `"use client"` goes on the smallest component that needs
+  it. Data is read on the server; a large client library loads lazily where only one page needs it.
+- Every form holds its values in React Hook Form. Plain `useState` is for what is not a form's value.
+- Localization on two levels (2026-11-05): every label, button, table head and short string through react-intl and
+  `lib/i18n/<locale>.json`; every long text through Markdown in `content/<locale>/`. A generator writes message keys,
+  not English words; it may do so at the one function that writes a data file, turning each text into a stable key
+  and its English into a catalogue, with ICU holes and plurals, and a test that fails on a translation older than
+  its English (2026-11-24, No Man's Sky's `statistics.json`). A page is converted when it is next changed, never all
+  at once — except a section being translated (the owner, 2026-11-24: No Man's Sky and Valheim translate every page
+  into `ru`, `es`, `de`; addresses by D20 in the portal's `docs/architecture.md`).
+- Text in several languages (the coordinator, 2026-11-24, from Valheim's way, for every site):
+  - **Plurals.** The word beside a number is chosen by ICU `plural` in the page's language (`one`, `few`, `many`,
+    `other`), never written as "улей(-ья)". Messages are formatted by react-intl, on the server by its `createIntl`.
+  - **Numbers in Markdown.** A guide marks only the expression that needs it, `{{bees, plural, one {# улей} …}}`,
+    and the site formats that expression alone with `intl-messageformat` in the page's language. The whole text
+    never goes through ICU, since its braces and apostrophes are ICU syntax.
+  - **Lists** are joined by `intl.formatList`, never by a typed ", " or " and ".
+  - **One sentence, one message**, with `<link>` and `<b>` as tags inside it. No sentence is assembled from pieces,
+    and nothing changes a message's case to set it mid-sentence.
+  - **The game's names** come from the game's own tables by the game's key: one English word can have two
+    translations in a game's tables. A site may look a name up in a table keyed by its English text only when that
+    table was built by key (each translation from the same game key as its English) and leaves out every English
+    string the game translates two ways; those stay English or are settled by hand.
+- **The language offer** ("this page in Russian…") is a Material UI `Snackbar` at the bottom centre over the page,
+  as No Man's Sky's `components/archive/LanguageNotice.tsx` has it, never a bar above the header: every section's
+  anchors are offset by the header's height alone, and a bar above it pushes them off (the owner, 2026-11-28).
+- **Menu levels** (the owner, 2026-11-28): in the header's drawer and menus a level-one heading never reads smaller
+  than its children; the size stays the same or grows upward and the weight falls with depth (700, 600, 400).
+- Supabase types are generated from the local database by the site's documented command, never edited by hand. The
+  remote database is reached only through CI.
 
-## Data
+## Tests
 
-- Paths of guides are built with `guidePath` and `groupPath`, never typed; paths of the Database and the tools with
-  `lib/archive/paths.ts` (`databasePath`, `kindPath`, `recordPath`, `toolGroupPath`, `toolPath`), which also makes
-  the Markdown's short links long (`longArchiveLinks`).
-- Statistics numbers print only through `lib/archive/statistics-format.ts`. A galaxy in a table goes through
-  `GalaxyLink`; a new galaxy on a page needs a line in `lib/archive/galaxies.ts`.
-- Every table of numbers gets a chart, in `lib/archive/statistics-charts.ts`, on the server, from `rawTableOf`, drawn by
-  `ChartBlock` of `@seed-archive/ui/chart` with Chart first and the table kept in the HTML. Charts use `@mui/x-charts`, free version. Colours
-  live in `lib/archive/chart-colors.ts`, one per thing, on every chart. A chart draws counts on one scale, never two
-  shares of different wholes side by side.
-- The code keeps the old names (`statistics.json`, `content/en/statistics/`, `StatisticsScreen`); only what a visitor
-  reads changed.
-- A canvas never reads a weight from alpha: a browser zeroes the colour of a pixel of alpha 0.
+The owner, 2026-11-18, for every JavaScript repository of the archive: the sites, the portal and the packages
+(`map`, `ui`). Generators keep `cargo test` and pytest (`generators.md`).
 
-## Languages
-
-Every page's address names its language, `/no-mans-sky/<en|ru|es|de>/…` (the portal's `docs/architecture.md`, D20,
-2026-11-24). How the code keeps it:
-
-- Every route lives under `app/[lang]`; `lib/i18n/languages.ts` holds the codes and `localPath`.
-- A path in the code is written without a language (`/guides`, `guidePath(…)`). A link goes through
-  `components/archive/LocalLink` (next/link that adds the page's language), a server trail through `Trail`, a router
-  call through `useLocalRouter`, and HTML a helper writes through `localPath`.
-- A page exports `generateMetadata` through `localMetadata(path, …)` (canonical to itself, hreflang to each
-  translation, x-default to English) and starts with `requireTranslation(path)`, which answers 307 to English when
-  the page is not translated.
-- A page counts as translated in a language only once it is listed in `lib/i18n/translations.ts`; that list also
-  feeds hreflang and the sitemap.
-- `indexable(language, path)` (`lib/i18n/indexing.ts`) says whether search engines index a page: the Database
-  (`/database…`) in English only (the owner, 2026-11-24). `localMetadata` makes the others noindex,follow and leaves
-  them out of hreflang; the sitemap leaves them out.
-- An address without a language answers 308 to English: the proxy for every page, `next.config.ts` for the section's
-  root and the old addresses (straight to `/en/`, one hop). A two-letter code the archive does not have answers 404.
-- The browser's language never redirects: `LanguageNotice` offers the page in it, in that language, and keeps the
-  reader's answer in `localStorage` under `LANGUAGE_KEY` of `@seed-archive/ui/language-switcher`
-  (`seed-archive.language`), shared by every section of the domain. The header's `HeaderLanguages` is the package's
-  `LanguageSwitcher` over the page's translations; it writes the same key.
-- Long text is `content/<language>/…`; labels are `lib/i18n/<language>.json`, loaded on the server for the page's
-  language only.
-- The guides' tables and sentences are keys in `statistics.json`; their text is `lib/i18n/statistics/<language>.json`
-  (English written by the generator; part 1 in the other languages), with a file a menu group in
-  `lib/i18n/statistics/<language>/<group>.json` for the later parts (`lib/i18n/catalogue-groups.ts`), read through
-  `lib/i18n/statistics.ts` on the server; the menu's through messages and `useText`.
-- A word beside a number in a guide's Markdown is `{{name, plural, one {# …} other {# …}}}`, formatted alone by
-  `intl-messageformat` in `fillStatistics`.
-- A translated page keeps the English page's heading ids, heading by heading (`readContent`).
-- `npm test` (`test/translations.test.ts`) fails when a language lacks a label of `en.json`, or when a guide listed
-  as translated lacks a key of its catalogue or its Markdown.
-- Numbers print in the page's language: `statistics-format.ts` takes a `NumberStyle` (the locale for `count` and
-  `share` of `@seed-archive/ui` 1.6, and the words of `numbers` in `lib/i18n/<locale>.json`); charts get the locale.
-- One word for one thing: `lib/i18n/glossary.json` names, for each term the game and the interface fix, the form a
-  language uses and the forms it replaced; `test/glossary.test.ts` fails when a replaced form appears in a
-  language's labels, catalogue or Markdown. A translator's new decision of a term is added there.
+- Tests are written in Vitest. He compared it with Jest, Mocha, `node:test` and Playwright: Vitest with Vite is 35
+  packages and 36 MB against Jest with jsdom's 319 and 66 MB, and Playwright is more than the archive needs.
+- Code that needs a DOM runs under jsdom, named at the top of its test file (`// @vitest-environment jsdom`);
+  everything else runs in Node.
+- `vitest` and `jsdom` are pinned exactly in `devDependencies`; `"test": "vitest run"` in `package.json`; no config
+  file unless a repository needs one.
+- In a package, tests live in `test/*.test.ts(x)`, outside `src`, so the build never ships them.

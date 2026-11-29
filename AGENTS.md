@@ -12,7 +12,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 The No Man's Sky section of Seed Archive, live at https://seedarchive.gg/no-mans-sky/ (`basePath` `/no-mans-sky`,
 `lib/site.ts`); the No Man's Sky generator fills its data. How to work and write code here is `.claude/rules/`; how the
-games and the portal fit together is `../.claude/rules/architecture.md`.
+games and the portal fit together is `.claude/rules/architecture.md`.
 
 ## Parts
 
@@ -40,5 +40,6 @@ npm run build
 
 ## Rules
 
-How to work here is `.claude/rules/` (this site's own) and `../.claude/rules/` (the whole archive: editing, working,
-site-code, site-text, docs, architecture).
+How to work here is `.claude/rules/`: the archive's shared rules and this site's own (`repository`, `site-data`,
+`site-voice`), written there by the rules sync from `.agents/config.json` and `.agents/rules/`. A rule of this site is
+changed in `.agents/rules/`, never in `.claude/rules/`.

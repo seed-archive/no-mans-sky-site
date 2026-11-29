@@ -46,7 +46,7 @@ export function toolGroupOf(slug: ToolSlug) {
 }
 
 // The Markdown keeps the short links, `/<kind>/<id>` to the Database and
-// `/tools/<slug>` to a tool (`site-text.md` → Links), so a move needs no edit
+// `/tools/<slug>` to a tool (`site-voice.md` → Links), so a move needs no edit
 // of the text; they are made long here, their section or query kept.
 const SHORT_RECORD = new RegExp(`\\]\\(/(${KINDS.join("|")})(?=[/)#?])`, "g");
 const SHORT_TOOL = /\]\(\/tools\/([a-z0-9-]+)(?=[)#?])/g;
