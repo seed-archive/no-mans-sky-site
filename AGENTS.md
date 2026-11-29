@@ -27,15 +27,27 @@ games and the portal fit together is `.claude/rules/architecture.md`.
 | `docs` | `seo.md`: the semantic core, the link map, the review before a release |
 | `.github/workflows` | `production.yml`: a merge to `main` deploys and migrates production |
 
-## Run
+## Commands
+
+Base branch: `dev`. Every change and pull request goes into `dev`; `main` is the production deploy, merged from `dev`
+by the coordinator on a release.
+
+Checks before a pull request, all of them green:
+
+```bash
+npx tsc --noEmit
+npm run lint
+npm test
+npm run build
+```
+
+Run:
 
 ```bash
 npm run dev                    # the site on localhost:5010/no-mans-sky
 npx supabase start             # the local database, Docker stack supabase_*_no-mans-sky-site
 npx supabase migration up --local
 npm run supabase:generate      # types from the local database
-npm run lint
-npm run build
 ```
 
 ## Rules
