@@ -182,6 +182,11 @@ modules, ship types, frigates' boosts, space stations' other merchants).
   living-ships, organic-frigates; How lucky am I? ↔ multitool-classes, multitool-stats, staffs, figures, ship-stats,
   ship-upgrades, ship-figures, best-multitools, best-interceptors; Interceptor prices ↔ interceptors, farming; farming ↔ exosuit-modules (the Haz-Mat
   Gauntlet, `#every-exosuit-module`).
+- **An item's home** (the coordinator, 2026-11-30; the portal's `docs/crafting.md`, Pages). The section has no item
+  database, so an item's home is the recipe page of the station that makes it the most ways, the refiner first, then
+  the Nutrient Processor, then crafting by hand on a tie: `/tools/<group>/<station>-recipes?result=<id>` opens that
+  page with the item's card (`homePath` in `lib/crafting.ts`). An item no recipe makes has no home and its card no
+  link. Every card and every item of a guide's recipe tree leads there; the query never changes the page's canonical.
 - **The prefix and the anchors here.** `withBase` in `lib/archive/content.ts` prefixes the links and pictures of the
   Markdown, `BASE_PATH` the sprites, renders, galaxy pictures, placeholders, and the builders' folders; `anchorHeadings`
   in the same file gives every `h2` to `h4` its id.

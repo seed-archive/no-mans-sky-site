@@ -14,7 +14,7 @@ import {
   GalaxyLink,
 } from "@/components/archive/Article";
 import { SentinelMeme } from "@/components/archive/SentinelMeme";
-import { DishList, LoopList } from "@/components/archive/RecipeTree";
+import { DishList, LoopList } from "@/components/archive/CraftingGuides";
 import {
   DreadnoughtCannons,
   DreadnoughtEngines,

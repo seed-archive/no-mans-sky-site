@@ -1,7 +1,6 @@
 import { RecipeBook } from "@/components/archive/RecipeBook";
 import { Trail } from "@/components/archive/Trail";
 import { readContent } from "@/lib/archive/content";
-import { bookOf } from "@/lib/archive/recipes";
 import { toolPath } from "@/lib/archive/paths";
 import { toolTrail } from "@/lib/archive/trails";
 import { messageMetadata, requireTranslation } from "@/lib/i18n/page";
@@ -20,7 +19,7 @@ export default async function CraftingRecipesPage() {
       <Trail steps={toolTrail(language, SLUG)} />
       <RecipeBook
         html={await readContent("crafting-recipes")}
-        book={bookOf("crafting")}
+        station="crafting"
       />
     </>
   );
