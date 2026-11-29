@@ -16,23 +16,20 @@ import messagesEs from "@/lib/i18n/es.json";
 import messagesRu from "@/lib/i18n/ru.json";
 import type { Language } from "@/lib/i18n/languages";
 import { catalogueOf, resolved } from "@/lib/i18n/statistics";
-import type { DishCard, LoopGroup } from "@/components/archive/RecipeTree";
-import { dishTrees } from "@/lib/archive/recipe-tree";
-import recipes from "@/lib/archive/recipes.json";
-import type { Stored } from "@/lib/archive/recipes";
+import type { DishCard, LoopGroup } from "@/components/archive/CraftingGuides";
+import { STORED } from "@/lib/crafting";
 
-// Each dish named by a table, with its whole recipe and what it raises.
+// Each dish named by a table, with what it raises; the page draws its whole
+// recipe from the book.
 function dishCards(ids: string[]): DishCard[] {
-  const items = recipes.items as Record<string, Stored>;
   return ids.flatMap((id) => {
-    const trees = dishTrees(id);
-    const item = items[id];
-    return trees && item
+    const item = STORED[id];
+    return item
       ? [
           {
+            id,
             name: item.name,
             caption: item.food ? `${item.food.stat} ${item.food.bonus}` : "",
-            ...trees,
           },
         ]
       : [];
@@ -56,7 +53,7 @@ export type StatTable = {
   sprite?: { src: string; columns: number };
   // Columns that hold items, each with its own picture (`RawTable.items`).
   items?: (ItemPart[] | null)[][];
-  // Refiner loops drawn as recipe trees, one group a circle (`components/archive/RecipeTree`).
+  // Refiner loops drawn as recipe trees, one group a circle (`components/archive/CraftingGuides`).
   trees?: LoopGroup[];
   // Dishes drawn with their whole recipe, built here from `recipes.json`.
   dishes?: DishCard[];
