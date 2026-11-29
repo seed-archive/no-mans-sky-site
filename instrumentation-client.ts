@@ -7,7 +7,7 @@ import {
 } from "@sentry/nextjs";
 
 // Sentry runs on the production deploy alone, never locally or on a preview (the
-// owner, 2026-11-15; ../.claude/rules/architecture.md, "Sentry: production only").
+// owner, 2026-11-15; .claude/rules/architecture.md, "Sentry: production only").
 const dsn =
   process.env.NEXT_PUBLIC_VERCEL_ENV === "production"
     ? process.env.NEXT_PUBLIC_SENTRY_DSN

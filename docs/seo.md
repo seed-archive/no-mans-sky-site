@@ -5,7 +5,7 @@ its link map. What every section of Seed Archive shares (the domain and the pref
 header and footer, the link rules, robots, sitemaps, Search Console, redirects, analytics, and the general review before
 a release) is the portal's `docs/seo.md` (`../seed-archive/docs/seo.md`); read it first. The section lives at
 `seedarchive.gg/no-mans-sky/` (`BASE_PATH` in `lib/site.ts`); every path below is under that prefix. The rules of this
-section's text (the one question, words) are `.claude/rules/site-text.md`.
+section's text (the one question, words) are `.claude/rules/site-voice.md`.
 
 ## Sections
 
@@ -86,7 +86,7 @@ redirects of `/guides/exosuit`, `/guides/exocraft`, and every guide under them. 
   where-to-look's 500,000 ly; supercharged-slots' "+3% becomes +28%", "more than triples", "under two times". Game
   constants (stat ranges, slot counts, roll shares, creature-grades' 15%) are left typed until the owner decides whether
   the rule covers them.
-- The one question of `.claude/rules/site-text.md` still reads "how to get the best item"; the owner's wider aim above is
+- The one question of `.claude/rules/site-voice.md` still reads "how to get the best item"; the owner's wider aim above is
   to be carried there when the owner approves the wording.
 
 ## The semantic core
@@ -198,6 +198,6 @@ The shared steps of the portal's `docs/seo.md` first, with `<slug>` = `no-mans-s
 
 1. Check each changed page against its row in the core below: the primary query in the title, the lead, and the
    description.
-2. Check the text rules of `.claude/rules/site-text.md`: the forbidden words, sample sizes, places on guides, and that
+2. Check the text rules of `.claude/rules/site-voice.md`: the forbidden words, sample sizes, places on guides, and that
    every claim is proven.
 3. Add a page's row to the core when a page is added, and its links to the link map.
