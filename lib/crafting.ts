@@ -1,10 +1,4 @@
-import type {
-  Book,
-  Choose,
-  Item,
-  Recipe,
-  Sheet,
-} from "@seed-archive/ui/crafting";
+import type { Book, Item, Recipe, Sheet } from "@seed-archive/ui/crafting";
 
 import recipes from "@/lib/archive/recipes.json";
 import { toolPath } from "@/lib/archive/paths";
@@ -28,13 +22,11 @@ type Part = [string, number];
 // blueprint, null for every other recipe.
 type RecipeRow = [string, number, Part[], number, number | null];
 
-// `full`: the dish's recipe opens whole, down to what you gather (a scan bonus of
-// +6,000% or more, as the No Man's Sky generator marks it).
+// A dish's bonus in the Nutrient Ingestor, and how long one unit lasts.
 export type Food = {
   stat: string;
   bonus: string;
   seconds: number;
-  full: boolean;
 };
 
 // `substance`: gathered, not made, so a whole recipe tree stops at it; `tile`:
@@ -62,10 +54,6 @@ const SHEET = "items";
 export const SHEETS: Record<string, Sheet> = {
   [SHEET]: { src: "/recipes/items.webp", columns: 16 },
 };
-
-// How deep a full tree goes before it stops: our own choice, deeper than any
-// chain the game's tables need for a dish.
-export const FULL_DEPTH = 6;
 
 // The station of a recipe as the book names it: a refiner by the smallest that
 // fits it, the Portable for one ingredient, the Medium for two, the Large for three.
@@ -97,11 +85,15 @@ function recipeOf(station: Station, row: RecipeRow): Recipe {
   };
 }
 
+// Every recipe, the stations in turn, and those a player can learn now before
+// those only an expedition teaches: a tree takes an item's first recipe.
 const WAYS: Way[] = STATIONS.flatMap((station) =>
   (recipes[station] as RecipeRow[]).map((row) => ({
     station,
     recipe: recipeOf(station, row),
   })),
+).sort(
+  (a, b) => Number(Boolean(a.recipe.unlock)) - Number(Boolean(b.recipe.unlock)),
 );
 
 // The home of an item, the one page that states its recipes (the site's
@@ -119,23 +111,26 @@ function homeOf(id: string): Station | undefined {
   return most ? STATIONS[counts.indexOf(most)] : undefined;
 }
 
-// The address of an item's home: its station's page, with the item as the
-// result asked for.
-export function homePath(id: string) {
+// The address of an item's home: its station's page, the search on the item.
+function homePath(id: string) {
   const station = homeOf(id);
   return station
-    ? `${toolPath(SLUGS[station])}?result=${encodeURIComponent(id)}`
+    ? `${toolPath(SLUGS[station])}?want=${encodeURIComponent(id)}`
     : undefined;
 }
 
-// The book of every recipe of the three pages, or of one station's; its items
-// are every item, so a tree crosses the stations. `href` turns a path of this
-// section into the full address in the page's language.
-export function bookOf(
-  labels: Labels,
-  href: (path: string) => string,
-  station?: Station,
-): Book {
+// The recipes one station's page lists.
+export function stationRecipes(book: Book, station: Station): Recipe[] {
+  const ways = new Set(
+    WAYS.filter((way) => way.station === station).map((way) => way.recipe),
+  );
+  return book.recipes.filter((recipe) => ways.has(recipe));
+}
+
+// The book of every recipe of the three pages: a tree and a card cross the
+// stations. `href` turns a path of this section into the full address in the
+// page's language.
+export function bookOf(labels: Labels, href: (path: string) => string): Book {
   const items: Record<string, Item> = {};
   for (const [id, stored] of Object.entries(STORED)) {
     const home = homePath(id);
@@ -158,69 +153,5 @@ export function bookOf(
       };
     }
   }
-  return {
-    recipes: WAYS.filter((way) => !station || way.station === station).map(
-      (way) => way.recipe,
-    ),
-    items,
-  };
+  return { recipes: WAYS.map((way) => way.recipe), items };
 }
-
-// Every recipe a player can learn now, by what it makes: an expedition's crafts
-// are left out of a tree's lower steps, since a player outside it cannot make them.
-const LEARNABLE = new Map<string, Recipe[]>();
-for (const { recipe } of WAYS) {
-  if (!recipe.unlock) {
-    const id = recipe.out[0].item;
-    LEARNABLE.set(id, [...(LEARNABLE.get(id) ?? []), recipe]);
-  }
-}
-
-const valueOf = (id: string) => STORED[id]?.value ?? 0;
-
-// What one of the product of `recipe` costs at base value, each ingredient made
-// the cheapest way below `path`.
-function recipeCost(recipe: Recipe, path: string[]): number {
-  const [{ n }] = recipe.out;
-  return (
-    recipe.in.reduce(
-      (sum, { any: [part] }) =>
-        sum + (part.n ?? 0) * cheapest(part.item, path).cost,
-      0,
-    ) / (n ?? 1)
-  );
-}
-
-// What one of `id` costs at base value made the cheapest way, and that way: a
-// substance is gathered, so it stays a leaf, and a product is made only when its
-// ingredients cost less than the product itself.
-function cheapest(id: string, path: string[]): { cost: number; way?: Recipe } {
-  let best: { cost: number; way?: Recipe } = { cost: valueOf(id) };
-  if (STORED[id]?.substance || path.length >= FULL_DEPTH || path.includes(id)) {
-    return best;
-  }
-  for (const recipe of LEARNABLE.get(id) ?? []) {
-    const cost = recipeCost(recipe, [...path, id]);
-    if (cost < best.cost) {
-      best = { cost, way: recipe };
-    }
-  }
-  return best;
-}
-
-// Which recipe makes an item in a tree (the shared `Choose`): on top the
-// cheapest of the recipes the page offers for it, below it the cheapest a player
-// can learn, or none where gathering it costs less.
-export const choose: Choose = (item, offered, path) => {
-  if (!path.length) {
-    let best: { cost: number; recipe?: Recipe } = { cost: Infinity };
-    for (const recipe of offered) {
-      const cost = recipeCost(recipe, [item]);
-      if (cost < best.cost) {
-        best = { cost, recipe };
-      }
-    }
-    return best.recipe;
-  }
-  return cheapest(item, path).way;
-};

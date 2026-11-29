@@ -16,7 +16,8 @@ import messagesEs from "@/lib/i18n/es.json";
 import messagesRu from "@/lib/i18n/ru.json";
 import type { Language } from "@/lib/i18n/languages";
 import { catalogueOf, resolved } from "@/lib/i18n/statistics";
-import type { DishCard, LoopGroup } from "@/components/archive/CraftingGuides";
+import type { DishCard } from "@/components/archive/DishList";
+import type { LoopGroup } from "@/components/archive/LoopList";
 import { STORED } from "@/lib/crafting";
 
 // Each dish named by a table, with what it raises; the page draws its whole
@@ -53,7 +54,7 @@ export type StatTable = {
   sprite?: { src: string; columns: number };
   // Columns that hold items, each with its own picture (`RawTable.items`).
   items?: (ItemPart[] | null)[][];
-  // Refiner loops drawn as recipe trees, one group a circle (`components/archive/CraftingGuides`).
+  // Refiner loops drawn as recipe trees, one group a circle (`components/archive/LoopList`).
   trees?: LoopGroup[];
   // Dishes drawn with their whole recipe, built here from `recipes.json`.
   dishes?: DishCard[];
