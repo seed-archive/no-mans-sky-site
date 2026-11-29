@@ -172,14 +172,8 @@ function widgetsOf(
         if (table.dishes) {
           return <DishList dishes={table.dishes} note={table.note} />;
         }
-        if (table.trees && table.sprite) {
-          return (
-            <LoopList
-              groups={table.trees}
-              sprite={table.sprite}
-              note={table.note}
-            />
-          );
+        if (table.trees) {
+          return <LoopList groups={table.trees} note={table.note} />;
         }
         return spec ? (
           <Stack spacing={0.75}>

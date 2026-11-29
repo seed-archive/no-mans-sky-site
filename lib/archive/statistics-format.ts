@@ -27,8 +27,9 @@ export type Cell = Value | number | null;
 
 export type ColumnKind = Kind | "text" | "mixed";
 
-// One item of a table cell: its name, how many (0 prints no count), and its tile.
-export type ItemPart = [string, number, number | null];
+// One item of a table cell or a loop: its name, how many (0 prints no count),
+// its tile, and its id in `recipes.json`.
+export type ItemPart = [string, number, number | null, string];
 
 export type RawTable = {
   head: string[];

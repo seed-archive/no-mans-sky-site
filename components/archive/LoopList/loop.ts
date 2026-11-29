@@ -1,4 +1,4 @@
-import type { Book, TreeNode as SharedNode } from "@seed-archive/ui/crafting";
+import type { TreeNode as SharedNode } from "@seed-archive/ui/crafting";
 
 import type { ItemPart } from "@/lib/archive/statistics-format";
 
@@ -17,37 +17,12 @@ export type LoopVariant = {
 // `path`: the circle in words, the start first and last.
 export type LoopGroup = { path: string; variants: LoopVariant[] };
 
-// The loops' sheet, as their book names it.
-export const LOOP_SHEET = "loop";
-
-const each = (node: TreeNode, visit: (node: TreeNode) => void) => {
-  visit(node);
-  node.parts.forEach((part) => each(part, visit));
-};
-
-// The book of a guide's loops: each item named by its name in the page's
-// language, with its picture; no recipes, since a loop is drawn as written.
-export function loopBook(groups: LoopGroup[]): Book {
-  const items: Book["items"] = {};
-  for (const group of groups) {
-    for (const variant of group.variants) {
-      each(variant.tree, ({ item: [name, , tile] }) => {
-        items[name] ??= {
-          name,
-          ...(tile === null ? {} : { icon: { sheet: LOOP_SHEET, tile } }),
-        };
-      });
-    }
-  }
-  return { recipes: [], items };
-}
-
-// A loop as the shared drawing takes it, each item by its name; a count of 0
-// prints none.
+// A loop as the shared drawing takes it, each item by its id in the recipe
+// book, so its name, picture and card come from there; a count of 0 prints none.
 export function sharedLoop(node: TreeNode): SharedNode {
-  const [name, amount] = node.item;
+  const [, amount, , id] = node.item;
   return {
-    item: name,
+    item: id,
     amount: { n: amount > 0 ? amount : null },
     parts: node.parts.map(sharedLoop),
     byproducts: [],
