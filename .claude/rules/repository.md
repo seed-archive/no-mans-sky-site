@@ -1,3 +1,5 @@
+<!-- Repository rule. Source: .agents/rules/repository.md (rendered for every agent); edit the source, not this copy. -->
+
 # Repository, database, release
 
 - Work and commit on `dev`. `main` holds releases: a merge to `main` deploys production

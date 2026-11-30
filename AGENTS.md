@@ -12,7 +12,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 The No Man's Sky section of Seed Archive, live at https://seedarchive.gg/no-mans-sky/ (`basePath` `/no-mans-sky`,
 `lib/site.ts`); the No Man's Sky generator fills its data. How to work and write code here is `.claude/rules/`; how the
-games and the portal fit together is `../.claude/rules/architecture.md`.
+games and the portal fit together is `.claude/rules/architecture.md`.
 
 ## Parts
 
@@ -27,18 +27,31 @@ games and the portal fit together is `../.claude/rules/architecture.md`.
 | `docs` | `seo.md`: the semantic core, the link map, the review before a release |
 | `.github/workflows` | `production.yml`: a merge to `main` deploys and migrates production |
 
-## Run
+## Commands
+
+Base branch: `dev`. Every change and pull request goes into `dev`; `main` is the production deploy, merged from `dev`
+by the coordinator on a release.
+
+Checks before a pull request, all of them green:
+
+```bash
+npx tsc --noEmit
+npm run lint
+npm test
+npm run build
+```
+
+Run:
 
 ```bash
 npm run dev                    # the site on localhost:5010/no-mans-sky
 npx supabase start             # the local database, Docker stack supabase_*_no-mans-sky-site
 npx supabase migration up --local
 npm run supabase:generate      # types from the local database
-npm run lint
-npm run build
 ```
 
 ## Rules
 
-How to work here is `.claude/rules/` (this site's own) and `../.claude/rules/` (the whole archive: editing, working,
-site-code, site-text, docs, architecture).
+How to work here is `.claude/rules/`: the archive's shared rules and this site's own (`repository`, `site-data`,
+`site-voice`), written there by the rules sync from `.agents/config.json` and `.agents/rules/`. A rule of this site is
+changed in `.agents/rules/`, never in `.claude/rules/`.

@@ -9,6 +9,7 @@ import gameEs from "./statistics/game/es.json";
 import gameRu from "./statistics/game/ru.json";
 import ru from "./statistics/ru.json";
 import type { Language } from "./languages";
+import type { RecipeTexts } from "@/lib/crafting";
 
 // The generator writes `statistics.json` and `statistics-menu.json` with a key in
 // place of every text, and the English of each key into `statistics/en.json`
@@ -54,6 +55,35 @@ export function resolved<T>(value: T, catalogue: Catalogue): T {
     ) as T;
   }
   return value;
+}
+
+// The catalogue's prefixes of a recipe item's texts, the item's id after each
+// (written by the No Man's Sky generator from the game's tables).
+const RECIPE_TEXTS = {
+  names: "recipes.",
+  subtitles: "recipe-subtitles.",
+  descriptions: "recipe-descriptions.",
+};
+
+// The texts of one prefix in a catalogue, by item id.
+function byPrefix(catalogue: Catalogue, prefix: string) {
+  return Object.fromEntries(
+    Object.entries(catalogue)
+      .filter(([key]) => key.startsWith(prefix))
+      .map(([key, text]) => [key.slice(prefix.length), text]),
+  );
+}
+
+// The recipe items' names, subtitles and descriptions in a language, by item
+// id, for the recipe book and the item card; a text missing here keeps its
+// English. English has none: `recipes.json` is English already.
+export function recipeTexts(language: Language): RecipeTexts {
+  const catalogue = catalogueOf(language);
+  return {
+    names: byPrefix(catalogue, RECIPE_TEXTS.names),
+    subtitles: byPrefix(catalogue, RECIPE_TEXTS.subtitles),
+    descriptions: byPrefix(catalogue, RECIPE_TEXTS.descriptions),
+  };
 }
 
 // A text of the guides menu (a group's or a guide's title) on the server.

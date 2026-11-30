@@ -9,8 +9,8 @@ import {
   toolGroupPath,
   TOOLS_PATH,
 } from "@/lib/archive/paths";
-import type { ToolGroupSlug, ToolSlug } from "@/lib/archive/tools";
-import { TOOL_GROUPS, TOOLS } from "@/lib/archive/tools";
+import type { ToolSlug } from "@/lib/archive/tools";
+import { TOOLS } from "@/lib/archive/tools";
 import type { TrailStep } from "@/lib/archive/read";
 import type { PageStep } from "@/lib/archive/trail";
 import type { Language } from "@/lib/i18n/languages";
@@ -25,19 +25,17 @@ const home = (language: Language): PageStep => ({
 });
 
 // Home › Database, the start of every Database trail.
-function database(language: Language, linked: boolean): PageStep[] {
-  const name = messageOf(language, "archive.browse");
-  return [home(language), linked ? { name, href: databasePath() } : { name }];
-}
-
-export function databaseTrail(language: Language): PageStep[] {
-  return database(language, false);
+function database(language: Language): PageStep[] {
+  return [
+    home(language),
+    { name: messageOf(language, "archive.browse"), href: databasePath() },
+  ];
 }
 
 // Home › Database › <kind>.
 export function kindTrail(language: Language, kind: Kind): PageStep[] {
   return [
-    ...database(language, true),
+    ...database(language),
     { name: messageOf(language, `kinds.${kind}`) },
   ];
 }
@@ -52,7 +50,7 @@ export function recordTrail(
   hasList: boolean,
 ): PageStep[] {
   return [
-    ...database(language, true),
+    ...database(language),
     ...(hasList
       ? [{ name: messageOf(language, `kinds.${kind}`), href: kindPath(kind) }]
       : []),
@@ -69,15 +67,6 @@ function tools(language: Language): PageStep[] {
     home(language),
     { name: messageOf(language, "archive.tools"), href: TOOLS_PATH },
   ];
-}
-
-// Home › Tools › <group>.
-export function toolGroupTrail(
-  language: Language,
-  group: ToolGroupSlug,
-): PageStep[] {
-  const found = TOOL_GROUPS.find((one) => one.slug === group);
-  return [...tools(language), { name: messageOf(language, found?.id ?? "") }];
 }
 
 // Home › Tools › <group> › <tool>.

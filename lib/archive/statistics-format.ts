@@ -1,6 +1,6 @@
 import { count, roundEven, share, twoFigures } from "@seed-archive/ui/numbers";
 
-import type { LoopGroup } from "@/components/archive/RecipeTree";
+import type { LoopGroup } from "@/components/archive/LoopList";
 
 // How a value of statistics.json prints: the one place a share, a count, or a
 // "one in N" becomes text. The file holds numbers, so tables can be charted and
@@ -27,8 +27,9 @@ export type Cell = Value | number | null;
 
 export type ColumnKind = Kind | "text" | "mixed";
 
-// One item of a table cell: its name, how many (0 prints no count), and its tile.
-export type ItemPart = [string, number, number | null];
+// One item of a table cell or a loop: its name, how many (0 prints no count),
+// its tile, and its id in `recipes.json`.
+export type ItemPart = [string, number, number | null, string];
 
 export type RawTable = {
   head: string[];
@@ -50,9 +51,9 @@ export type RawTable = {
   // Columns that hold items: for each row, each column's items as `[name,
   // amount, tile]`, or null where the column holds plain text or a number.
   items?: (ItemPart[] | null)[][];
-  // Refiner loops drawn as recipe trees, one group a circle (`components/archive/RecipeTree`).
+  // Refiner loops drawn as recipe trees, one group a circle (`components/archive/LoopList`).
   trees?: LoopGroup[];
-  // Dishes whose whole recipe the site draws (`lib/archive/recipe-tree`), by id.
+  // Dishes whose whole recipe the site draws (`lib/crafting`), by id.
   dishes?: string[];
 };
 

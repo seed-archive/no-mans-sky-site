@@ -15,24 +15,22 @@ import messagesEn from "@/lib/i18n/en.json";
 import messagesEs from "@/lib/i18n/es.json";
 import messagesRu from "@/lib/i18n/ru.json";
 import type { Language } from "@/lib/i18n/languages";
-import { catalogueOf, resolved } from "@/lib/i18n/statistics";
-import type { DishCard, LoopGroup } from "@/components/archive/RecipeTree";
-import { dishTrees } from "@/lib/archive/recipe-tree";
-import recipes from "@/lib/archive/recipes.json";
-import type { Stored } from "@/lib/archive/recipes";
+import { catalogueOf, recipeTexts, resolved } from "@/lib/i18n/statistics";
+import type { DishCard } from "@/components/archive/DishList";
+import type { LoopGroup } from "@/components/archive/LoopList";
+import { STORED, type RecipeTexts } from "@/lib/crafting";
 
-// Each dish named by a table, with its whole recipe and what it raises.
-function dishCards(ids: string[]): DishCard[] {
-  const items = recipes.items as Record<string, Stored>;
+// Each dish named by a table, in the page's language, with what it raises; the
+// page draws its whole recipe from the book.
+function dishCards(ids: string[], names: Record<string, string>): DishCard[] {
   return ids.flatMap((id) => {
-    const trees = dishTrees(id);
-    const item = items[id];
-    return trees && item
+    const item = STORED[id];
+    return item
       ? [
           {
-            name: item.name,
+            id,
+            name: names[id] ?? item.name,
             caption: item.food ? `${item.food.stat} ${item.food.bonus}` : "",
-            ...trees,
           },
         ]
       : [];
@@ -56,10 +54,12 @@ export type StatTable = {
   sprite?: { src: string; columns: number };
   // Columns that hold items, each with its own picture (`RawTable.items`).
   items?: (ItemPart[] | null)[][];
-  // Refiner loops drawn as recipe trees, one group a circle (`components/archive/RecipeTree`).
+  // Refiner loops drawn as recipe trees, one group a circle (`components/archive/LoopList`).
   trees?: LoopGroup[];
   // Dishes drawn with their whole recipe, built here from `recipes.json`.
   dishes?: DishCard[];
+  // The recipe items' texts in the page's language, for a table of trees.
+  texts?: RecipeTexts;
 };
 
 export type Topic = { slug: string; title: string; fact: string };
@@ -117,7 +117,8 @@ export function topicOf(slug: string, language: Language = "en") {
   return data.order.includes(slug) ? pageTopic(slug, language) : undefined;
 }
 
-function printed(table: RawTable, style: NumberStyle): StatTable {
+function printed(table: RawTable, language: Language): StatTable {
+  const style = NUMBERS[language];
   const {
     head,
     kinds,
@@ -146,13 +147,16 @@ function printed(table: RawTable, style: NumberStyle): StatTable {
     ...(icons && sprite ? { icons, sprite } : {}),
     ...(items && sprite ? { items, sprite } : {}),
     ...(trees && sprite ? { trees, sprite } : {}),
-    ...(dishes ? { dishes: dishCards(dishes) } : {}),
+    ...(dishes
+      ? { dishes: dishCards(dishes, recipeTexts(language).names) }
+      : {}),
+    ...(trees || dishes ? { texts: recipeTexts(language) } : {}),
   };
 }
 
 export function tablesOf(slug: string, language: Language = "en") {
   const tables = Object.entries(pagesIn(language)[slug].tables).map(
-    ([name, table]) => [name, printed(table, NUMBERS[language])] as const,
+    ([name, table]) => [name, printed(table, language)] as const,
   );
   return { ...Object.fromEntries(tables), ...itemTables(slug, language) };
 }

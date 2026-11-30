@@ -5,7 +5,7 @@ its link map. What every section of Seed Archive shares (the domain and the pref
 header and footer, the link rules, robots, sitemaps, Search Console, redirects, analytics, and the general review before
 a release) is the portal's `docs/seo.md` (`../seed-archive/docs/seo.md`); read it first. The section lives at
 `seedarchive.gg/no-mans-sky/` (`BASE_PATH` in `lib/site.ts`); every path below is under that prefix. The rules of this
-section's text (the one question, words) are `.claude/rules/site-text.md`.
+section's text (the one question, words) are `.claude/rules/site-voice.md`.
 
 ## Sections
 
@@ -33,16 +33,16 @@ The Guides were Statistics and the Catalog was the Encyclopedia until 2026-11-03
 (`statistics.json`, `content/en/statistics/`, `StatisticsScreen`); only what a visitor reads changed.
 
 Since 2026-11-05 each group of the menu is a page of its own, `/guides/<group>` (the group's title in lower case), and
-its guides sit under it at `/guides/<group>/<slug>`. A group's page is a contents list: each guide's title, the bold
-question its text opens with, and its `fact`; it tells nothing of its own and stands outside the trail of the guides,
-so the last guide of a group leads straight to the first of the next. A guide's breadcrumb is Home › Guides › group ›
+its guides sit under it at `/guides/<group>/<slug>`. A group's page is an index of the menu ([menu.md](menu.md)): each
+guide as one line, its title linked and its `fact`; it stands outside the trail of the guides, so the last guide of a
+group leads straight to the first of the next. A guide's breadcrumb is Home › Guides › group ›
 guide. The text of the pages keeps short `/guides/<slug>` links, and `longGuideLinks` in `lib/archive/guides.ts` makes
 them long when a page is read, so a guide moved to another group needs no edit of the text; code builds the paths with
 `guidePath` and `groupPath`. `next.config.ts` redirects every old `/guides/<slug>` and `/statistics/<slug>` to the long
 path, from the menu file, except `galaxies`, `systems`, and `freighters`: there a group and its first guide share a
 word, so the short path is now the group's page, which links to the guide.
 
-**Quests** (the owner, 2026-11-08) is a section of its own beside the Guides, the Catalog, and the Tools, not a group of the guides menu: its contents page `/quests` lists each quest with its question and `fact`, as a group page does, and each quest stands at `/quests/<slug>` (breadcrumb Home › Quests › quest). It has a header item between Guides and Tools, an item in the phone drawer, a footer column, and its rows in the sitemap. Its pages stay off the guides menu and their trail: no guide leads into one, and battle-moves still leads back to `/about`. The No Man's Sky generator writes them into `statistics.json` beside the guides, listed under `quests`, so a quest is drawn as a guide is (`TopicScreen`, `{{name}}`, `<!-- widget:KEY -->`); its text is `content/en/quests/<slug>.md`. The paths are `QUESTS_PATH` and `questPath` in `lib/archive/guides.ts`, the pages `QUESTS` in `lib/archive/quests.ts`. Its first page is `puzzles`, the right answer to every puzzle of a building: the number sequences in one table by their numbers, the questions in words in another by their text. The second, `farming` (2026-11-14), is not a quest: the farm plants, what a harvest sells for, and how much to plant; it stands here as the owner placed it, beside the base quests.
+**Quests** (the owner, 2026-11-08) is a section of its own beside the Guides, the Catalog, and the Tools, not a group of the guides menu: its index `/quests` lists each quest with its `fact`, as a group page does, and each quest stands at `/quests/<slug>` (breadcrumb Home › Quests › quest). It has a header item between Guides and Tools whose arrow opens the quests, an item in the phone drawer, a footer column, and its rows in the sitemap. Its pages stay off the guides menu and their trail: no guide leads into one, and battle-moves still leads back to `/about`. The No Man's Sky generator writes them into `statistics.json` beside the guides, listed under `quests`, so a quest is drawn as a guide is (`TopicScreen`, `{{name}}`, `<!-- widget:KEY -->`); its text is `content/en/quests/<slug>.md`. The paths are `QUESTS_PATH` and `questPath` in `lib/archive/guides.ts`, the pages `QUESTS` in `lib/archive/quests.ts`. Its first page is `puzzles`, the right answer to every puzzle of a building: the number sequences in one table by their numbers, the questions in words in another by their text. The second, `farming` (2026-11-14), is not a quest: the farm plants, what a harvest sells for, and how much to plant; it stands here as the owner placed it, beside the base quests.
 
 ## The site map
 
@@ -86,7 +86,7 @@ redirects of `/guides/exosuit`, `/guides/exocraft`, and every guide under them. 
   where-to-look's 500,000 ly; supercharged-slots' "+3% becomes +28%", "more than triples", "under two times". Game
   constants (stat ranges, slot counts, roll shares, creature-grades' 15%) are left typed until the owner decides whether
   the rule covers them.
-- The one question of `.claude/rules/site-text.md` still reads "how to get the best item"; the owner's wider aim above is
+- The one question of `.claude/rules/site-voice.md` still reads "how to get the best item"; the owner's wider aim above is
   to be carried there when the owner approves the wording.
 
 ## The semantic core
@@ -175,13 +175,18 @@ modules, ship types, frigates' boosts, space stations' other merchants).
 
 - **External.** The one external link cites a rule: Google's data policy on the privacy page.
 - **Header.** The shared one (the portal's `docs/seo.md`); this section's part is its menu, below.
-- **Menus.** Header items are real links (`ArchiveBar.tsx`). The word Guides is a link to `/guides` and the arrow beside it opens the menu, where a group's name opens the group's page; there is no All guides item. Quests is a plain link to `/quests`, in the header and in the drawer. The drawer is the same list on a phone, an accordion inside the Guides one: each name opens its page, the arrow beside it what lies under it.
+- **Menus.** One menu, `siteMenu` ([menu.md](menu.md)), drawn by the shared `SiteHeader`: every section's word is a link to its index and the arrow beside it opens what lies under it, a group's name opens the group's index; there is no All guides item. The drawer is the same menu on a phone.
 - **Footer.** `ArchiveShell.tsx`, about the game: five columns, No Man's Sky first (How it works, the legal pages and release notes, both on the portal, game bugs), then the Catalog lists, one link a group of guides (to the group's own page), Quests (Puzzle answers, The Artemis Path, The Atlas Path, Starbirth, All quests; 2026-11-14), and the tools from `lib/archive/tools.ts`. It does not repeat the whole menu.
 - **Tools and guides.** Interceptor builder ↔ interceptors, ship-classes, ship-square; capital freighter finder ↔
   freighters, dreadnoughts, freighter-modules; freighter finder ↔ freighters, frigates; living ship finder ↔
   living-ships, organic-frigates; How lucky am I? ↔ multitool-classes, multitool-stats, staffs, figures, ship-stats,
   ship-upgrades, ship-figures, best-multitools, best-interceptors; Interceptor prices ↔ interceptors, farming; farming ↔ exosuit-modules (the Haz-Mat
   Gauntlet, `#every-exosuit-module`).
+- **An item's home** (the coordinator, 2026-11-30; the portal's `docs/crafting.md`, Pages). The section has no item
+  database, so an item's home is the recipe page of the station that makes it the most ways, the refiner first, then
+  the Nutrient Processor, then crafting by hand on a tie: `/tools/<group>/<station>-recipes?want=<id>` opens that
+  page with the search on the item's recipes (`homePath` in `lib/crafting.ts`). An item no recipe makes has no home and its card no
+  link. Every card and every item of a guide's recipe tree leads there; the query never changes the page's canonical.
 - **The prefix and the anchors here.** `withBase` in `lib/archive/content.ts` prefixes the links and pictures of the
   Markdown, `BASE_PATH` the sprites, renders, galaxy pictures, placeholders, and the builders' folders; `anchorHeadings`
   in the same file gives every `h2` to `h4` its id.
@@ -193,6 +198,6 @@ The shared steps of the portal's `docs/seo.md` first, with `<slug>` = `no-mans-s
 
 1. Check each changed page against its row in the core below: the primary query in the title, the lead, and the
    description.
-2. Check the text rules of `.claude/rules/site-text.md`: the forbidden words, sample sizes, places on guides, and that
+2. Check the text rules of `.claude/rules/site-voice.md`: the forbidden words, sample sizes, places on guides, and that
    every claim is proven.
 3. Add a page's row to the core when a page is added, and its links to the link map.

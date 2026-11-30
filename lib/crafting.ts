@@ -1,0 +1,170 @@
+import type { Book, Item, Recipe, Sheet } from "@seed-archive/ui/crafting";
+
+import recipes from "@/lib/archive/recipes.json";
+import { toolPath } from "@/lib/archive/paths";
+import type { ToolSlug } from "@/lib/archive/tools";
+
+// The recipes of the refiners, the Nutrient Processor, and crafting by hand, from
+// the game's tables (the No Man's Sky generator writes `recipes.json`;
+// docs/crafting.md there), turned here, in the browser, into the shared recipe
+// shape of `@seed-archive/ui/crafting` (the portal's `docs/crafting.md`). The
+// network carries the compact arrays; the book is built from them.
+
+export type Station = "refiner" | "cooking" | "crafting";
+
+export const STATIONS: Station[] = ["refiner", "cooking", "crafting"];
+
+// One ingredient or result: the item and how many.
+type Part = [string, number];
+
+// `[result, amount, ingredients, seconds, expedition]`, as the generator writes
+// it; `expedition` is the number of the expedition whose missions alone give the
+// blueprint, null for every other recipe.
+type RecipeRow = [string, number, Part[], number, number | null];
+
+// A dish's bonus in the Nutrient Ingestor, and how long one unit lasts.
+export type Food = {
+  stat: string;
+  bonus: string;
+  seconds: number;
+};
+
+// `substance`: gathered, not made, so a whole recipe tree stops at it; `tile`:
+// its place in the one sheet of the recipe pages.
+export type Stored = {
+  name: string;
+  subtitle: string;
+  description: string;
+  value: number;
+  tile: number | null;
+  food: Food | null;
+  substance: boolean;
+};
+
+export const STORED = recipes.items as Record<string, Stored>;
+
+// An item's texts in the page's language, by item id, from the game's tables:
+// its name, subtitle and description. A text missing keeps its English.
+export type RecipeTexts = {
+  names: Record<string, string>;
+  subtitles: Record<string, string>;
+  descriptions: Record<string, string>;
+};
+
+// A recipe takes one ingredient in the Portable Refiner, two in the Medium,
+// three in the Large (the owner, 2026-11-08); the Nutrient Processor and the
+// crafting menu take up to three as well.
+export const SLOTS = 3;
+
+// The one sheet of every item a recipe names, 16 tiles a row
+// (`recipes_emit.py`): one for the three pages, cached once.
+const SHEET = "items";
+export const SHEETS: Record<string, Sheet> = {
+  [SHEET]: { src: "/recipes/items.webp", columns: 16 },
+};
+
+// The station of a recipe as the book names it: a refiner by the smallest that
+// fits it, the Portable for one ingredient, the Medium for two, the Large for three.
+const REFINERS = ["", "refiner-portable", "refiner-medium", "refiner-large"];
+
+const SLUGS: Record<Station, ToolSlug> = {
+  refiner: "refiner-recipes",
+  cooking: "cooking-recipes",
+  crafting: "crafting-recipes",
+};
+
+// The words the book needs in the page's language: each station's name and an
+// expedition's blueprint.
+export type Labels = {
+  stations: Record<string, string>;
+  expedition: (number: number) => string;
+};
+
+// A recipe with the station whose page lists it.
+type Way = { station: Station; recipe: Recipe };
+
+function recipeOf(station: Station, row: RecipeRow): Recipe {
+  const [result, amount, parts, , expedition] = row;
+  return {
+    out: [{ item: result, n: amount }],
+    in: parts.map(([item, n]) => ({ any: [{ item, n }] })),
+    at: [station === "refiner" ? REFINERS[parts.length] : station],
+    ...(expedition === null ? {} : { unlock: [`expedition-${expedition}`] }),
+  };
+}
+
+// Every recipe, the stations in turn, and those a player can learn now before
+// those only an expedition teaches: a tree takes an item's first recipe.
+const WAYS: Way[] = STATIONS.flatMap((station) =>
+  (recipes[station] as RecipeRow[]).map((row) => ({
+    station,
+    recipe: recipeOf(station, row),
+  })),
+).sort(
+  (a, b) => Number(Boolean(a.recipe.unlock)) - Number(Boolean(b.recipe.unlock)),
+);
+
+// The home of an item, the one page that states its recipes (the site's
+// docs/seo.md, An item's home): the station that makes it the most ways, the
+// first of refiner, Nutrient Processor, by hand on a tie; none for an item no
+// recipe makes.
+function homeOf(id: string): Station | undefined {
+  const counts = STATIONS.map(
+    (station) =>
+      WAYS.filter(
+        (way) => way.station === station && way.recipe.out[0].item === id,
+      ).length,
+  );
+  const most = Math.max(...counts);
+  return most ? STATIONS[counts.indexOf(most)] : undefined;
+}
+
+// The address of an item's home: its station's page, the search on the item.
+function homePath(id: string) {
+  const station = homeOf(id);
+  return station
+    ? `${toolPath(SLUGS[station])}?want=${encodeURIComponent(id)}`
+    : undefined;
+}
+
+// The recipes one station's page lists.
+export function stationRecipes(book: Book, station: Station): Recipe[] {
+  const ways = new Set(
+    WAYS.filter((way) => way.station === station).map((way) => way.recipe),
+  );
+  return book.recipes.filter((recipe) => ways.has(recipe));
+}
+
+// The book of every recipe of the three pages: a tree and a card cross the
+// stations. `href` turns a path of this section into the full address in the
+// page's language; `names` are the items' names in that language, by id, from
+// the game's tables (an item without one keeps its English name).
+export function bookOf(
+  labels: Labels,
+  href: (path: string) => string,
+  names: Record<string, string>,
+): Book {
+  const items: Record<string, Item> = {};
+  for (const [id, stored] of Object.entries(STORED)) {
+    const home = homePath(id);
+    items[id] = {
+      name: names[id] ?? stored.name,
+      ...(stored.tile === null
+        ? {}
+        : { icon: { sheet: SHEET, tile: stored.tile } }),
+      ...(home ? { href: href(home) } : {}),
+      ...(stored.substance ? { raw: true } : {}),
+    };
+  }
+  for (const [id, name] of Object.entries(labels.stations)) {
+    items[id] = { name };
+  }
+  for (const way of WAYS) {
+    for (const unlock of way.recipe.unlock ?? []) {
+      items[unlock] ??= {
+        name: labels.expedition(Number(unlock.split("-")[1])),
+      };
+    }
+  }
+  return { recipes: WAYS.map((way) => way.recipe), items };
+}
