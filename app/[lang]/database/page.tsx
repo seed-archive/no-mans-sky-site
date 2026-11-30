@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
 
-import { IndexList } from "@/components/archive/IndexList";
-import { Trail } from "@/components/archive/Trail";
-import { PAGE_KINDS } from "@/lib/archive/kinds";
-import { databasePath, kindPath } from "@/lib/archive/paths";
-import { databaseTrail } from "@/lib/archive/trails";
-import { messageOf } from "@/lib/i18n/messages";
+import { SiteIndex } from "@/components/archive/SiteIndex";
+import { databasePath } from "@/lib/archive/paths";
+import { messageOf, plainMessageOf } from "@/lib/i18n/messages";
 import {
   localMetadata,
   pageLanguage,
   requireTranslation,
 } from "@/lib/i18n/page";
 
-// The Database's own page (the owner, 2026-11-24): every list, a line each of
-// what it holds; its title and heading are the menu's label.
+// The Database's own page, an index of the menu (the portal's docs/seo.md, "One
+// menu, one kind of index page"): every list, a sentence each.
 
 export async function generateMetadata(): Promise<Metadata> {
   const language = await pageLanguage();
@@ -21,25 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
     title: messageOf(language, "meta.page", {
       title: messageOf(language, "archive.browse"),
     }),
-    description: PAGE_KINDS.map((kind) =>
-      messageOf(language, `kindLine.${kind}`),
-    ).join(" "),
+    description: plainMessageOf(language, "menuLine.database"),
   });
 }
 
 export default async function DatabasePage() {
   const language = await requireTranslation(databasePath());
-  return (
-    <>
-      <Trail steps={databaseTrail(language)} />
-      <IndexList
-        title="archive.browse"
-        entries={PAGE_KINDS.map((kind) => ({
-          href: kindPath(kind),
-          label: `kinds.${kind}`,
-          line: `kindLine.${kind}`,
-        }))}
-      />
-    </>
-  );
+  return <SiteIndex language={language} path={databasePath()} />;
 }

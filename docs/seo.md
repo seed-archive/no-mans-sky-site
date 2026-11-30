@@ -33,16 +33,16 @@ The Guides were Statistics and the Catalog was the Encyclopedia until 2026-11-03
 (`statistics.json`, `content/en/statistics/`, `StatisticsScreen`); only what a visitor reads changed.
 
 Since 2026-11-05 each group of the menu is a page of its own, `/guides/<group>` (the group's title in lower case), and
-its guides sit under it at `/guides/<group>/<slug>`. A group's page is a contents list: each guide's title, the bold
-question its text opens with, and its `fact`; it tells nothing of its own and stands outside the trail of the guides,
-so the last guide of a group leads straight to the first of the next. A guide's breadcrumb is Home › Guides › group ›
+its guides sit under it at `/guides/<group>/<slug>`. A group's page is an index of the menu ([menu.md](menu.md)): each
+guide as one line, its title linked and its `fact`; it stands outside the trail of the guides, so the last guide of a
+group leads straight to the first of the next. A guide's breadcrumb is Home › Guides › group ›
 guide. The text of the pages keeps short `/guides/<slug>` links, and `longGuideLinks` in `lib/archive/guides.ts` makes
 them long when a page is read, so a guide moved to another group needs no edit of the text; code builds the paths with
 `guidePath` and `groupPath`. `next.config.ts` redirects every old `/guides/<slug>` and `/statistics/<slug>` to the long
 path, from the menu file, except `galaxies`, `systems`, and `freighters`: there a group and its first guide share a
 word, so the short path is now the group's page, which links to the guide.
 
-**Quests** (the owner, 2026-11-08) is a section of its own beside the Guides, the Catalog, and the Tools, not a group of the guides menu: its contents page `/quests` lists each quest with its question and `fact`, as a group page does, and each quest stands at `/quests/<slug>` (breadcrumb Home › Quests › quest). It has a header item between Guides and Tools, an item in the phone drawer, a footer column, and its rows in the sitemap. Its pages stay off the guides menu and their trail: no guide leads into one, and battle-moves still leads back to `/about`. The No Man's Sky generator writes them into `statistics.json` beside the guides, listed under `quests`, so a quest is drawn as a guide is (`TopicScreen`, `{{name}}`, `<!-- widget:KEY -->`); its text is `content/en/quests/<slug>.md`. The paths are `QUESTS_PATH` and `questPath` in `lib/archive/guides.ts`, the pages `QUESTS` in `lib/archive/quests.ts`. Its first page is `puzzles`, the right answer to every puzzle of a building: the number sequences in one table by their numbers, the questions in words in another by their text. The second, `farming` (2026-11-14), is not a quest: the farm plants, what a harvest sells for, and how much to plant; it stands here as the owner placed it, beside the base quests.
+**Quests** (the owner, 2026-11-08) is a section of its own beside the Guides, the Catalog, and the Tools, not a group of the guides menu: its index `/quests` lists each quest with its `fact`, as a group page does, and each quest stands at `/quests/<slug>` (breadcrumb Home › Quests › quest). It has a header item between Guides and Tools whose arrow opens the quests, an item in the phone drawer, a footer column, and its rows in the sitemap. Its pages stay off the guides menu and their trail: no guide leads into one, and battle-moves still leads back to `/about`. The No Man's Sky generator writes them into `statistics.json` beside the guides, listed under `quests`, so a quest is drawn as a guide is (`TopicScreen`, `{{name}}`, `<!-- widget:KEY -->`); its text is `content/en/quests/<slug>.md`. The paths are `QUESTS_PATH` and `questPath` in `lib/archive/guides.ts`, the pages `QUESTS` in `lib/archive/quests.ts`. Its first page is `puzzles`, the right answer to every puzzle of a building: the number sequences in one table by their numbers, the questions in words in another by their text. The second, `farming` (2026-11-14), is not a quest: the farm plants, what a harvest sells for, and how much to plant; it stands here as the owner placed it, beside the base quests.
 
 ## The site map
 
@@ -175,7 +175,7 @@ modules, ship types, frigates' boosts, space stations' other merchants).
 
 - **External.** The one external link cites a rule: Google's data policy on the privacy page.
 - **Header.** The shared one (the portal's `docs/seo.md`); this section's part is its menu, below.
-- **Menus.** Header items are real links (`ArchiveBar.tsx`). The word Guides is a link to `/guides` and the arrow beside it opens the menu, where a group's name opens the group's page; there is no All guides item. Quests is a plain link to `/quests`, in the header and in the drawer. The drawer is the same list on a phone, an accordion inside the Guides one: each name opens its page, the arrow beside it what lies under it.
+- **Menus.** One menu, `siteMenu` ([menu.md](menu.md)), drawn by the shared `SiteHeader`: every section's word is a link to its index and the arrow beside it opens what lies under it, a group's name opens the group's index; there is no All guides item. The drawer is the same menu on a phone.
 - **Footer.** `ArchiveShell.tsx`, about the game: five columns, No Man's Sky first (How it works, the legal pages and release notes, both on the portal, game bugs), then the Catalog lists, one link a group of guides (to the group's own page), Quests (Puzzle answers, The Artemis Path, The Atlas Path, Starbirth, All quests; 2026-11-14), and the tools from `lib/archive/tools.ts`. It does not repeat the whole menu.
 - **Tools and guides.** Interceptor builder ↔ interceptors, ship-classes, ship-square; capital freighter finder ↔
   freighters, dreadnoughts, freighter-modules; freighter finder ↔ freighters, frigates; living ship finder ↔

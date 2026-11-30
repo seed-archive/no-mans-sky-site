@@ -34,7 +34,6 @@ type Step = {
 };
 
 const STEPS: Step[] = [
-  { target: "switch", id: "Switch" },
   { target: "browse", id: "Encyclopedia", inMenu: true },
   { target: "statistics", id: "Statistics", inMenu: true },
   { target: "tools", id: "Tools", inMenu: true, all: true },

@@ -7,6 +7,7 @@ import { SharedAnalytics } from "@seed-archive/ui/analytics";
 
 import { Providers } from "@/components/providers/providers";
 import { LanguageNotice } from "@/components/archive/LanguageNotice";
+import { pageLines, siteMenu } from "@/lib/archive/menu";
 import { messagesOf, noticeTexts } from "@/lib/i18n";
 import { DEFAULT_LANGUAGE, isLanguage, LANGUAGES } from "@/lib/i18n/languages";
 import { messageOf } from "@/lib/i18n/messages";
@@ -66,6 +67,7 @@ export default async function RootLayout(props: LayoutProps<"/[lang]">) {
   const messages = {
     ...(await messagesOf(lang)),
     ...menuMessages(lang),
+    ...pageLines(lang),
   };
 
   return (
@@ -76,7 +78,7 @@ export default async function RootLayout(props: LayoutProps<"/[lang]">) {
     >
       <body>
         <InitColorSchemeScript attribute="class" />
-        <Providers language={lang} messages={messages}>
+        <Providers language={lang} messages={messages} menu={siteMenu(lang)}>
           {children}
           <LanguageNotice texts={await noticeTexts()} />
         </Providers>

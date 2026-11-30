@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { marked } from "marked";
 
-import { longGuideLinks, questionOf } from "@/lib/archive/guides";
+import { longGuideLinks } from "@/lib/archive/guides";
 import { longArchiveLinks } from "@/lib/archive/paths";
 import type { Language } from "@/lib/i18n/languages";
 import { pageLanguage } from "@/lib/i18n/page";
@@ -68,23 +68,4 @@ function anchorHeadings(html: string, ids?: string[]) {
     const id = seen === 1 ? base : `${base}-${seen}`;
     return `<h${level} id="${id}">${inner}</h${level}>`;
   });
-}
-
-// The bold question that opens each guide, by its slug, for the lists of the
-// guides; `folder` is `quests` for the pages of the Quests section.
-export async function guideQuestions(slugs: string[], folder = "statistics") {
-  const locale = await pageLanguage();
-  const entries = await Promise.all(
-    slugs.map(async (slug) => {
-      const file = path.join(
-        process.cwd(),
-        "content",
-        locale,
-        folder,
-        `${slug}.md`,
-      );
-      return [slug, questionOf(await readFile(file, "utf8"))] as const;
-    }),
-  );
-  return Object.fromEntries(entries);
 }

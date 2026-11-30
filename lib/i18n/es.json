@@ -132,7 +132,10 @@
     "uploadSignIn": "Inicia sesión con Google para añadir una captura de pantalla.",
     "uploadTooLarge": "No se puede reducir la imagen lo suficiente.",
     "about": "Cómo funciona",
-    "navigation": "Navegación",
+    "header": {
+      "menu": "Menú",
+      "submenu": "Menú de {name}"
+    },
     "language": "Idioma",
     "tourStart": "Hacer el recorrido",
     "tourCount": "{at} de {total}",
@@ -141,8 +144,6 @@
     "tourNext": "Siguiente",
     "tourDone": "Hecho",
     "tourInMenu": "Lo encontrarás en este menú.",
-    "tourSwitchTitle": "Gráfico o tabla",
-    "tourSwitch": "Cada bloque de números tiene dos vistas. Este interruptor cambia entre el gráfico y la tabla.",
     "tourEncyclopediaTitle": "Base de datos",
     "tourEncyclopedia": "Cada multiherramienta, nave, criatura, sistema y planeta que listamos, con lo que contiene.",
     "tourStatisticsTitle": "Guías",
@@ -242,8 +243,6 @@
     "finderSignIn": "Inicia sesión con Google para enviar tu solicitud. La búsqueda de un sistema aún no está hecha.",
     "finderNoS": "Este es un sistema de <a>riqueza</a> baja, así que aquí no encontrarás un pecio de clase S.",
     "statistics": "Guías",
-    "guidesMenu": "Grupos de las guías",
-    "databaseMenu": "Listas de la base de datos",
     "quests": "Misiones",
     "allQuests": "Todas las misiones",
     "linkCopied": "Enlace copiado",
@@ -517,25 +516,38 @@
     "galaxy": "Galaxias"
   },
   "kindLine": {
-    "galaxy": "Cada galaxia con su tipo y los sistemas estelares de la lista que contiene.",
-    "system": "Los sistemas estelares de los hallazgos de la lista: su estrella, su economía y su estación espacial.",
-    "planet": "Los planetas de esos sistemas: bioma, centinelas, recursos y lo que contiene cada uno.",
-    "ship": "Naves accidentadas con cuatro espacios supercargados juntos, con los glifos de portal y las coordenadas de cada pecio.",
-    "tool": "Multiherramientas y bastones con cuatro espacios supercargados juntos en la clase S.",
-    "creature": "Criaturas que puedes adoptar cuyos tres grados son S."
+    "galaxy": "<link>Galaxias</link>: cada galaxia con su tipo y los sistemas estelares de la lista que contiene.",
+    "system": "<link>Sistemas estelares</link> de los hallazgos de la lista: su estrella, su economía y su estación espacial.",
+    "planet": "<link>Planetas</link> de esos sistemas: bioma, centinelas, recursos y lo que contiene cada uno.",
+    "ship": "<link>Naves accidentadas</link> con cuatro espacios supercargados juntos, con los glifos de portal y las coordenadas de cada pecio.",
+    "tool": "<link>Multiherramientas</link> y bastones con cuatro espacios supercargados juntos en la clase S.",
+    "creature": "<link>Criaturas</link> que puedes adoptar cuyos tres grados son S."
   },
   "toolLine": {
-    "interceptor-finder": "Monta un interceptor centinela con cada pieza que el juego puede darle.",
-    "capital-freighter-finder": "Cada forma que puede tomar un carguero capital.",
-    "freighter-finder": "Cada forma que puede tomar un carguero normal.",
-    "living-ship-finder": "Cada forma que puede tomar una nave viviente.",
-    "organic-frigate-finder": "Cada forma que puede tomar una fragata orgánica, la ballena cósmica.",
-    "starship-finder": "Cada forma de cada tipo de nave: exótica, solar, caza, carguero, exploradora y lanzadera.",
-    "how-lucky-am-i": "Una puntuación de 0 a 100 para una multiherramienta, un bastón o una nave que encontraste.",
-    "refiner-recipes": "Lo que fabrican la refinería portátil, la mediana y la grande.",
-    "cooking-recipes": "Cada plato y la bonificación que da en el ingestor de nutrientes.",
-    "crafting-recipes": "Todo lo que fabricas a mano.",
-    "planet-globe": "Gira un planeta de la base de datos, con cada hallazgo marcado donde está."
+    "interceptor-finder": "<link>Interceptores centinela</link>: monta uno con cada pieza que el juego puede darle.",
+    "capital-freighter-finder": "<link>Cargueros capitales</link>: cada forma que puede tomar un carguero capital.",
+    "freighter-finder": "<link>Cargueros normales</link>: cada forma que puede tomar un carguero normal.",
+    "living-ship-finder": "<link>Naves vivientes</link>: cada forma que puede tomar una nave viviente.",
+    "organic-frigate-finder": "<link>Fragatas orgánicas</link>: cada forma que puede tomar la ballena cósmica.",
+    "starship-finder": "<link>Naves</link>: cada forma de cada tipo de nave, exótica, solar, caza, carguero, exploradora y lanzadera.",
+    "how-lucky-am-i": "<link>¿Qué suerte he tenido?</link> Una puntuación de 0 a 100 para una multiherramienta, un bastón o una nave que encontraste.",
+    "refiner-recipes": "<link>Fórmulas de refinería</link>: lo que fabrican la refinería portátil, la mediana y la grande.",
+    "cooking-recipes": "<link>Fórmulas del procesador de nutrientes</link>: cada plato y la bonificación que da en el ingestor de nutrientes.",
+    "crafting-recipes": "<link>Fórmulas de fabricación</link>: todo lo que fabricas a mano.",
+    "planet-globe": "<link>Globo del planeta</link>: gira un planeta de la base de datos, con cada hallazgo marcado donde está."
+  },
+  "menuLine": {
+    "page": "<link>{title}</link>: {fact}",
+    "database": "Cada hallazgo al que llevan las guías, con los sistemas estelares, los planetas y las galaxias que lo contienen.",
+    "guides": "Dónde buscar el mejor objeto, de lo más grande a lo más pequeño: qué galaxia, qué sistema, qué planeta y qué multiherramientas, naves y criaturas puede tener.",
+    "quests": "Qué da cada misión y cómo superarla, desde las respuestas de los acertijos hasta las cadenas de la historia principal.",
+    "tools": "Dale a una herramienta lo que sabes, y te devuelve el resto: la forma que puede tomar una nave, qué suerte tiene un hallazgo o qué necesita una fórmula.",
+    "toolGroup": {
+      "ships": "Monta una nave con cada pieza que el juego puede darle, y ve cada forma que puede tomar su tipo.",
+      "finds": "Puntúa lo que encontraste frente a todo lo que el juego podría haberte dado.",
+      "recipes": "Lo que fabrican las refinerías, el procesador de nutrientes y la fabricación a mano, y lo que necesita cada fórmula.",
+      "planets": "Un planeta de la base de datos para girar, con cada hallazgo marcado donde está."
+    }
   },
   "affinity": {
     "tropical": "Tropical",

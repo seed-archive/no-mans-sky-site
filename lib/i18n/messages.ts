@@ -29,3 +29,38 @@ export function messageOf(
     ? String(new IntlMessageFormat(text, language).format(values))
     : text;
 }
+
+// A text put into a message as it is: ICU reads `'`, braces and `<` as syntax.
+function literal(text: string) {
+  return text.replace(/'/g, "''").replace(/[{}<>]/g, (mark) => `'${mark}'`);
+}
+
+// A guide's or a quest's menu `line`, as a message: the shape `menuLine.page`
+// (`<link>{title}</link>: {fact}`) with the page's title and fact put in as
+// they are.
+export function pageLineOf(
+  language: Language,
+  title: string,
+  fact: string,
+): string {
+  const parts = new IntlMessageFormat(
+    messageOf(language, "menuLine.page"),
+    language,
+  ).format<string>({
+    title: literal(title),
+    fact: literal(fact),
+    link: (chunks: string[]) => `<link>${chunks.join("")}</link>`,
+  });
+  return Array.isArray(parts) ? parts.join("") : String(parts);
+}
+
+// A menu `line` (with `<link>` and `<b>` tags) as plain text, for a page's
+// description.
+export function plainMessageOf(language: Language, id: string): string {
+  const plain = (chunks: string[]) => chunks.join("");
+  const parts = new IntlMessageFormat(
+    messageOf(language, id),
+    language,
+  ).format<string>({ link: plain, b: plain });
+  return Array.isArray(parts) ? parts.join("") : String(parts);
+}
