@@ -29,10 +29,11 @@ without an address; the browser reads the address and draws the search again.
     (`archive.crafting.needs`, `recipes.expedition`);
   - recipes stand in the order refiner, Nutrient Processor, by hand, and every expedition-only craft after the
     others; a tree takes an item's first recipe, so it takes one a player can learn;
-  - an item's name is the game's own in the page's language: `recipeNames(language)` (`lib/i18n/statistics.ts`)
-    reads the keys `recipes.<id>` of the language's catalogue (`lib/i18n/statistics/game/<language>.json`, written by
-    the No Man's Sky generator from the game's tables by each name's own id) on the server, and the page passes them
-    to `Crafting`; an item missing there, and every name in English, comes from `recipes.json`;
+  - an item's name, subtitle and description are the game's own in the page's language: `recipeTexts(language)`
+    (`lib/i18n/statistics.ts`) reads the keys `recipes.<id>`, `recipe-subtitles.<id>` and `recipe-descriptions.<id>`
+    of the language's catalogue (`lib/i18n/statistics/game/<language>.json`, written by the No Man's Sky generator
+    from the game's tables by each text's own id) on the server, and the page passes them to `Crafting` as
+    `RecipeTexts`; a text missing there, and every text in English, comes from `recipes.json`;
   - a gathered item is `raw`, so a tree stops there;
   - each item's `icon` is its tile in the one sheet `public/recipes/items.webp` (`SHEETS`, 16 tiles a row), shared by
     the three pages and the guides;
@@ -42,8 +43,8 @@ without an address; the browser reads the address and draws the search again.
 ## The search (`RecipeBook`)
 
 - `Crafting` (`components/archive/Crafting`) puts the shared `CraftingProvider` over the page with the book, the
-  sheet, `BASE_PATH` and the card's facts (`ItemFacts`: subtitle, description, sell value, a dish's bonus and minutes a
-  unit).
+  sheet, `BASE_PATH` and the card's facts (`ItemFacts`: subtitle and description in the page's language, sell value, a
+  dish's bonus and minutes a unit).
 - The shared `RecipeFinder` lists the station's recipes: up to three items held, the item wanted, the recipes that fit,
   a hundred at a time. Its form is the package's; the page's own form (React Hook Form) holds:
   - on the refiner page, the refiner's size (`SLOTS` 3 by default): the finder gets that many slots and only the
@@ -69,7 +70,8 @@ home). An item no recipe makes has no home.
   `statistics.json` (each node `[name, amount, tile, id]`, the id of the item in `recipes.json`). The shared tree
   would cut a loop where its first item comes back, so the page draws each written tree with the shared
   `TreeDrawing`, by the ids, under the same `Crafting` provider: an item's name and picture come from the book, and a
-  click opens its card; a count of 0 prints none. Both guides get the names of the page's language with their table (`names`, from `tablesOf`).
+  click opens its card; a count of 0 prints none. Both guides get the items' texts in the page's language with their table (`texts`, from
+  `tablesOf`).
 
 ## Messages
 

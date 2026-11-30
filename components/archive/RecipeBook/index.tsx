@@ -13,7 +13,12 @@ import { RecipeFinder, useCrafting } from "@seed-archive/ui/crafting";
 
 import { Article } from "@/components/archive/Article";
 import { Crafting } from "@/components/archive/Crafting";
-import { SLOTS, stationRecipes, type Station } from "@/lib/crafting";
+import {
+  SLOTS,
+  stationRecipes,
+  type RecipeTexts,
+  type Station,
+} from "@/lib/crafting";
 
 // The refiner a recipe needs, by its count of ingredients: the Portable takes one,
 // the Medium two, the Large three (the owner, 2026-11-08).
@@ -121,12 +126,12 @@ const AskedFinder: FC<{ station: Station }> = ({ station }) => (
 export interface IRecipeBookProps {
   html: string;
   station: Station;
-  // The items' names in the page's language (`recipeNames`).
-  names: Record<string, string>;
+  // The items' texts in the page's language (`recipeTexts`).
+  texts: RecipeTexts;
 }
 
-export const RecipeBook: FC<IRecipeBookProps> = ({ html, station, names }) => (
-  <Crafting names={names}>
+export const RecipeBook: FC<IRecipeBookProps> = ({ html, station, texts }) => (
+  <Crafting texts={texts}>
     <Article
       html={html}
       widgets={{

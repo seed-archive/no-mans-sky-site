@@ -9,6 +9,7 @@ import gameEs from "./statistics/game/es.json";
 import gameRu from "./statistics/game/ru.json";
 import ru from "./statistics/ru.json";
 import type { Language } from "./languages";
+import type { RecipeTexts } from "@/lib/crafting";
 
 // The generator writes `statistics.json` and `statistics-menu.json` with a key in
 // place of every text, and the English of each key into `statistics/en.json`
@@ -56,19 +57,33 @@ export function resolved<T>(value: T, catalogue: Catalogue): T {
   return value;
 }
 
-// The catalogue's prefix of a recipe item's name, the item's id after it
-// (written by the generator's `loc_emit.py catalogue` from the game's tables).
-const RECIPE_NAME = "recipes.";
+// The catalogue's prefixes of a recipe item's texts, the item's id after each
+// (written by the No Man's Sky generator from the game's tables).
+const RECIPE_TEXTS = {
+  names: "recipes.",
+  subtitles: "recipe-subtitles.",
+  descriptions: "recipe-descriptions.",
+};
 
-// The recipe items' names in a language, by item id, for the recipe book; an
-// item missing here keeps its English name. English has none: the book's names
-// are English already.
-export function recipeNames(language: Language): Record<string, string> {
+// The texts of one prefix in a catalogue, by item id.
+function byPrefix(catalogue: Catalogue, prefix: string) {
   return Object.fromEntries(
-    Object.entries(catalogueOf(language))
-      .filter(([key]) => key.startsWith(RECIPE_NAME))
-      .map(([key, name]) => [key.slice(RECIPE_NAME.length), name]),
+    Object.entries(catalogue)
+      .filter(([key]) => key.startsWith(prefix))
+      .map(([key, text]) => [key.slice(prefix.length), text]),
   );
+}
+
+// The recipe items' names, subtitles and descriptions in a language, by item
+// id, for the recipe book and the item card; a text missing here keeps its
+// English. English has none: `recipes.json` is English already.
+export function recipeTexts(language: Language): RecipeTexts {
+  const catalogue = catalogueOf(language);
+  return {
+    names: byPrefix(catalogue, RECIPE_TEXTS.names),
+    subtitles: byPrefix(catalogue, RECIPE_TEXTS.subtitles),
+    descriptions: byPrefix(catalogue, RECIPE_TEXTS.descriptions),
+  };
 }
 
 // A text of the guides menu (a group's or a guide's title) on the server.
