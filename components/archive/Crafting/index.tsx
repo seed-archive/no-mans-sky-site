@@ -11,15 +11,18 @@ import { localPath } from "@/lib/i18n/languages";
 import { BASE_PATH } from "@/lib/site";
 
 export interface ICraftingProps {
+  // The items' names in the page's language, by id (`recipeNames`, read on the
+  // server); an item missing keeps its English name.
+  names: Record<string, string>;
   children: ReactNode;
 }
 
 const facts = (item: string) => <ItemFacts item={item} />;
 
-// The crafting of a page: the book of every recipe in the page's language (the
-// stations and an expedition's blueprint named in it, every item linking to its
-// home), its one sheet, and the game's facts in an item's card.
-export const Crafting: FC<ICraftingProps> = ({ children }) => {
+// The crafting of a page: the book of every recipe in the page's language (its
+// items, the stations and an expedition's blueprint named in it, every item
+// linking to its home), its one sheet, and the game's facts in an item's card.
+export const Crafting: FC<ICraftingProps> = ({ names, children }) => {
   const intl = useIntl();
   const language = useLanguage();
   const book = useMemo(
@@ -41,8 +44,9 @@ export const Crafting: FC<ICraftingProps> = ({ children }) => {
             intl.formatMessage({ id: "recipes.expedition" }, { number }),
         },
         (path) => `${BASE_PATH}${localPath(language, path)}`,
+        names,
       ),
-    [intl, language],
+    [intl, language, names],
   );
   return (
     <CraftingProvider

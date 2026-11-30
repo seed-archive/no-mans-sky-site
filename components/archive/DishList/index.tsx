@@ -14,12 +14,14 @@ export type DishCard = { id: string; name: string; caption: string };
 export interface IDishListProps {
   dishes: DishCard[];
   note: string;
+  // The items' names in the page's language (`recipeNames`).
+  names: Record<string, string>;
 }
 
 // The dishes of a Crafting guide, each with its whole recipe down to what you
 // gather; a click on an item opens its card.
-export const DishList: FC<IDishListProps> = ({ dishes, note }) => (
-  <Crafting>
+export const DishList: FC<IDishListProps> = ({ dishes, note, names }) => (
+  <Crafting names={names}>
     <Stack spacing={2}>
       {dishes.map((dish) => (
         <Card key={dish.id} variant="outlined" sx={{ p: 2 }}>

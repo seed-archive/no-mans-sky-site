@@ -29,6 +29,10 @@ without an address; the browser reads the address and draws the search again.
     (`archive.crafting.needs`, `recipes.expedition`);
   - recipes stand in the order refiner, Nutrient Processor, by hand, and every expedition-only craft after the
     others; a tree takes an item's first recipe, so it takes one a player can learn;
+  - an item's name is the game's own in the page's language: `recipeNames(language)` (`lib/i18n/statistics.ts`)
+    reads the keys `recipes.<id>` of the language's catalogue (`lib/i18n/statistics/game/<language>.json`, written by
+    the No Man's Sky generator from the game's tables by each name's own id) on the server, and the page passes them
+    to `Crafting`; an item missing there, and every name in English, comes from `recipes.json`;
   - a gathered item is `raw`, so a tree stops there;
   - each item's `icon` is its tile in the one sheet `public/recipes/items.webp` (`SHEETS`, 16 tiles a row), shared by
     the three pages and the guides;
@@ -65,7 +69,7 @@ home). An item no recipe makes has no home.
   `statistics.json` (each node `[name, amount, tile, id]`, the id of the item in `recipes.json`). The shared tree
   would cut a loop where its first item comes back, so the page draws each written tree with the shared
   `TreeDrawing`, by the ids, under the same `Crafting` provider: an item's name and picture come from the book, and a
-  click opens its card; a count of 0 prints none. A loop's own heading keeps the name in the page's language; the items in its tree carry the book's names.
+  click opens its card; a count of 0 prints none. Both guides get the names of the page's language with their table (`names`, from `tablesOf`).
 
 ## Messages
 

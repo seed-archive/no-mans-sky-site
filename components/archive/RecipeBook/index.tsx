@@ -121,10 +121,12 @@ const AskedFinder: FC<{ station: Station }> = ({ station }) => (
 export interface IRecipeBookProps {
   html: string;
   station: Station;
+  // The items' names in the page's language (`recipeNames`).
+  names: Record<string, string>;
 }
 
-export const RecipeBook: FC<IRecipeBookProps> = ({ html, station }) => (
-  <Crafting>
+export const RecipeBook: FC<IRecipeBookProps> = ({ html, station, names }) => (
+  <Crafting names={names}>
     <Article
       html={html}
       widgets={{
