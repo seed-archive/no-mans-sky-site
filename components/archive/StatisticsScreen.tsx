@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "@/components/archive/LocalLink";
-import MuiLink from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { ChartBlock } from "@seed-archive/ui/chart";
@@ -24,10 +22,7 @@ import {
   SentinelRender,
   SentinelShields,
 } from "@/components/archive/ShipRender";
-import { useText } from "@/components/archive/useText";
-import statisticsMenu from "@/lib/archive/statistics-menu.json";
-import { groupPath, guidePath } from "@/lib/archive/guides";
-import type { StatTable, Topic } from "@/lib/archive/statistics";
+import type { StatTable } from "@/lib/archive/statistics";
 import type { ItemPart } from "@/lib/archive/statistics-format";
 import type { ChartSpec } from "@/lib/archive/chart-spec";
 import { BASE_PATH } from "@/lib/site";
@@ -212,74 +207,5 @@ export function TopicScreen(props: {
       html={props.html}
       widgets={widgetsOf(props.tables, props.charts)}
     />
-  );
-}
-
-// The guides of each group with the question and the short answer of each.
-// The guides page lists every group under a link to the group's own page; a
-// group's page lists its own guides alone, under its title. A section outside
-// the guides (Quests) passes its own title and pages, each with its path.
-export function TopicList(props: {
-  topics: Topic[];
-  questions: Record<string, string | undefined>;
-  group?: string;
-  section?: {
-    title: string;
-    pages: { slug: string; title: string; href: string }[];
-  };
-}) {
-  const text = useText();
-  const factOf = new Map(props.topics.map((row) => [row.slug, row.fact]));
-  const groups = props.section
-    ? [{ slug: "", ...props.section }]
-    : statisticsMenu
-        .filter((group) => !props.group || group.slug === props.group)
-        .map((group) => ({
-          ...group,
-          pages: group.pages.map((page) => ({
-            ...page,
-            href: guidePath(page.slug),
-          })),
-        }));
-  const own = Boolean(props.group || props.section);
-  return (
-    <Stack spacing={3} sx={{ maxWidth: 760 }}>
-      {groups.map((group) => (
-        <Stack key={group.slug || group.title} spacing={1.5}>
-          {own ? (
-            <Typography variant="h3" component="h1">
-              {text(group.title)}
-            </Typography>
-          ) : (
-            <MuiLink
-              component={Link}
-              href={groupPath(group.slug)}
-              variant="h4"
-              underline="hover"
-              color="text.primary"
-            >
-              {text(group.title)}
-            </MuiLink>
-          )}
-          <Stack component="ul" spacing={2} sx={{ p: 0, m: 0 }}>
-            {group.pages.map((page) => (
-              <Stack key={page.slug} component="li" sx={{ listStyle: "none" }}>
-                <MuiLink component={Link} href={page.href} variant="h6">
-                  {text(page.title)}
-                </MuiLink>
-                {props.questions[page.slug] && (
-                  <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                    {props.questions[page.slug]}
-                  </Typography>
-                )}
-                <Typography variant="body2" color="text.secondary">
-                  {factOf.get(page.slug)}
-                </Typography>
-              </Stack>
-            ))}
-          </Stack>
-        </Stack>
-      ))}
-    </Stack>
   );
 }

@@ -1,7 +1,5 @@
-import { TopicList } from "@/components/archive/StatisticsScreen";
-import { Trail } from "@/components/archive/Trail";
-import { guideQuestions } from "@/lib/archive/content";
-import { QUESTS_PATH, questPath } from "@/lib/archive/guides";
+import { SiteIndex } from "@/components/archive/SiteIndex";
+import { QUESTS_PATH } from "@/lib/archive/guides";
 import { QUESTS } from "@/lib/archive/quests";
 import { messageOf } from "@/lib/i18n/messages";
 import {
@@ -10,8 +8,8 @@ import {
   requireTranslation,
 } from "@/lib/i18n/page";
 
-// The Quests section's own page: its pages, each with its question and short
-// answer. Like a group of the guides, it tells nothing of its own.
+// The Quests section's own page, an index of the menu (the portal's
+// docs/seo.md, "One menu, one kind of index page").
 
 export async function generateMetadata() {
   const language = await pageLanguage();
@@ -27,30 +25,5 @@ export async function generateMetadata() {
 
 export default async function QuestsPage() {
   const language = await requireTranslation(QUESTS_PATH);
-  const title = messageOf(language, "archive.quests");
-  const trail = [
-    { name: messageOf(language, "archive.home"), href: "/" },
-    { name: title },
-  ];
-  const questions = await guideQuestions(
-    QUESTS.map((quest) => quest.slug),
-    "quests",
-  );
-  return (
-    <>
-      <Trail steps={trail} />
-      <TopicList
-        topics={QUESTS}
-        questions={questions}
-        section={{
-          title,
-          pages: QUESTS.map((quest) => ({
-            slug: quest.slug,
-            title: quest.title,
-            href: questPath(quest.slug),
-          })),
-        }}
-      />
-    </>
-  );
+  return <SiteIndex language={language} path={QUESTS_PATH} />;
 }

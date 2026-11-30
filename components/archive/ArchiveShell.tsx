@@ -7,10 +7,11 @@ import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import NextLink from "@/components/archive/LocalLink";
+import { BAR_HEIGHT, type MenuItem, SiteHeader } from "@seed-archive/ui/menu";
 import type { PropsWithChildren, ReactNode } from "react";
-import { FormattedMessage } from "react-intl";
+import { FormattedMessage, useIntl } from "react-intl";
 
-import { ArchiveBar, BAR_HEIGHT } from "@/components/archive/ArchiveBar";
+import { HeaderLanguages } from "@/components/archive/HeaderLanguages";
 import { useText } from "@/components/archive/useText";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import game from "@/lib/archive/game.json";
@@ -19,6 +20,7 @@ import statisticsMenu from "@/lib/archive/statistics-menu.json";
 import { kindPath, toolPath } from "@/lib/archive/paths";
 import { TOOLS } from "@/lib/archive/tools";
 import { groupPath, QUESTS_PATH, questPath } from "@/lib/archive/guides";
+import { localPath } from "@/lib/i18n/languages";
 
 // `portal` marks a page of the domain's root (the shared legal pages): a plain link,
 // since next/link would add this section's prefix, in the page's language, as
@@ -110,8 +112,17 @@ const COLUMNS: Column[] = [
 // Air between the sticky bar and an anchor scrolled under it, pixels (our own choice).
 const ANCHOR_GAP = 8;
 
-export function ArchiveShell({ children }: PropsWithChildren) {
+export interface IArchiveShellProps {
+  // The section's menu (`siteMenu`), built on the server in the page's language.
+  menu: MenuItem[];
+}
+
+export function ArchiveShell({
+  menu,
+  children,
+}: PropsWithChildren<IArchiveShellProps>) {
   const language = useLanguage();
+  const intl = useIntl();
   const text = useText();
   return (
     <Box
@@ -132,7 +143,21 @@ export function ArchiveShell({ children }: PropsWithChildren) {
           },
         })}
       />
-      <ArchiveBar />
+      {/* The portal's name is a plain link to the domain's root, another zone. */}
+      <SiteHeader
+        name={intl.formatMessage({ id: "archive.game" })}
+        home={localPath(language, "/")}
+        portal={`/${language}`}
+        menu={menu}
+        actions={<HeaderLanguages />}
+        account={[
+          {
+            label: intl.formatMessage({ id: "archive.yourLikes" }),
+            href: localPath(language, "/likes"),
+          },
+        ]}
+        menuTour="menu"
+      />
       <Container component="main" sx={{ py: 4, flexGrow: 1 }}>
         {children}
       </Container>

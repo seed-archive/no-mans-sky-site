@@ -1,14 +1,13 @@
-import { Article } from "@/components/archive/Article";
-import { TopicList } from "@/components/archive/StatisticsScreen";
-import { Trail } from "@/components/archive/Trail";
-import { guideQuestions, readContent } from "@/lib/archive/content";
-import { fillStatistics, topicsIn } from "@/lib/archive/statistics";
+import { SiteIndex } from "@/components/archive/SiteIndex";
 import { messageOf } from "@/lib/i18n/messages";
 import {
   localMetadata,
   pageLanguage,
   requireTranslation,
 } from "@/lib/i18n/page";
+
+// The guides' own page, an index of the menu (the portal's docs/seo.md, "One
+// menu, one kind of index page"): each group, its sentence and its guides.
 
 const PATH = "/guides";
 
@@ -22,22 +21,5 @@ export async function generateMetadata() {
 
 export default async function GuidesPage() {
   const language = await requireTranslation(PATH);
-  const trail = [
-    { name: messageOf(language, "archive.home"), href: "/" },
-    { name: messageOf(language, "archive.statistics") },
-  ];
-  const html = fillStatistics(
-    await readContent("statistics"),
-    "index",
-    language,
-  );
-  const topics = topicsIn(language);
-  const questions = await guideQuestions(topics.map((topic) => topic.slug));
-  return (
-    <>
-      <Trail steps={trail} />
-      <Article html={html} widgets={{}} />
-      <TopicList topics={topics} questions={questions} />
-    </>
-  );
+  return <SiteIndex language={language} path={PATH} />;
 }
