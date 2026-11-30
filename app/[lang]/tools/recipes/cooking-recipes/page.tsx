@@ -4,6 +4,7 @@ import { readContent } from "@/lib/archive/content";
 import { toolPath } from "@/lib/archive/paths";
 import { toolTrail } from "@/lib/archive/trails";
 import { messageMetadata, requireTranslation } from "@/lib/i18n/page";
+import { recipeNames } from "@/lib/i18n/statistics";
 
 const SLUG = "cooking-recipes";
 const PATH = toolPath(SLUG);
@@ -20,6 +21,7 @@ export default async function CookingRecipesPage() {
       <RecipeBook
         html={await readContent("cooking-recipes")}
         station="cooking"
+        names={recipeNames(language)}
       />
     </>
   );

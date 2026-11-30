@@ -170,10 +170,22 @@ function widgetsOf(
       function Widget() {
         const spec = charts[name];
         if (table.dishes) {
-          return <DishList dishes={table.dishes} note={table.note} />;
+          return (
+            <DishList
+              dishes={table.dishes}
+              note={table.note}
+              names={table.names ?? {}}
+            />
+          );
         }
         if (table.trees) {
-          return <LoopList groups={table.trees} note={table.note} />;
+          return (
+            <LoopList
+              groups={table.trees}
+              note={table.note}
+              names={table.names ?? {}}
+            />
+          );
         }
         return spec ? (
           <Stack spacing={0.75}>

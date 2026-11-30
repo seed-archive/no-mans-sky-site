@@ -129,13 +129,18 @@ export function stationRecipes(book: Book, station: Station): Recipe[] {
 
 // The book of every recipe of the three pages: a tree and a card cross the
 // stations. `href` turns a path of this section into the full address in the
-// page's language.
-export function bookOf(labels: Labels, href: (path: string) => string): Book {
+// page's language; `names` are the items' names in that language, by id, from
+// the game's tables (an item without one keeps its English name).
+export function bookOf(
+  labels: Labels,
+  href: (path: string) => string,
+  names: Record<string, string>,
+): Book {
   const items: Record<string, Item> = {};
   for (const [id, stored] of Object.entries(STORED)) {
     const home = homePath(id);
     items[id] = {
-      name: stored.name,
+      name: names[id] ?? stored.name,
       ...(stored.tile === null
         ? {}
         : { icon: { sheet: SHEET, tile: stored.tile } }),

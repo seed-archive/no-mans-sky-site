@@ -15,21 +15,21 @@ import messagesEn from "@/lib/i18n/en.json";
 import messagesEs from "@/lib/i18n/es.json";
 import messagesRu from "@/lib/i18n/ru.json";
 import type { Language } from "@/lib/i18n/languages";
-import { catalogueOf, resolved } from "@/lib/i18n/statistics";
+import { catalogueOf, recipeNames, resolved } from "@/lib/i18n/statistics";
 import type { DishCard } from "@/components/archive/DishList";
 import type { LoopGroup } from "@/components/archive/LoopList";
 import { STORED } from "@/lib/crafting";
 
-// Each dish named by a table, with what it raises; the page draws its whole
-// recipe from the book.
-function dishCards(ids: string[]): DishCard[] {
+// Each dish named by a table, in the page's language, with what it raises; the
+// page draws its whole recipe from the book.
+function dishCards(ids: string[], names: Record<string, string>): DishCard[] {
   return ids.flatMap((id) => {
     const item = STORED[id];
     return item
       ? [
           {
             id,
-            name: item.name,
+            name: names[id] ?? item.name,
             caption: item.food ? `${item.food.stat} ${item.food.bonus}` : "",
           },
         ]
@@ -58,6 +58,8 @@ export type StatTable = {
   trees?: LoopGroup[];
   // Dishes drawn with their whole recipe, built here from `recipes.json`.
   dishes?: DishCard[];
+  // The recipe items' names in the page's language, for a table of trees.
+  names?: Record<string, string>;
 };
 
 export type Topic = { slug: string; title: string; fact: string };
@@ -115,7 +117,8 @@ export function topicOf(slug: string, language: Language = "en") {
   return data.order.includes(slug) ? pageTopic(slug, language) : undefined;
 }
 
-function printed(table: RawTable, style: NumberStyle): StatTable {
+function printed(table: RawTable, language: Language): StatTable {
+  const style = NUMBERS[language];
   const {
     head,
     kinds,
@@ -144,13 +147,14 @@ function printed(table: RawTable, style: NumberStyle): StatTable {
     ...(icons && sprite ? { icons, sprite } : {}),
     ...(items && sprite ? { items, sprite } : {}),
     ...(trees && sprite ? { trees, sprite } : {}),
-    ...(dishes ? { dishes: dishCards(dishes) } : {}),
+    ...(dishes ? { dishes: dishCards(dishes, recipeNames(language)) } : {}),
+    ...(trees || dishes ? { names: recipeNames(language) } : {}),
   };
 }
 
 export function tablesOf(slug: string, language: Language = "en") {
   const tables = Object.entries(pagesIn(language)[slug].tables).map(
-    ([name, table]) => [name, printed(table, NUMBERS[language])] as const,
+    ([name, table]) => [name, printed(table, language)] as const,
   );
   return { ...Object.fromEntries(tables), ...itemTables(slug, language) };
 }

@@ -56,6 +56,21 @@ export function resolved<T>(value: T, catalogue: Catalogue): T {
   return value;
 }
 
+// The catalogue's prefix of a recipe item's name, the item's id after it
+// (written by the generator's `loc_emit.py catalogue` from the game's tables).
+const RECIPE_NAME = "recipes.";
+
+// The recipe items' names in a language, by item id, for the recipe book; an
+// item missing here keeps its English name. English has none: the book's names
+// are English already.
+export function recipeNames(language: Language): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(catalogueOf(language))
+      .filter(([key]) => key.startsWith(RECIPE_NAME))
+      .map(([key, name]) => [key.slice(RECIPE_NAME.length), name]),
+  );
+}
+
 // A text of the guides menu (a group's or a guide's title) on the server.
 export function menuText(language: Language, key: string) {
   return catalogueOf(language)[key] ?? ENGLISH[key] ?? key;
