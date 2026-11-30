@@ -15,10 +15,10 @@ import messagesEn from "@/lib/i18n/en.json";
 import messagesEs from "@/lib/i18n/es.json";
 import messagesRu from "@/lib/i18n/ru.json";
 import type { Language } from "@/lib/i18n/languages";
-import { catalogueOf, recipeNames, resolved } from "@/lib/i18n/statistics";
+import { catalogueOf, recipeTexts, resolved } from "@/lib/i18n/statistics";
 import type { DishCard } from "@/components/archive/DishList";
 import type { LoopGroup } from "@/components/archive/LoopList";
-import { STORED } from "@/lib/crafting";
+import { STORED, type RecipeTexts } from "@/lib/crafting";
 
 // Each dish named by a table, in the page's language, with what it raises; the
 // page draws its whole recipe from the book.
@@ -58,8 +58,8 @@ export type StatTable = {
   trees?: LoopGroup[];
   // Dishes drawn with their whole recipe, built here from `recipes.json`.
   dishes?: DishCard[];
-  // The recipe items' names in the page's language, for a table of trees.
-  names?: Record<string, string>;
+  // The recipe items' texts in the page's language, for a table of trees.
+  texts?: RecipeTexts;
 };
 
 export type Topic = { slug: string; title: string; fact: string };
@@ -147,8 +147,10 @@ function printed(table: RawTable, language: Language): StatTable {
     ...(icons && sprite ? { icons, sprite } : {}),
     ...(items && sprite ? { items, sprite } : {}),
     ...(trees && sprite ? { trees, sprite } : {}),
-    ...(dishes ? { dishes: dishCards(dishes, recipeNames(language)) } : {}),
-    ...(trees || dishes ? { names: recipeNames(language) } : {}),
+    ...(dishes
+      ? { dishes: dishCards(dishes, recipeTexts(language).names) }
+      : {}),
+    ...(trees || dishes ? { texts: recipeTexts(language) } : {}),
   };
 }
 

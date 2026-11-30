@@ -169,21 +169,21 @@ function widgetsOf(
       name,
       function Widget() {
         const spec = charts[name];
-        if (table.dishes) {
+        if (table.dishes && table.texts) {
           return (
             <DishList
               dishes={table.dishes}
               note={table.note}
-              names={table.names ?? {}}
+              texts={table.texts}
             />
           );
         }
-        if (table.trees) {
+        if (table.trees && table.texts) {
           return (
             <LoopList
               groups={table.trees}
               note={table.note}
-              names={table.names ?? {}}
+              texts={table.texts}
             />
           );
         }

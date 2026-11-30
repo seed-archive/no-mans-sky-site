@@ -18355,7 +18355,7 @@
       "value": 24
     },
     "F_ALL_COM_L1": {
-      "description": "UI_FISH_ALL_COM_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -18369,7 +18369,7 @@
       "value": 3000
     },
     "F_ALL_COM_M1": {
-      "description": "UI_FISH_ALL_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+32%",
         "full": false,
@@ -18383,7 +18383,7 @@
       "value": 2000
     },
     "F_ALL_COM_M2": {
-      "description": "UI_FISH_ALL_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -18397,7 +18397,7 @@
       "value": 2000
     },
     "F_ALL_COM_S1": {
-      "description": "UI_FISH_ALL_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -18411,7 +18411,7 @@
       "value": 1000
     },
     "F_ALL_COM_S2": {
-      "description": "UI_FISH_ALL_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+26%",
         "full": false,
@@ -18425,7 +18425,7 @@
       "value": 1000
     },
     "F_ALL_COM_S3": {
-      "description": "UI_FISH_ALL_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+23%",
         "full": false,
@@ -18439,7 +18439,7 @@
       "value": 1000
     },
     "F_ALL_COM_XL": {
-      "description": "UI_FISH_ALL_COM_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+34%",
         "full": false,
@@ -18453,7 +18453,7 @@
       "value": 5000
     },
     "F_ALL_EPIC_L1": {
-      "description": "UI_FISH_ALL_EPIC_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+36%",
         "full": false,
@@ -18467,7 +18467,7 @@
       "value": 30000
     },
     "F_ALL_EPIC_M1": {
-      "description": "UI_FISH_ALL_EPIC_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -18481,7 +18481,7 @@
       "value": 20000
     },
     "F_ALL_EPIC_S1": {
-      "description": "UI_FISH_ALL_EPIC_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+24%",
         "full": false,
@@ -18495,7 +18495,7 @@
       "value": 10000
     },
     "F_ALL_EPIC_XL": {
-      "description": "UI_FISH_ALL_EPIC_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+33%",
         "full": false,
@@ -18565,7 +18565,7 @@
       "value": 200000
     },
     "F_ALL_RARE_L1": {
-      "description": "UI_FISH_ALL_RARE_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -18579,7 +18579,7 @@
       "value": 10000
     },
     "F_ALL_RARE_M1": {
-      "description": "UI_FISH_ALL_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+27%",
         "full": false,
@@ -18593,7 +18593,7 @@
       "value": 5000
     },
     "F_ALL_RARE_M2": {
-      "description": "UI_FISH_ALL_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+26%",
         "full": false,
@@ -18607,7 +18607,7 @@
       "value": 5000
     },
     "F_ALL_RARE_S1": {
-      "description": "UI_FISH_ALL_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -18621,7 +18621,7 @@
       "value": 3000
     },
     "F_ALL_RARE_S2": {
-      "description": "UI_FISH_ALL_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+26%",
         "full": false,
@@ -18635,7 +18635,7 @@
       "value": 3000
     },
     "F_ALL_RARE_XL": {
-      "description": "UI_FISH_ALL_RARE_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+38%",
         "full": false,
@@ -18649,7 +18649,7 @@
       "value": 20000
     },
     "F_COLD_COM_L1": {
-      "description": "UI_FISH_COLD_COM_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+34%",
         "full": false,
@@ -18663,7 +18663,7 @@
       "value": 3000
     },
     "F_COLD_COM_M1": {
-      "description": "UI_FISH_COLD_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+22%",
         "full": false,
@@ -18677,7 +18677,7 @@
       "value": 2000
     },
     "F_COLD_COM_M2": {
-      "description": "UI_FISH_COLD_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+25%",
         "full": false,
@@ -18691,7 +18691,7 @@
       "value": 2000
     },
     "F_COLD_COM_S1": {
-      "description": "UI_FISH_COLD_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+24%",
         "full": false,
@@ -18705,7 +18705,7 @@
       "value": 1000
     },
     "F_COLD_COM_S2": {
-      "description": "UI_FISH_COLD_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -18719,7 +18719,7 @@
       "value": 1000
     },
     "F_COLD_COM_S3": {
-      "description": "UI_FISH_COLD_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+22%",
         "full": false,
@@ -18733,7 +18733,7 @@
       "value": 1000
     },
     "F_COLD_COM_XL": {
-      "description": "UI_FISH_COLD_COM_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+33%",
         "full": false,
@@ -18747,7 +18747,7 @@
       "value": 5000
     },
     "F_COLD_EPIC_L1": {
-      "description": "UI_FISH_COLD_EPIC_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+27%",
         "full": false,
@@ -18761,7 +18761,7 @@
       "value": 30000
     },
     "F_COLD_EPIC_M1": {
-      "description": "UI_FISH_COLD_EPIC_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+38%",
         "full": false,
@@ -18775,7 +18775,7 @@
       "value": 20000
     },
     "F_COLD_EPIC_S1": {
-      "description": "UI_FISH_COLD_EPIC_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+21%",
         "full": false,
@@ -18789,7 +18789,7 @@
       "value": 10000
     },
     "F_COLD_EPIC_XL": {
-      "description": "UI_FISH_COLD_EPIC_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+38%",
         "full": false,
@@ -18859,7 +18859,7 @@
       "value": 200000
     },
     "F_COLD_RARE_L1": {
-      "description": "UI_FISH_COLD_RARE_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+26%",
         "full": false,
@@ -18873,7 +18873,7 @@
       "value": 10000
     },
     "F_COLD_RARE_M1": {
-      "description": "UI_FISH_COLD_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+25%",
         "full": false,
@@ -18887,7 +18887,7 @@
       "value": 5000
     },
     "F_COLD_RARE_M2": {
-      "description": "UI_FISH_COLD_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+32%",
         "full": false,
@@ -18901,7 +18901,7 @@
       "value": 5000
     },
     "F_COLD_RARE_S1": {
-      "description": "UI_FISH_COLD_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+23%",
         "full": false,
@@ -18915,7 +18915,7 @@
       "value": 3000
     },
     "F_COLD_RARE_S2": {
-      "description": "UI_FISH_COLD_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+21%",
         "full": false,
@@ -18929,7 +18929,7 @@
       "value": 3000
     },
     "F_COLD_RARE_XL": {
-      "description": "UI_FISH_COLD_RARE_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+37%",
         "full": false,
@@ -18943,7 +18943,7 @@
       "value": 20000
     },
     "F_DEEP_COM_L1": {
-      "description": "UI_FISH_DEEP_COM_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+25%",
         "full": false,
@@ -18957,7 +18957,7 @@
       "value": 3000
     },
     "F_DEEP_COM_M1": {
-      "description": "UI_FISH_DEEP_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+23%",
         "full": false,
@@ -18971,7 +18971,7 @@
       "value": 2000
     },
     "F_DEEP_COM_M2": {
-      "description": "UI_FISH_DEEP_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+26%",
         "full": false,
@@ -18985,7 +18985,7 @@
       "value": 2000
     },
     "F_DEEP_COM_S1": {
-      "description": "UI_FISH_DEEP_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+20%",
         "full": false,
@@ -18999,7 +18999,7 @@
       "value": 1000
     },
     "F_DEEP_COM_S2": {
-      "description": "UI_FISH_DEEP_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+23%",
         "full": false,
@@ -19013,7 +19013,7 @@
       "value": 1000
     },
     "F_DEEP_COM_S3": {
-      "description": "UI_FISH_DEEP_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+19%",
         "full": false,
@@ -19027,7 +19027,7 @@
       "value": 1000
     },
     "F_DEEP_COM_XL": {
-      "description": "UI_FISH_DEEP_COM_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -19041,7 +19041,7 @@
       "value": 5000
     },
     "F_DEEP_EPIC_L1": {
-      "description": "UI_FISH_DEEP_EPIC_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+37%",
         "full": false,
@@ -19055,7 +19055,7 @@
       "value": 30000
     },
     "F_DEEP_EPIC_M1": {
-      "description": "UI_FISH_DEEP_EPIC_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+34%",
         "full": false,
@@ -19069,7 +19069,7 @@
       "value": 20000
     },
     "F_DEEP_EPIC_S1": {
-      "description": "UI_FISH_DEEP_EPIC_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -19083,7 +19083,7 @@
       "value": 10000
     },
     "F_DEEP_EPIC_XL": {
-      "description": "UI_FISH_DEEP_EPIC_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+33%",
         "full": false,
@@ -19153,7 +19153,7 @@
       "value": 200000
     },
     "F_DEEP_RARE_L1": {
-      "description": "UI_FISH_DEEP_RARE_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+32%",
         "full": false,
@@ -19167,7 +19167,7 @@
       "value": 10000
     },
     "F_DEEP_RARE_M1": {
-      "description": "UI_FISH_DEEP_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+22%",
         "full": false,
@@ -19181,7 +19181,7 @@
       "value": 5000
     },
     "F_DEEP_RARE_M2": {
-      "description": "UI_FISH_DEEP_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+27%",
         "full": false,
@@ -19195,7 +19195,7 @@
       "value": 5000
     },
     "F_DEEP_RARE_S1": {
-      "description": "UI_FISH_DEEP_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+29%",
         "full": false,
@@ -19209,7 +19209,7 @@
       "value": 3000
     },
     "F_DEEP_RARE_S2": {
-      "description": "UI_FISH_DEEP_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+21%",
         "full": false,
@@ -19223,7 +19223,7 @@
       "value": 3000
     },
     "F_DEEP_RARE_XL": {
-      "description": "UI_FISH_DEEP_RARE_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -19237,7 +19237,7 @@
       "value": 20000
     },
     "F_DUST_COM_L1": {
-      "description": "UI_FISH_DUST_COM_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+24%",
         "full": false,
@@ -19251,7 +19251,7 @@
       "value": 3000
     },
     "F_DUST_COM_M1": {
-      "description": "UI_FISH_DUST_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+22%",
         "full": false,
@@ -19265,7 +19265,7 @@
       "value": 2000
     },
     "F_DUST_COM_M2": {
-      "description": "UI_FISH_DUST_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+31%",
         "full": false,
@@ -19279,7 +19279,7 @@
       "value": 2000
     },
     "F_DUST_COM_S1": {
-      "description": "UI_FISH_DUST_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+20%",
         "full": false,
@@ -19293,7 +19293,7 @@
       "value": 1000
     },
     "F_DUST_COM_S2": {
-      "description": "UI_FISH_DUST_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -19307,7 +19307,7 @@
       "value": 1000
     },
     "F_DUST_COM_S3": {
-      "description": "UI_FISH_DUST_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+21%",
         "full": false,
@@ -19321,7 +19321,7 @@
       "value": 1000
     },
     "F_DUST_COM_XL": {
-      "description": "UI_FISH_DUST_COM_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -19335,7 +19335,7 @@
       "value": 5000
     },
     "F_DUST_EPIC_L1": {
-      "description": "UI_FISH_DUST_EPIC_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+37%",
         "full": false,
@@ -19349,7 +19349,7 @@
       "value": 30000
     },
     "F_DUST_EPIC_M1": {
-      "description": "UI_FISH_DUST_EPIC_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -19363,7 +19363,7 @@
       "value": 20000
     },
     "F_DUST_EPIC_S1": {
-      "description": "UI_FISH_DUST_EPIC_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+23%",
         "full": false,
@@ -19377,7 +19377,7 @@
       "value": 10000
     },
     "F_DUST_EPIC_XL": {
-      "description": "UI_FISH_DUST_EPIC_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+39%",
         "full": false,
@@ -19447,7 +19447,7 @@
       "value": 200000
     },
     "F_DUST_RARE_L1": {
-      "description": "UI_FISH_DUST_RARE_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+35%",
         "full": false,
@@ -19461,7 +19461,7 @@
       "value": 10000
     },
     "F_DUST_RARE_M1": {
-      "description": "UI_FISH_DUST_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+29%",
         "full": false,
@@ -19475,7 +19475,7 @@
       "value": 5000
     },
     "F_DUST_RARE_M2": {
-      "description": "UI_FISH_DUST_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -19489,7 +19489,7 @@
       "value": 5000
     },
     "F_DUST_RARE_S1": {
-      "description": "UI_FISH_DUST_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+32%",
         "full": false,
@@ -19503,7 +19503,7 @@
       "value": 3000
     },
     "F_DUST_RARE_S2": {
-      "description": "UI_FISH_DUST_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+25%",
         "full": false,
@@ -19517,7 +19517,7 @@
       "value": 3000
     },
     "F_DUST_RARE_XL": {
-      "description": "UI_FISH_DUST_RARE_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+40%",
         "full": false,
@@ -19531,7 +19531,7 @@
       "value": 20000
     },
     "F_GAS_COM_L1": {
-      "description": "UI_FISH_GAS_COM_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+31%",
         "full": false,
@@ -19545,7 +19545,7 @@
       "value": 3000
     },
     "F_GAS_COM_M1": {
-      "description": "UI_FISH_GAS_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -19559,7 +19559,7 @@
       "value": 2000
     },
     "F_GAS_COM_M2": {
-      "description": "UI_FISH_GAS_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+29%",
         "full": false,
@@ -19573,7 +19573,7 @@
       "value": 2000
     },
     "F_GAS_COM_S1": {
-      "description": "UI_FISH_GAS_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+25%",
         "full": false,
@@ -19587,7 +19587,7 @@
       "value": 1000
     },
     "F_GAS_COM_S2": {
-      "description": "UI_FISH_GAS_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+20%",
         "full": false,
@@ -19601,7 +19601,7 @@
       "value": 1000
     },
     "F_GAS_COM_S3": {
-      "description": "UI_FISH_GAS_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+25%",
         "full": false,
@@ -19615,7 +19615,7 @@
       "value": 1000
     },
     "F_GAS_COM_XL": {
-      "description": "UI_FISH_GAS_COM_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+27%",
         "full": false,
@@ -19629,7 +19629,7 @@
       "value": 5000
     },
     "F_GAS_EPIC_L1": {
-      "description": "UI_FISH_GAS_EPIC_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+39%",
         "full": false,
@@ -19643,7 +19643,7 @@
       "value": 30000
     },
     "F_GAS_EPIC_M1": {
-      "description": "UI_FISH_GAS_EPIC_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -19657,7 +19657,7 @@
       "value": 20000
     },
     "F_GAS_EPIC_S1": {
-      "description": "UI_FISH_GAS_EPIC_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+26%",
         "full": false,
@@ -19671,7 +19671,7 @@
       "value": 10000
     },
     "F_GAS_EPIC_XL": {
-      "description": "UI_FISH_GAS_EPIC_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+39%",
         "full": false,
@@ -19741,7 +19741,7 @@
       "value": 200000
     },
     "F_GAS_RARE_L1": {
-      "description": "UI_FISH_GAS_RARE_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+26%",
         "full": false,
@@ -19755,7 +19755,7 @@
       "value": 10000
     },
     "F_GAS_RARE_M1": {
-      "description": "UI_FISH_GAS_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+33%",
         "full": false,
@@ -19769,7 +19769,7 @@
       "value": 5000
     },
     "F_GAS_RARE_M2": {
-      "description": "UI_FISH_GAS_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+24%",
         "full": false,
@@ -19783,7 +19783,7 @@
       "value": 5000
     },
     "F_GAS_RARE_S1": {
-      "description": "UI_FISH_GAS_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+27%",
         "full": false,
@@ -19797,7 +19797,7 @@
       "value": 3000
     },
     "F_GAS_RARE_S2": {
-      "description": "UI_FISH_GAS_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+32%",
         "full": false,
@@ -19811,7 +19811,7 @@
       "value": 3000
     },
     "F_GAS_RARE_XL": {
-      "description": "UI_FISH_GAS_RARE_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+33%",
         "full": false,
@@ -19825,7 +19825,7 @@
       "value": 20000
     },
     "F_HOT_COM_L1": {
-      "description": "UI_FISH_HOT_COM_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -19839,7 +19839,7 @@
       "value": 3000
     },
     "F_HOT_COM_M1": {
-      "description": "UI_FISH_HOT_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+29%",
         "full": false,
@@ -19853,7 +19853,7 @@
       "value": 2000
     },
     "F_HOT_COM_M2": {
-      "description": "UI_FISH_HOT_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+23%",
         "full": false,
@@ -19867,7 +19867,7 @@
       "value": 2000
     },
     "F_HOT_COM_S1": {
-      "description": "UI_FISH_HOT_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+21%",
         "full": false,
@@ -19881,7 +19881,7 @@
       "value": 1000
     },
     "F_HOT_COM_S2": {
-      "description": "UI_FISH_HOT_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+25%",
         "full": false,
@@ -19895,7 +19895,7 @@
       "value": 1000
     },
     "F_HOT_COM_S3": {
-      "description": "UI_FISH_HOT_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+29%",
         "full": false,
@@ -19909,7 +19909,7 @@
       "value": 1000
     },
     "F_HOT_COM_XL": {
-      "description": "UI_FISH_HOT_COM_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+35%",
         "full": false,
@@ -19923,7 +19923,7 @@
       "value": 5000
     },
     "F_HOT_EPIC_L1": {
-      "description": "UI_FISH_HOT_EPIC_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+29%",
         "full": false,
@@ -19937,7 +19937,7 @@
       "value": 30000
     },
     "F_HOT_EPIC_M1": {
-      "description": "UI_FISH_HOT_EPIC_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -19951,7 +19951,7 @@
       "value": 20000
     },
     "F_HOT_EPIC_S1": {
-      "description": "UI_FISH_HOT_EPIC_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+29%",
         "full": false,
@@ -19965,7 +19965,7 @@
       "value": 10000
     },
     "F_HOT_EPIC_XL": {
-      "description": "UI_FISH_HOT_EPIC_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+39%",
         "full": false,
@@ -20035,7 +20035,7 @@
       "value": 200000
     },
     "F_HOT_RARE_L1": {
-      "description": "UI_FISH_HOT_RARE_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -20049,7 +20049,7 @@
       "value": 10000
     },
     "F_HOT_RARE_M1": {
-      "description": "UI_FISH_HOT_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+33%",
         "full": false,
@@ -20063,7 +20063,7 @@
       "value": 5000
     },
     "F_HOT_RARE_M2": {
-      "description": "UI_FISH_HOT_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -20077,7 +20077,7 @@
       "value": 5000
     },
     "F_HOT_RARE_S1": {
-      "description": "UI_FISH_HOT_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+32%",
         "full": false,
@@ -20091,7 +20091,7 @@
       "value": 3000
     },
     "F_HOT_RARE_S2": {
-      "description": "UI_FISH_HOT_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -20105,7 +20105,7 @@
       "value": 3000
     },
     "F_HOT_RARE_XL": {
-      "description": "UI_FISH_HOT_RARE_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+32%",
         "full": false,
@@ -20119,7 +20119,7 @@
       "value": 20000
     },
     "F_LUSH_COM_L1": {
-      "description": "UI_FISH_LUSH_COM_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+24%",
         "full": false,
@@ -20133,7 +20133,7 @@
       "value": 3000
     },
     "F_LUSH_COM_M1": {
-      "description": "UI_FISH_LUSH_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -20147,7 +20147,7 @@
       "value": 2000
     },
     "F_LUSH_COM_M2": {
-      "description": "UI_FISH_LUSH_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -20161,7 +20161,7 @@
       "value": 2000
     },
     "F_LUSH_COM_S1": {
-      "description": "UI_FISH_LUSH_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -20175,7 +20175,7 @@
       "value": 1000
     },
     "F_LUSH_COM_S2": {
-      "description": "UI_FISH_LUSH_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -20189,7 +20189,7 @@
       "value": 1000
     },
     "F_LUSH_COM_S3": {
-      "description": "UI_FISH_LUSH_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+23%",
         "full": false,
@@ -20203,7 +20203,7 @@
       "value": 1000
     },
     "F_LUSH_COM_XL": {
-      "description": "UI_FISH_LUSH_COM_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+34%",
         "full": false,
@@ -20217,7 +20217,7 @@
       "value": 5000
     },
     "F_LUSH_EPIC_L1": {
-      "description": "UI_FISH_LUSH_EPIC_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+34%",
         "full": false,
@@ -20231,7 +20231,7 @@
       "value": 30000
     },
     "F_LUSH_EPIC_M1": {
-      "description": "UI_FISH_LUSH_EPIC_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+37%",
         "full": false,
@@ -20245,7 +20245,7 @@
       "value": 20000
     },
     "F_LUSH_EPIC_S1": {
-      "description": "UI_FISH_LUSH_EPIC_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -20259,7 +20259,7 @@
       "value": 10000
     },
     "F_LUSH_EPIC_XL": {
-      "description": "UI_FISH_LUSH_EPIC_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+41%",
         "full": false,
@@ -20329,7 +20329,7 @@
       "value": 200000
     },
     "F_LUSH_RARE_L1": {
-      "description": "UI_FISH_LUSH_RARE_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+24%",
         "full": false,
@@ -20343,7 +20343,7 @@
       "value": 10000
     },
     "F_LUSH_RARE_M1": {
-      "description": "UI_FISH_LUSH_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+32%",
         "full": false,
@@ -20357,7 +20357,7 @@
       "value": 5000
     },
     "F_LUSH_RARE_M2": {
-      "description": "UI_FISH_LUSH_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -20371,7 +20371,7 @@
       "value": 5000
     },
     "F_LUSH_RARE_S1": {
-      "description": "UI_FISH_LUSH_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+22%",
         "full": false,
@@ -20385,7 +20385,7 @@
       "value": 3000
     },
     "F_LUSH_RARE_S2": {
-      "description": "UI_FISH_LUSH_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -20399,7 +20399,7 @@
       "value": 3000
     },
     "F_LUSH_RARE_XL": {
-      "description": "UI_FISH_LUSH_RARE_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+29%",
         "full": false,
@@ -20413,7 +20413,7 @@
       "value": 20000
     },
     "F_ODD_COM_L1": {
-      "description": "UI_FISH_ODD_COM_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+23%",
         "full": false,
@@ -20427,7 +20427,7 @@
       "value": 3000
     },
     "F_ODD_COM_M1": {
-      "description": "UI_FISH_ODD_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -20441,7 +20441,7 @@
       "value": 2000
     },
     "F_ODD_COM_M2": {
-      "description": "UI_FISH_ODD_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+21%",
         "full": false,
@@ -20455,7 +20455,7 @@
       "value": 2000
     },
     "F_ODD_COM_S1": {
-      "description": "UI_FISH_ODD_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+21%",
         "full": false,
@@ -20469,7 +20469,7 @@
       "value": 1000
     },
     "F_ODD_COM_S2": {
-      "description": "UI_FISH_ODD_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+20%",
         "full": false,
@@ -20483,7 +20483,7 @@
       "value": 1000
     },
     "F_ODD_COM_S3": {
-      "description": "UI_FISH_ODD_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+26%",
         "full": false,
@@ -20497,7 +20497,7 @@
       "value": 1000
     },
     "F_ODD_COM_XL": {
-      "description": "UI_FISH_ODD_COM_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+27%",
         "full": false,
@@ -20511,7 +20511,7 @@
       "value": 5000
     },
     "F_ODD_EPIC_L1": {
-      "description": "UI_FISH_ODD_EPIC_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+33%",
         "full": false,
@@ -20525,7 +20525,7 @@
       "value": 30000
     },
     "F_ODD_EPIC_M1": {
-      "description": "UI_FISH_ODD_EPIC_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+31%",
         "full": false,
@@ -20539,7 +20539,7 @@
       "value": 20000
     },
     "F_ODD_EPIC_S1": {
-      "description": "UI_FISH_ODD_EPIC_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+24%",
         "full": false,
@@ -20553,7 +20553,7 @@
       "value": 10000
     },
     "F_ODD_EPIC_XL": {
-      "description": "UI_FISH_ODD_EPIC_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -20623,7 +20623,7 @@
       "value": 200000
     },
     "F_ODD_RARE_L1": {
-      "description": "UI_FISH_ODD_RARE_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+25%",
         "full": false,
@@ -20637,7 +20637,7 @@
       "value": 10000
     },
     "F_ODD_RARE_M1": {
-      "description": "UI_FISH_ODD_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+25%",
         "full": false,
@@ -20651,7 +20651,7 @@
       "value": 5000
     },
     "F_ODD_RARE_M2": {
-      "description": "UI_FISH_ODD_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+33%",
         "full": false,
@@ -20665,7 +20665,7 @@
       "value": 5000
     },
     "F_ODD_RARE_S1": {
-      "description": "UI_FISH_ODD_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+31%",
         "full": false,
@@ -20679,7 +20679,7 @@
       "value": 3000
     },
     "F_ODD_RARE_S2": {
-      "description": "UI_FISH_ODD_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -20693,7 +20693,7 @@
       "value": 3000
     },
     "F_ODD_RARE_XL": {
-      "description": "UI_FISH_ODD_RARE_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+38%",
         "full": false,
@@ -20707,7 +20707,7 @@
       "value": 20000
     },
     "F_RAD_COM_L1": {
-      "description": "UI_FISH_RAD_COM_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -20721,7 +20721,7 @@
       "value": 3000
     },
     "F_RAD_COM_M1": {
-      "description": "UI_FISH_RAD_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+32%",
         "full": false,
@@ -20735,7 +20735,7 @@
       "value": 2000
     },
     "F_RAD_COM_M2": {
-      "description": "UI_FISH_RAD_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+26%",
         "full": false,
@@ -20749,7 +20749,7 @@
       "value": 2000
     },
     "F_RAD_COM_S1": {
-      "description": "UI_FISH_RAD_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+23%",
         "full": false,
@@ -20763,7 +20763,7 @@
       "value": 1000
     },
     "F_RAD_COM_S2": {
-      "description": "UI_FISH_RAD_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -20777,7 +20777,7 @@
       "value": 1000
     },
     "F_RAD_COM_S3": {
-      "description": "UI_FISH_RAD_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+21%",
         "full": false,
@@ -20791,7 +20791,7 @@
       "value": 1000
     },
     "F_RAD_COM_XL": {
-      "description": "UI_FISH_RAD_COM_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+24%",
         "full": false,
@@ -20805,7 +20805,7 @@
       "value": 5000
     },
     "F_RAD_EPIC_L1": {
-      "description": "UI_FISH_RAD_EPIC_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -20819,7 +20819,7 @@
       "value": 30000
     },
     "F_RAD_EPIC_M1": {
-      "description": "UI_FISH_RAD_EPIC_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+37%",
         "full": false,
@@ -20833,7 +20833,7 @@
       "value": 20000
     },
     "F_RAD_EPIC_S1": {
-      "description": "UI_FISH_RAD_EPIC_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+31%",
         "full": false,
@@ -20847,7 +20847,7 @@
       "value": 10000
     },
     "F_RAD_EPIC_XL": {
-      "description": "UI_FISH_RAD_EPIC_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+33%",
         "full": false,
@@ -20917,7 +20917,7 @@
       "value": 200000
     },
     "F_RAD_RARE_L1": {
-      "description": "UI_FISH_RAD_RARE_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+27%",
         "full": false,
@@ -20931,7 +20931,7 @@
       "value": 10000
     },
     "F_RAD_RARE_M1": {
-      "description": "UI_FISH_RAD_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+25%",
         "full": false,
@@ -20945,7 +20945,7 @@
       "value": 5000
     },
     "F_RAD_RARE_M2": {
-      "description": "UI_FISH_RAD_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+27%",
         "full": false,
@@ -20959,7 +20959,7 @@
       "value": 5000
     },
     "F_RAD_RARE_S1": {
-      "description": "UI_FISH_RAD_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+24%",
         "full": false,
@@ -20973,7 +20973,7 @@
       "value": 3000
     },
     "F_RAD_RARE_S2": {
-      "description": "UI_FISH_RAD_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+29%",
         "full": false,
@@ -20987,7 +20987,7 @@
       "value": 3000
     },
     "F_RAD_RARE_XL": {
-      "description": "UI_FISH_RAD_RARE_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+35%",
         "full": false,
@@ -21001,7 +21001,7 @@
       "value": 20000
     },
     "F_TOX_COM_L1": {
-      "description": "UI_FISH_TOX_COM_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+31%",
         "full": false,
@@ -21015,7 +21015,7 @@
       "value": 3000
     },
     "F_TOX_COM_M1": {
-      "description": "UI_FISH_TOX_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+24%",
         "full": false,
@@ -21029,7 +21029,7 @@
       "value": 2000
     },
     "F_TOX_COM_M2": {
-      "description": "UI_FISH_TOX_COM_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+27%",
         "full": false,
@@ -21043,7 +21043,7 @@
       "value": 2000
     },
     "F_TOX_COM_S1": {
-      "description": "UI_FISH_TOX_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+25%",
         "full": false,
@@ -21057,7 +21057,7 @@
       "value": 1000
     },
     "F_TOX_COM_S2": {
-      "description": "UI_FISH_TOX_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+30%",
         "full": false,
@@ -21071,7 +21071,7 @@
       "value": 1000
     },
     "F_TOX_COM_S3": {
-      "description": "UI_FISH_TOX_COM_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+21%",
         "full": false,
@@ -21085,7 +21085,7 @@
       "value": 1000
     },
     "F_TOX_COM_XL": {
-      "description": "UI_FISH_TOX_COM_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -21099,7 +21099,7 @@
       "value": 5000
     },
     "F_TOX_EPIC_L1": {
-      "description": "UI_FISH_TOX_EPIC_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+39%",
         "full": false,
@@ -21113,7 +21113,7 @@
       "value": 30000
     },
     "F_TOX_EPIC_M1": {
-      "description": "UI_FISH_TOX_EPIC_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+28%",
         "full": false,
@@ -21127,7 +21127,7 @@
       "value": 20000
     },
     "F_TOX_EPIC_S1": {
-      "description": "UI_FISH_TOX_EPIC_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+21%",
         "full": false,
@@ -21141,7 +21141,7 @@
       "value": 10000
     },
     "F_TOX_EPIC_XL": {
-      "description": "UI_FISH_TOX_EPIC_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+29%",
         "full": false,
@@ -21211,7 +21211,7 @@
       "value": 200000
     },
     "F_TOX_RARE_L1": {
-      "description": "UI_FISH_TOX_RARE_L_DESC",
+      "description": "",
       "food": {
         "bonus": "+29%",
         "full": false,
@@ -21225,7 +21225,7 @@
       "value": 10000
     },
     "F_TOX_RARE_M1": {
-      "description": "UI_FISH_TOX_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+25%",
         "full": false,
@@ -21239,7 +21239,7 @@
       "value": 5000
     },
     "F_TOX_RARE_M2": {
-      "description": "UI_FISH_TOX_RARE_M_DESC",
+      "description": "",
       "food": {
         "bonus": "+27%",
         "full": false,
@@ -21253,7 +21253,7 @@
       "value": 5000
     },
     "F_TOX_RARE_S1": {
-      "description": "UI_FISH_TOX_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+27%",
         "full": false,
@@ -21267,7 +21267,7 @@
       "value": 3000
     },
     "F_TOX_RARE_S2": {
-      "description": "UI_FISH_TOX_RARE_S_DESC",
+      "description": "",
       "food": {
         "bonus": "+24%",
         "full": false,
@@ -21281,7 +21281,7 @@
       "value": 3000
     },
     "F_TOX_RARE_XL": {
-      "description": "UI_FISH_TOX_RARE_XL_DESC",
+      "description": "",
       "food": {
         "bonus": "+36%",
         "full": false,

@@ -43,6 +43,14 @@ export type Stored = {
 
 export const STORED = recipes.items as Record<string, Stored>;
 
+// An item's texts in the page's language, by item id, from the game's tables:
+// its name, subtitle and description. A text missing keeps its English.
+export type RecipeTexts = {
+  names: Record<string, string>;
+  subtitles: Record<string, string>;
+  descriptions: Record<string, string>;
+};
+
 // A recipe takes one ingredient in the Portable Refiner, two in the Medium,
 // three in the Large (the owner, 2026-11-08); the Nutrient Processor and the
 // crafting menu take up to three as well.
