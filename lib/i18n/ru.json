@@ -3,6 +3,9 @@
     "crafting": {
       "amount": "{unit, select, kg {{n} кг} kgs {{n} кг/с} nutrition {{n} сытости} other {×{n}}}",
       "oneOf": "Одно из",
+      "short": "Кратко",
+      "full": "Полностью",
+      "depth": "Глубина дерева",
       "result": "Результат",
       "ingredients": "Ингредиенты",
       "kept": "Не расходуется",
