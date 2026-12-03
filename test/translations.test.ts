@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 
+import { MESSAGE_KEYS } from "@seed-archive/ui/localization";
 import { describe, expect, it } from "vitest";
 
 import menu from "../lib/archive/statistics-menu.json";
@@ -46,6 +47,15 @@ function keysOf(messages: Nested, prefix = ""): string[] {
       : keysOf(value, `${prefix}${key}.`),
   );
 }
+
+// The shared package's components read these labels from the site's messages.
+describe.each(LANGUAGES)("%s", (language) => {
+  it("holds every label @seed-archive/ui reads", () => {
+    const keys = keysOf(MESSAGES[language]);
+    const missing = MESSAGE_KEYS.filter((key) => !keys.includes(key));
+    expect(missing).toEqual([]);
+  });
+});
 
 const GUIDES = menu.flatMap((group) =>
   group.pages.map((page) => ({
