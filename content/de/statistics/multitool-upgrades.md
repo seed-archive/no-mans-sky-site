@@ -16,7 +16,7 @@ Der erste Wurf eines Werkzeugs wählt auch seinen Typ, also begrenzt der Typ, wo
 
 <!-- widget:raised -->
 
-Die Farbe eines Atlantideum sagt dir seinen Schaden, bevor du bezahlst. Gewehre, Wächter und Königliche verteilen sich über den ganzen Bereich, also lohnt es sich, gerade diese für ein hohes Ergebnis zu jagen.
+Die Farbe eines Atlantideum sagt dir seinen Schaden, bevor du bezahlst. Gewehre, Wächter und Exotische verteilen sich über den ganzen Bereich, also lohnt es sich, gerade diese für ein hohes Ergebnis zu jagen.
 
 ## Stäbe
 

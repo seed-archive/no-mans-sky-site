@@ -108,5 +108,46 @@
       "use": "поглотитель нутриентов",
       "avoid": ["переработчик нутриентов для экзокостюма"]
     }
+  },
+  "Royal multitool": {
+    "de": {
+      "use": "Exotisch",
+      "avoid": ["Königliches", "königliches", "Königlichen", "Königlicher"]
+    },
+    "es": {
+      "use": "Exótica",
+      "avoid": [
+        "una Real",
+        "una real",
+        "las Real",
+        "herramientas Real",
+        "multiherramienta Real",
+        "tipo Real",
+        "fila Real",
+        "Real o Experimental"
+      ]
+    },
+    "ru": {
+      "use": "экзотический",
+      "avoid": [
+        "королевский",
+        "королевских",
+        "королевские",
+        "Королевские",
+        "королевским",
+        "королевскими",
+        "Королевский мультитул"
+      ]
+    }
+  },
+  "Frozen biome": {
+    "de": { "use": "Gefroren", "avoid": ["\"Gefrorene\""] },
+    "ru": { "use": "Низкотемпературная", "avoid": ["Замерзший"] }
+  },
+  "Toxic biome": {
+    "de": { "use": "Giftig", "avoid": ["\"Toxische\""] }
+  },
+  "Abandoned": {
+    "de": { "use": "Verlassen", "avoid": ["\"Verlassene\""] }
   }
 }

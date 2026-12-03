@@ -355,7 +355,7 @@
     "rifle": "Rifle",
     "experimental": "Experimental",
     "alien": "Alienígena",
-    "royal": "Real",
+    "royal": "Exótica",
     "sentinel": "Centinela",
     "atlantid": "Atlantid",
     "atlantid-plain": "Atlantid, liso",
@@ -607,7 +607,7 @@
       "sentinel": "una de Centinela",
       "experimental": "una experimental",
       "alien": "una alienígena",
-      "royal": "una real"
+      "royal": "una exótica"
     },
     "ship": {
       "shuttle": "un transbordador",

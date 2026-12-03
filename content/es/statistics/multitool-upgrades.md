@@ -16,7 +16,7 @@ La primera tirada de una herramienta también elige su tipo, así que el tipo li
 
 <!-- widget:raised -->
 
-El color de una Atlantid te dice su daño antes de pagar. Los rifles, las Centinela y las Real se reparten por toda la franja, así que esas son las que vale la pena buscar para un resultado alto.
+El color de una Atlantid te dice su daño antes de pagar. Los rifles, las Centinela y las Exóticas se reparten por toda la franja, así que esas son las que vale la pena buscar para un resultado alto.
 
 ## Bastones
 
