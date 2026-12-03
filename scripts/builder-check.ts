@@ -3,7 +3,7 @@
 // is the identity); every group must be reached in some state, and every reached
 // group must stand on an option. Run with `npm run builder:check`.
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import {
@@ -90,7 +90,11 @@ for (const [ship, folder, dropped] of SHIPS) {
     readFileSync(join(ROOT, "lib/archive", `${ship}-groups.json`), "utf8"),
   ) as PartGroup[];
   const groups = rows.filter((group) => group.id !== dropped);
-  const core = treeCore(parts, groups);
+  const idsFile = join(ROOT, "lib/archive", `${ship}-ids.json`);
+  const ids = existsSync(idsFile)
+    ? (JSON.parse(readFileSync(idsFile, "utf8")) as Record<string, string>)
+    : {};
+  const core = treeCore(parts, groups, ids);
   const broken = core.start.findIndex((key) => key === undefined);
   if (broken >= 0) {
     fail(ship, `list ${broken} holds no part at the start`);

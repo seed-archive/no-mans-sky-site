@@ -59,8 +59,8 @@ export function Builder(props: { ship: ShipModule }) {
   const fail = useCallback(() => setFailed(true), []);
 
   const core = useMemo(
-    () => (parts ? treeCore(parts, ship.groups) : null),
-    [parts, ship.groups],
+    () => (parts ? treeCore(parts, ship.groups, ship.ids) : null),
+    [parts, ship.groups, ship.ids],
   );
   // The walk's state: the picks made here, from the start the core gives.
   const assignment =
