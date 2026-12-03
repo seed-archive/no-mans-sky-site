@@ -31,8 +31,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const quest = questOf((await props.params).slug);
   const language = await pageLanguage();
+  const quest = questOf((await props.params).slug, language);
   return quest
     ? localMetadata(questPath(quest.slug), {
         title: messageOf(language, "meta.page", {
@@ -46,12 +46,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function QuestPage(props: Props) {
-  const quest = questOf((await props.params).slug);
+  const { slug } = await props.params;
+  const path = questPath(slug);
+  const language = await requireTranslation(path);
+  const quest = questOf(slug, language);
   if (!quest) {
     notFound();
   }
-  const path = questPath(quest.slug);
-  const language = await requireTranslation(path);
   const trail = [
     { name: messageOf(language, "archive.home"), href: "/" },
     { name: messageOf(language, "archive.quests"), href: QUESTS_PATH },
