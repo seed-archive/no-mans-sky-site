@@ -1,6 +1,6 @@
 import "server-only";
 
-import type { MenuItem, MenuLine } from "@seed-archive/ui/menu";
+import type { MenuItem } from "@seed-archive/ui/menu";
 
 import data from "@/lib/archive/statistics.json";
 import statisticsMenu from "@/lib/archive/statistics-menu.json";
@@ -39,13 +39,13 @@ export function menuPath(menu: MenuItem[], href: string): MenuItem[] {
   return [];
 }
 
-// A guide's or a quest's `line` on an index: the shape `menuLine.page`
-// (`<link>{title}</link>: {fact}`) with the page's own title and fact from the
-// catalogue as values, so the index and the page's description share one
+// A guide's or a quest's line on an index is the shape `menuLine.page`
+// (`<link>{title}</link>: {fact}`) with these values, the page's own title and
+// fact from the catalogue, so the index and the page's description share one
 // sentence (the coordinator, 2026-11-30).
-function pageLine(slug: string, language: Language): MenuLine {
+function pageValues(slug: string, language: Language) {
   const { title, fact } = pageTopic(slug, language);
-  return { id: "menuLine.page", values: { title, fact } };
+  return { title, fact };
 }
 
 // The section's one menu (the portal's docs/seo.md, "One menu, one kind of
@@ -79,7 +79,8 @@ export function siteMenu(language: Language): MenuItem[] {
         children: group.pages.map((page) => ({
           label: menuText(language, page.title),
           href: href(guidePath(page.slug)),
-          line: pageLine(page.slug, language),
+          line: "menuLine.page",
+          lineValues: pageValues(page.slug, language),
         })),
       })),
     },
@@ -90,7 +91,8 @@ export function siteMenu(language: Language): MenuItem[] {
       children: data.quests.map((slug) => ({
         label: pageTopic(slug, language).title,
         href: href(questPath(slug)),
-        line: pageLine(slug, language),
+        line: "menuLine.page",
+        lineValues: pageValues(slug, language),
       })),
     },
     {

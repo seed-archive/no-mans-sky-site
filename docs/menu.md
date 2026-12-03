@@ -21,7 +21,7 @@ every `href` carries the language (`localPath`):
   - a section's or a tool group's own sentence, the lead of its index: `menuLine.<section>`,
     `menuLine.toolGroup.<group>`; a guide group has none;
   - a list of the Database: `kindLine.<kind>`; a tool: `toolLine.<tool>`;
-  - a guide or a quest: `{ id: "menuLine.page", values: { title, fact } }`, one shape a language
+  - a guide or a quest: `line: "menuLine.page"` with `lineValues: { title, fact }`, one shape a language
     (`<link>{title}</link>: {fact}`) with the page's title and `fact` from the catalogue (`pageTopic`) as ICU values,
     so the index and the page's description share one sentence and a title's quotes or braces stay as written.
 - **Tour marks**: a section's `tour` (`browse`, `statistics`, `tools`) and the header's `menuTour` (`menu`) are the
