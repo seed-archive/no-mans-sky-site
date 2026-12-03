@@ -10,7 +10,7 @@ Un lanzarrayos con tres módulos ilegales en un cuadrado, cada uno en su mejor t
 
 <!-- widget:ceiling -->
 
-El techo ilegal necesita suerte: un módulo ilegal sube tres o cuatro de sus estadísticas, y cada tirada tiene que caer en el extremo alto, lo que es raro. Los módulos de clase S siempre suben cuatro, así que su techo es el que la mayoría de los jugadores puede alcanzar. Los tres módulos se pueden mezclar, dos de clase S y uno ilegal, por ejemplo, pero no cuatro: un cuarto módulo de cualquier clase los desactiva todos. La multiherramienta Real que se mide más abajo, con sus propios módulos buenos pero no perfectos y sin ionizador junto a ellos, llegó a {{ownRoyal}} de lo que da su cuadrado con los mejores módulos.
+El techo ilegal necesita suerte: un módulo ilegal sube tres o cuatro de sus estadísticas, y cada tirada tiene que caer en el extremo alto, lo que es raro. Los módulos de clase S siempre suben cuatro, así que su techo es el que la mayoría de los jugadores puede alcanzar. Los tres módulos se pueden mezclar, dos de clase S y uno ilegal, por ejemplo, pero no cuatro: un cuarto módulo de cualquier clase los desactiva todos. La multiherramienta Exótica que se mide más abajo, con sus propios módulos buenos pero no perfectos y sin ionizador junto a ellos, llegó a {{ownRoyal}} de lo que da su cuadrado con los mejores módulos.
 
 ## Tecnología que ayuda a sus vecinos
 
@@ -44,7 +44,7 @@ El arma solo gana del espacio que tiene debajo. Un módulo gana de su espacio y 
 
 ## La prueba
 
-Una multiherramienta Real de clase S, el lanzarrayos y los mismos tres módulos de lanzarrayos de clase S, movidos de una disposición a otra. El número es el Daño potencial de la herramienta, a la derecha de la pantalla del inventario, y la regla de arriba da cada uno de ellos hasta la última cifra impresa.
+Una multiherramienta Exótica de clase S, el lanzarrayos y los mismos tres módulos de lanzarrayos de clase S, movidos de una disposición a otra. El número es el Daño potencial de la herramienta, a la derecha de la pantalla del inventario, y la regla de arriba da cada uno de ellos hasta la última cifra impresa.
 
 <!-- widget:layouts -->
 

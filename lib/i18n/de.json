@@ -355,7 +355,7 @@
     "rifle": "Gewehr",
     "experimental": "Experimentell",
     "alien": "Alien",
-    "royal": "Königlich",
+    "royal": "Exotisch",
     "sentinel": "Wächter",
     "atlantid": "Atlantideum",
     "atlantid-plain": "Atlantideum, schlicht",
@@ -607,7 +607,7 @@
       "sentinel": "ein Wächter-Multiwerkzeug",
       "experimental": "ein experimentelles",
       "alien": "ein Alien-Multiwerkzeug",
-      "royal": "ein königliches"
+      "royal": "ein exotisches"
     },
     "ship": {
       "shuttle": "ein Shuttle",

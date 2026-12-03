@@ -10,7 +10,7 @@ Ein Blitzwerfer mit drei illegalen Modulen auf einem Quadrat, jedes mit seinem b
 
 <!-- widget:ceiling -->
 
-Die illegale Obergrenze braucht Glück: Ein illegales Modul verbessert drei oder vier seiner Werte, und jeder Wurf muss am oberen Ende landen, was selten ist. Module der S-Klasse verbessern immer vier, also ist ihre Obergrenze die, die die meisten Spieler erreichen können. Die drei Module können gemischt werden, zwei S und eines illegal zum Beispiel, aber nicht vier: Ein viertes Modul jeder Klasse schaltet alle ab. Das weiter unten gemessene Königliche Multiwerkzeug, mit seinen eigenen guten, aber nicht perfekten Modulen und ohne Ionisator daneben, erreichte {{ownRoyal}} dessen, was sein Quadrat mit den besten Modulen gibt.
+Die illegale Obergrenze braucht Glück: Ein illegales Modul verbessert drei oder vier seiner Werte, und jeder Wurf muss am oberen Ende landen, was selten ist. Module der S-Klasse verbessern immer vier, also ist ihre Obergrenze die, die die meisten Spieler erreichen können. Die drei Module können gemischt werden, zwei S und eines illegal zum Beispiel, aber nicht vier: Ein viertes Modul jeder Klasse schaltet alle ab. Das weiter unten gemessene Exotische Multiwerkzeug, mit seinen eigenen guten, aber nicht perfekten Modulen und ohne Ionisator daneben, erreichte {{ownRoyal}} dessen, was sein Quadrat mit den besten Modulen gibt.
 
 ## Technologie, die ihren Nachbarn hilft
 
@@ -44,7 +44,7 @@ Die Waffe gewinnt nur vom Platz unter ihr. Ein Modul gewinnt von seinem Platz un
 
 ## Der Beweis
 
-Ein Königliches Multiwerkzeug der Klasse S, der Blitzwerfer und dieselben drei Blitzwerfer-Module der S-Klasse, von Anordnung zu Anordnung verschoben. Die Zahl ist das Schadenspotenzial des Werkzeugs, rechts auf dem Inventarbildschirm, und die Regel oben gibt jede von ihnen bis auf die gedruckte Ziffer.
+Ein Exotisches Multiwerkzeug der Klasse S, der Blitzwerfer und dieselben drei Blitzwerfer-Module der S-Klasse, von Anordnung zu Anordnung verschoben. Die Zahl ist das Schadenspotenzial des Werkzeugs, rechts auf dem Inventarbildschirm, und die Regel oben gibt jede von ihnen bis auf die gedruckte Ziffer.
 
 <!-- widget:layouts -->
 
