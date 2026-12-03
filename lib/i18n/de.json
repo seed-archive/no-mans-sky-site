@@ -189,6 +189,7 @@
     "cookingRecipes": "Rezepte des Nährstoffprozessors",
     "craftingRecipes": "Herstellungsrezepte",
     "noteLucky": "Selbst eines gefunden? <lucky>Wie viel Glück habe ich?</lucky> bewertet es von 0 bis 100.",
+    "noteLuckyItem": "Wie selten ist dieses? <lucky>Wie viel Glück habe ich?</lucky> öffnet sich mit ihm ausgefüllt und bewertet es von 0 bis 100.",
     "noteFinder": "Die Seite <finder>Wächter-Abfangjäger</finder> zeigt jede Form, die ein Abfangjäger annehmen kann.",
     "noteGalaxy": "Was der Typ einer Galaxie verändert, steht unter <galaxies>Galaxien</galaxies>.",
     "noteGrades": "Wie selten diese Buchstaben sind, steht unter <grades>Bewertungen der Kreaturen</grades>.",

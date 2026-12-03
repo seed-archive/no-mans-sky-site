@@ -189,6 +189,7 @@
     "cookingRecipes": "Fórmulas del procesador de nutrientes",
     "craftingRecipes": "Fórmulas de fabricación",
     "noteLucky": "¿Has encontrado uno propio? <lucky>¿Qué suerte he tenido?</lucky> lo puntúa de 0 a 100.",
+    "noteLuckyItem": "¿Qué tan raro es este? <lucky>¿Qué suerte he tenido?</lucky> se abre con él ya rellenado y lo puntúa de 0 a 100.",
     "noteFinder": "La página <finder>Interceptores centinela</finder> muestra cada forma que puede tomar un interceptor.",
     "noteGalaxy": "Lo que cambia el tipo de una galaxia está en <galaxies>galaxias</galaxies>.",
     "noteGrades": "Lo raras que son estas letras está en <grades>grados de las criaturas</grades>.",
