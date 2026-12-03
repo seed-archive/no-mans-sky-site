@@ -36,9 +36,9 @@ En un sistema pirata, un intento sale en S {{pirateS}} de las veces y en C {{pir
 
 Un sistema de riqueza alta da S solo {{highS}} de las veces, así que la mitad de los jugadores necesita {{highHalf, plural, one {# intento} other {# intentos}}}, y un sistema de riqueza baja nunca da S. Así que vuela primero a un sistema pirata: más o menos {{pirateOneIn}} sistemas lo es, marcado con una calavera en el mapa galáctico.
 
-## ¿Se puede comprar una clase S?
+## Comprar una clase S
 
-Sí, uno normal. Un sistema tiene tres cargueros normales propios, y sus flotas vuelan con esos tres. La página de [cargueros normales](/tools/freighter-finder) muestra todas las formas que puede tener un carguero normal. La clase de cada carguero se sortea a partir de la [riqueza](/guides/economy) del sistema cada vez que llega una flota: la clase S es {{pirateS}} de ellos en un sistema pirata, {{highS}} con riqueza alta, {{mediumS}} con riqueza media, y nunca con riqueza baja. Así que una flota no es la misma en cada visita, y volver a un mismo sistema muestra clases nuevas.
+Puedes comprar un carguero normal de clase S. Un sistema tiene tres cargueros normales propios, y sus flotas vuelan con esos tres. La página de [cargueros normales](/tools/freighter-finder) muestra todas las formas que puede tener un carguero normal. La clase de cada carguero se sortea a partir de la [riqueza](/guides/economy) del sistema cada vez que llega una flota: la clase S es {{pirateS}} de ellos en un sistema pirata, {{highS}} con riqueza alta, {{mediumS}} con riqueza media, y nunca con riqueza baja. Así que una flota no es la misma en cada visita, y volver a un mismo sistema muestra clases nuevas.
 
 El precio crece con los espacios y la clase. El juego parte de {{costBase, plural, one {# millón de unidades} other {# millones de unidades}}} por {{costSlots, plural, one {# espacio} other {# espacios}}}, multiplica por los espacios divididos entre {{costSlots}} elevados a {{costPower}}, y suma {{bonusB}} para la clase B, {{bonusA}} para la A y {{bonusS}} para la S. Un carguero pequeño de clase S cuesta {{smallS}} millones de unidades, uno grande {{largeS}} millones.
 

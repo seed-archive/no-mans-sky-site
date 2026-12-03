@@ -4,9 +4,9 @@
 
 <!-- widget:money -->
 
-## Refining for nanites
+## How do you get nanites from a refiner?
 
-Nanite Clusters are no good to sell: they are a currency of their own, and the table above leaves them out. Every refiner recipe that makes them, most clusters first:
+Refine one of the recipes below, which make Nanite Clusters, most clusters first. The clusters are a currency of their own, not something to sell, so the table above leaves them out.
 
 <!-- widget:nanites -->
 

@@ -14,9 +14,9 @@ Una nave corriente saca todos sus espacios de una sola lista, así que cada clas
 
 Sirve cualquier [estación espacial](/guides/space-stations) habitada o abandonada. Una estación abandonada no vende tecnología, pero sigue ofreciendo la mejora.
 
-## Estadísticas tras una mejora
+## ¿Cambian las mejoras las estadísticas?
 
-Cada paso de una mejora vuelve a sortear las estadísticas de la nave para la nueva clase y sustituye las anteriores. La tirada pertenece a la nave, así que una nave mejorada a S termina con las mismas estadísticas desde C o desde B. Una nave encontrada en una clase tira dos veces y se queda con la mejor de las dos, como muestra [estadísticas de las naves](/guides/ship-stats); una nave mejorada tiene solo una de esas tiradas, así que sus estadísticas suelen ser más bajas que las de una nave encontrada en esa clase. La mejora de una multiherramienta también vuelve a tirar a partir del propio objeto, como muestra [cómo mejorar una multiherramienta](/guides/multitool-upgrades).
+Sí: cada paso de una mejora vuelve a sortear las estadísticas de la nave para la nueva clase y sustituye las anteriores. La tirada pertenece a la nave, así que una nave mejorada a S termina con las mismas estadísticas desde C o desde B. Una nave encontrada en una clase tira dos veces y se queda con la mejor de las dos, como muestra [estadísticas de las naves](/guides/ship-stats); una nave mejorada tiene solo una de esas tiradas, así que sus estadísticas suelen ser más bajas que las de una nave encontrada en esa clase. La mejora de una multiherramienta también vuelve a tirar a partir del propio objeto, como muestra [cómo mejorar una multiherramienta](/guides/multitool-upgrades).
 
 Así que, si lo que quieres son las estadísticas, encuentra la nave en clase S. Si lo que quieres son los espacios, cualquier clase sirve. Los módulos se suman encima en ambos casos, y [vendedores de tecnología de las estaciones](/guides/technology-merchants) dice dónde se venden los de clase S.
 
