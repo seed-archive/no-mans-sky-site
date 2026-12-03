@@ -189,6 +189,7 @@
     "cookingRecipes": "Nutrient Processor recipes",
     "craftingRecipes": "Crafting recipes",
     "noteLucky": "Found one of your own? <lucky>How lucky am I?</lucky> scores it from 0 to 100.",
+    "noteLuckyItem": "How rare is this one? <lucky>How lucky am I?</lucky> opens with it filled in and scores it from 0 to 100.",
     "noteFinder": "The <finder>Sentinel Interceptors</finder> page shows every form an Interceptor can take.",
     "noteGalaxy": "What the type of a galaxy changes is under <galaxies>galaxies</galaxies>.",
     "noteGrades": "How rare these letters are is under <grades>creature grades</grades>.",

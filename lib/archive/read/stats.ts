@@ -1,4 +1,6 @@
 import { ITEMS } from "@/lib/archive/items";
+import { damageCard, scannerCard, type Cell } from "@/lib/archive/luck";
+import { luckTab, type LuckItem } from "@/lib/archive/luck-link";
 import { type Field, text } from "@/lib/archive/read/common";
 
 // The numbers that close an item's card: what it reads bare, with nothing
@@ -42,6 +44,21 @@ export function toolStats(tool: Record<string, unknown>): Field[] {
 // the two draws are its own model seed's. A row without them holds no claimed
 // base, and stays off. The terms of Manoeuvrability come with the item values.
 export function shipStats(ship: Record<string, unknown>): Field[] {
+  return baseStats(
+    shipCard(ship).map(([name, value]) => [SHIP_LABELS[name], value]),
+  );
+}
+
+// The card's row of each ship stat, by its name in `ITEMS.shipStats`.
+const SHIP_LABELS: Record<string, string> = {
+  damage: "archive.baseDamage",
+  shield: "archive.baseShield",
+  hyperdrive: "archive.baseHyperdrive",
+  agile: "archive.baseAgile",
+};
+
+// The numbers of the card, by stat name; none without the two model draws.
+function shipCard(ship: Record<string, unknown>): [string, number | null][] {
   const hull = text(ship.hull) ?? "";
   const rank = text(ship.class) ?? "C";
   const robot = hull === "interceptor";
@@ -53,18 +70,15 @@ export function shipStats(ship: Record<string, unknown>): Field[] {
     const base = percentOf(value);
     return base === null ? null : card(base * 100);
   };
-  return baseStats([
+  return [
+    ["damage", of(ship.base_damage, (base) => 33 + 4 * u1 + (base * 215) / 60)],
+    ["shield", of(ship.base_shield, (base) => 165 + base / 0.85)],
     [
-      "archive.baseDamage",
-      of(ship.base_damage, (base) => 33 + 4 * u1 + (base * 215) / 60),
-    ],
-    ["archive.baseShield", of(ship.base_shield, (base) => 165 + base / 0.85)],
-    [
-      "archive.baseHyperdrive",
+      "hyperdrive",
       of(ship.base_hyperdrive, (base) => (robot ? 601 + 6 * base : 101 + base)),
     ],
     [
-      "archive.baseAgile",
+      "agile",
       of(ship.base_agile, (base) => {
         const x = 1 + base / 100;
         const { agile } = ITEMS;
@@ -80,5 +94,61 @@ export function shipStats(ship: Record<string, unknown>): Field[] {
         );
       }),
     ],
-  ]);
+  ];
+}
+
+// The supercharged slots an item was found with: the natural ones, or all of
+// them where the record keeps no natural list (a class S find).
+function foundCells(item: Record<string, unknown>): Cell[] {
+  const cells = item.natural_supercharged ?? item.supercharged;
+  return Array.isArray(cells) ? (cells as Cell[]) : [];
+}
+
+// A card number as the record's card prints it, one decimal.
+const printed = (value: number) => value.toFixed(1);
+
+// A tool's form of How lucky am I: its Damage Potential (the Boltcaster's, a
+// beam's on an Atlantid) and its Scanner Range, as the bare tool's card reads.
+export function toolLuckItem(tool: Record<string, unknown>): LuckItem | null {
+  const type = text(tool.body);
+  const klass = ITEMS.classes.indexOf(text(tool.class) ?? "");
+  if (!type || klass < 0) {
+    return null;
+  }
+  const fields: Record<string, string> = {};
+  if (typeof tool.base_damage === "number") {
+    fields.damage = printed(damageCard(tool.base_damage, type));
+  }
+  if (typeof tool.base_scanner === "number") {
+    fields.scanner = printed(scannerCard(tool.base_scanner));
+  }
+  return {
+    tab: luckTab(false, type),
+    type,
+    klass,
+    cells: foundCells(tool),
+    fields,
+  };
+}
+
+// A claimed ship's form of How lucky am I: the numbers of its card.
+export function shipLuckItem(ship: Record<string, unknown>): LuckItem | null {
+  const type = text(ship.hull);
+  const klass = ITEMS.classes.indexOf(text(ship.class) ?? "");
+  if (!type || klass < 0) {
+    return null;
+  }
+  const fields: Record<string, string> = {};
+  for (const [name, value] of shipCard(ship)) {
+    if (value !== null) {
+      fields[name] = printed(value);
+    }
+  }
+  return {
+    tab: luckTab(true, type),
+    type,
+    klass,
+    cells: foundCells(ship),
+    fields,
+  };
 }
