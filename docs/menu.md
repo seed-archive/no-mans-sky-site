@@ -21,12 +21,9 @@ every `href` carries the language (`localPath`):
   - a section's or a tool group's own sentence, the lead of its index: `menuLine.<section>`,
     `menuLine.toolGroup.<group>`; a guide group has none;
   - a list of the Database: `kindLine.<kind>`; a tool: `toolLine.<tool>`;
-  - a guide or a quest: `pageLine.<slug>`, made on the server by `pageLines(language)` from one shape a language,
-    `menuLine.page` (`<link>{title}</link>: {fact}`), with the page's title and `fact` from the catalogue, so the index
-    and the page's description share one sentence. The layout adds these messages to the page's messages. The shared
-    `line` takes no values, so `pageLineOf` (`lib/i18n/messages.ts`) puts the title and the fact into the shape
-    itself, each quoted for ICU (`'`, braces, `<` and `>`), and `test/menu-lines.test.ts` checks that a title and a
-    fact holding those marks and `#` come out as written in every language.
+  - a guide or a quest: `{ id: "menuLine.page", values: { title, fact } }`, one shape a language
+    (`<link>{title}</link>: {fact}`) with the page's title and `fact` from the catalogue (`pageTopic`) as ICU values,
+    so the index and the page's description share one sentence and a title's quotes or braces stay as written.
 - **Tour marks**: a section's `tour` (`browse`, `statistics`, `tools`) and the header's `menuTour` (`menu`) are the
   `data-tour` marks `GuidedTour` lights on `/about`.
 

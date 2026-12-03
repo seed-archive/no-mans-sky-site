@@ -1,6 +1,6 @@
 import "server-only";
 
-import type { MenuItem } from "@seed-archive/ui/menu";
+import type { MenuItem, MenuLine } from "@seed-archive/ui/menu";
 
 import data from "@/lib/archive/statistics.json";
 import statisticsMenu from "@/lib/archive/statistics-menu.json";
@@ -21,7 +21,7 @@ import {
 import { pageTopic } from "@/lib/archive/statistics";
 import { TOOL_GROUPS } from "@/lib/archive/tools";
 import { localPath, type Language } from "@/lib/i18n/languages";
-import { messageOf, pageLineOf } from "@/lib/i18n/messages";
+import { messageOf } from "@/lib/i18n/messages";
 import { menuText } from "@/lib/i18n/statistics";
 
 // The entries from the menu's top down to the one at `href`, or none: the
@@ -39,20 +39,13 @@ export function menuPath(menu: MenuItem[], href: string): MenuItem[] {
   return [];
 }
 
-// A guide's or a quest's `line` on an index: one message a page, made on the
-// server from the shape `menuLine.page` (`<link>{title}</link>: {fact}`) with
-// the page's own title and fact from the catalogue, so the index and the
-// page's description share one sentence (the coordinator, 2026-11-30).
-const pageLine = (slug: string) => `pageLine.${slug}`;
-
-// Every guide's and quest's `line` in a language, for the page's messages.
-export function pageLines(language: Language): Record<string, string> {
-  return Object.fromEntries(
-    [...data.order, ...data.quests].map((slug) => {
-      const topic = pageTopic(slug, language);
-      return [pageLine(slug), pageLineOf(language, topic.title, topic.fact)];
-    }),
-  );
+// A guide's or a quest's `line` on an index: the shape `menuLine.page`
+// (`<link>{title}</link>: {fact}`) with the page's own title and fact from the
+// catalogue as values, so the index and the page's description share one
+// sentence (the coordinator, 2026-11-30).
+function pageLine(slug: string, language: Language): MenuLine {
+  const { title, fact } = pageTopic(slug, language);
+  return { id: "menuLine.page", values: { title, fact } };
 }
 
 // The section's one menu (the portal's docs/seo.md, "One menu, one kind of
@@ -86,7 +79,7 @@ export function siteMenu(language: Language): MenuItem[] {
         children: group.pages.map((page) => ({
           label: menuText(language, page.title),
           href: href(guidePath(page.slug)),
-          line: pageLine(page.slug),
+          line: pageLine(page.slug, language),
         })),
       })),
     },
@@ -97,7 +90,7 @@ export function siteMenu(language: Language): MenuItem[] {
       children: data.quests.map((slug) => ({
         label: pageTopic(slug, language).title,
         href: href(questPath(slug)),
-        line: pageLine(slug),
+        line: pageLine(slug, language),
       })),
     },
     {
