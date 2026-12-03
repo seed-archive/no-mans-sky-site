@@ -3,6 +3,8 @@
     "crafting": {
       "amount": "{unit, select, kg {{n} kg} kgs {{n} kg/s} nutrition {{n} nutrition} other {×{n}}}",
       "oneOf": "One of",
+      "result": "Result",
+      "ingredients": "Ingredients",
       "kept": "Not used up",
       "material": "Changes the product",
       "byproducts": "On the way you also get",

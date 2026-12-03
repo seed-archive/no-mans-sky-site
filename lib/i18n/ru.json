@@ -3,6 +3,8 @@
     "crafting": {
       "amount": "{unit, select, kg {{n} кг} kgs {{n} кг/с} nutrition {{n} сытости} other {×{n}}}",
       "oneOf": "Одно из",
+      "result": "Результат",
+      "ingredients": "Ингредиенты",
       "kept": "Не расходуется",
       "material": "Меняет результат",
       "byproducts": "Попутно вы получите",
