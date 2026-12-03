@@ -4,6 +4,7 @@ import { itemNumbers, itemTables } from "@/lib/archive/item-tables";
 import {
   printCell,
   printValue,
+  shownNumber,
   type ItemPart,
   type NumberStyle,
   type RawTable,
@@ -209,12 +210,10 @@ function rawNumbers(slug: string, language: Language) {
   const numbers = (page?.numbers ?? data.numbers) as Record<string, Value>;
   const out: Record<string, number> = {};
   for (const [name, value] of Object.entries(numbers)) {
-    const number =
-      typeof value === "object" && value && "v" in value ? value.v : value;
-    if (typeof number === "number") {
-      out[name] = number;
-    } else if (typeof number === "string" && /^\d+$/.test(number)) {
-      out[name] = Number(number);
+    if (typeof value === "object" && "k" in value) {
+      out[name] = shownNumber(value);
+    } else if (typeof value === "string" && /^\d+$/.test(value)) {
+      out[name] = Number(value);
     }
   }
   return out;
