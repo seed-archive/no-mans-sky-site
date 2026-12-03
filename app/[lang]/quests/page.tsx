@@ -1,6 +1,6 @@
 import { SiteIndex } from "@/components/archive/SiteIndex";
 import { QUESTS_PATH } from "@/lib/archive/guides";
-import { QUESTS } from "@/lib/archive/quests";
+import { questsIn } from "@/lib/archive/quests";
 import { messageOf } from "@/lib/i18n/messages";
 import {
   localMetadata,
@@ -16,7 +16,7 @@ export async function generateMetadata() {
   const quests = new Intl.ListFormat(language, {
     type: "unit",
     style: "short",
-  }).format(QUESTS.map((quest) => quest.title.toLowerCase()));
+  }).format(questsIn(language).map((quest) => quest.title));
   return localMetadata(QUESTS_PATH, {
     title: messageOf(language, "meta.quests.title"),
     description: messageOf(language, "meta.quests.description", { quests }),
