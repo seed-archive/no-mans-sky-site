@@ -1,4 +1,5 @@
 import { count, roundEven, share, twoFigures } from "@seed-archive/ui/numbers";
+import { IntlMessageFormat } from "intl-messageformat";
 
 import type { LoopGroup } from "@/components/archive/LoopList";
 
@@ -19,8 +20,12 @@ export type Kind =
 
 // A number with how it prints.
 export type Mark = { k: Kind; v: number };
-// Words with marks in them: `{0}` stands for `v[0]`.
+// Words with marks in them: `{0}` stands for `v[0]`, and
+// `{0, plural, one {# planet} other {# planets}}` gives the word beside it its
+// form in the page's language (the shared site-code.md, Plurals).
 export type Template = { t: string; v: Mark[] };
+
+const HOLE = /\{(\d+)((?:,(?:[^{}]|\{[^{}]*\})*)?)\}/g;
 export type Value = string | Mark | Template;
 // In a table a bare number takes its column's kind, and null is a dash.
 export type Cell = Value | number | null;
@@ -122,16 +127,36 @@ function smallShare(value: number, style: NumberStyle) {
 
 // A count in running text, to two figures: the exact number moves with every
 // recount.
+function aboutRounded(value: number) {
+  const scale = 10 ** (String(Math.round(value)).length - 2);
+  return roundEven(value / scale) * scale;
+}
+
 function about(value: number, style: NumberStyle) {
   if (value < 100) {
     return count(value, style.locale);
   }
-  const scale = 10 ** (String(Math.round(value)).length - 2);
-  return said(
-    style.words.about,
-    count(roundEven(value / scale) * scale, style.locale),
-  );
+  return said(style.words.about, count(aboutRounded(value), style.locale));
 }
+
+// The number a reader sees in a printed value: the word beside it takes its
+// form by this one, "about 1,000 planets" for 1,021.
+export function shownNumber({ k, v }: Mark) {
+  switch (k) {
+    case "count":
+      return roundEven(v);
+    case "about":
+      return v < 100 ? roundEven(v) : aboutRounded(v);
+    case "median":
+      return v >= 10 || v === Math.trunc(v) ? roundEven(v) : tenth(v);
+    case "tenths":
+      return tenth(v);
+    default:
+      return v;
+  }
+}
+
+const tenth = (value: number) => Math.round(value * 10) / 10;
 
 export function printNumber(
   kind: Kind,
@@ -177,9 +202,21 @@ export function printValue(
     return value;
   }
   if ("t" in value) {
-    return value.t.replace(/\{(\d+)\}/g, (_, at: string) =>
-      printValue(value.v[Number(at)], style),
-    );
+    return value.t.replace(HOLE, (_, at: string, rule: string) => {
+      const mark = value.v[Number(at)];
+      const shown = printValue(mark, style);
+      if (!rule) {
+        return shown;
+      }
+      // `#` would print the bare number; the text prints it as the site does.
+      const words = rule.replace(/#/g, "{shown}");
+      return String(
+        new IntlMessageFormat(`{n${words}}`, style.locale).format({
+          n: shownNumber(mark),
+          shown,
+        }),
+      );
+    });
   }
   return printNumber(value.k, value.v, style);
 }
