@@ -15,12 +15,17 @@ export type Station = "refiner" | "cooking" | "crafting";
 export const STATIONS: Station[] = ["refiner", "cooking", "crafting"];
 
 // One ingredient or result: the item and how many.
-type Part = [string, number];
+export type Part = [string, number];
 
 // `[result, amount, ingredients, seconds, expedition]`, as the generator writes
 // it; `expedition` is the number of the expedition whose missions alone give the
 // blueprint, null for every other recipe.
-type RecipeRow = [string, number, Part[], number, number | null];
+export type RecipeRow = [string, number, Part[], number, number | null];
+
+// One station's recipes, as the generator writes them.
+export function stationRows(station: Station): RecipeRow[] {
+  return recipes[station] as RecipeRow[];
+}
 
 // A dish's bonus in the Nutrient Ingestor, and how long one unit lasts.
 export type Food = {
@@ -59,9 +64,8 @@ export const SLOTS = 3;
 // The one sheet of every item a recipe names, 16 tiles a row
 // (`recipes_emit.py`): one for the three pages, cached once.
 const SHEET = "items";
-export const SHEETS: Record<string, Sheet> = {
-  [SHEET]: { src: "/recipes/items.webp", columns: 16 },
-};
+export const ITEM_SHEET: Sheet = { src: "/recipes/items.webp", columns: 16 };
+export const SHEETS: Record<string, Sheet> = { [SHEET]: ITEM_SHEET };
 
 // The station of a recipe as the book names it: a refiner by the smallest that
 // fits it, the Portable for one ingredient, the Medium for two, the Large for three.
@@ -96,7 +100,7 @@ function recipeOf(station: Station, row: RecipeRow): Recipe {
 // Every recipe, the stations in turn, and those a player can learn now before
 // those only an expedition teaches: a tree takes an item's first recipe.
 const WAYS: Way[] = STATIONS.flatMap((station) =>
-  (recipes[station] as RecipeRow[]).map((row) => ({
+  stationRows(station).map((row) => ({
     station,
     recipe: recipeOf(station, row),
   })),
@@ -125,14 +129,6 @@ function homePath(id: string) {
   return station
     ? `${toolPath(SLUGS[station])}?want=${encodeURIComponent(id)}`
     : undefined;
-}
-
-// The recipes one station's page lists.
-export function stationRecipes(book: Book, station: Station): Recipe[] {
-  const ways = new Set(
-    WAYS.filter((way) => way.station === station).map((way) => way.recipe),
-  );
-  return book.recipes.filter((recipe) => ways.has(recipe));
 }
 
 // The book of every recipe of the three pages: a tree and a card cross the

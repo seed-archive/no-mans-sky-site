@@ -38,28 +38,33 @@ without an address; the browser reads the address and draws the search again.
   - each item's `icon` is its tile in the one sheet `public/recipes/items.webp` (`SHEETS`, 16 tiles a row), shared by
     the three pages and the guides;
   - each item made by a recipe has an `href` to its home (below).
-- `stationRecipes(book, station)` gives the recipes one page lists.
+- `stationRows(station)` gives one page's recipes as the generator writes them.
 
-## The search (`RecipeBook`)
+## The recipe pages (`RecipeBook`)
 
-- `Crafting` (`components/archive/Crafting`) puts the shared `CraftingProvider` over the page with the book, the
-  sheet, `BASE_PATH` and the card's facts (`ItemFacts`: subtitle and description in the page's language, sell value, a
-  dish's bonus and minutes a unit).
-- The shared `RecipeFinder` lists the station's recipes: up to three items held, the item wanted, the recipes that fit,
-  a hundred at a time. Its form is the package's; the page's own form (React Hook Form) holds:
-  - on the refiner page, the refiner's size (`SLOTS` 3 by default): the finder gets that many slots and only the
-    recipes with no more ingredients; a change of size starts the finder again;
-  - the switch "Include expedition-only recipes", off by default; on when the address asks for an item only an
-    expedition teaches at this station.
-- A click on any item opens its card over the page (the package's): its whole tree with the sum of what you gather,
-  what makes it, the facts, what it goes into, the buttons that fill the search with its recipes, and the link to its
-  home.
+The three pages draw the site's own table and card (the owner's decision, seed-archive/packages#59), not the
+package's finder; the package's tree stays in the guides (below).
+
+- The form (React Hook Form, `Filter` of `lib/archive/recipe-book.ts`): three slots of ingredients, the item wanted,
+  on the refiner page the refiner's size (`SLOTS` 3 by default; a smaller one empties the slots past it and the page
+  says which refiner the slots filled need), the switch "Include expedition-only recipes", off by default, and Clear.
+- `matches(row, filter)`: a recipe shows when it fits the refiner, the switch allows it, it holds every ingredient
+  picked, each as often as picked, and it gives the item wanted. The count of recipes shown stands over the table.
+- The table (`RecipeRows`): the item made, its expedition under it where only an expedition teaches it, and its
+  ingredients under one another; a click on any item opens its card.
+- The card (a dialog): the item's picture, name, kind and description in the page's language (`itemOf`), its sell
+  value, a dish's bonus, its assembly steps (`RecipeTreeSwitch`: Short, the last step; Full, every step down to what you
+  gather, the cheapest way, `lib/archive/recipe-tree.ts`, at most `FULL_DEPTH` deep), what makes it and what it goes
+  into (each `CARD_ROWS` rows, then how many more), and the buttons that fill the form with those recipes.
+- The address, read in the browser only, so the page stays static: `?want=<id>` starts the form on that item wanted,
+  with the switch on where only an expedition teaches it here (`filterFor`); `?result=<id>` opens that item's card
+  (`cardFor`). An id the page's recipes do not name is ignored.
 
 ## An item's home
 
 The page of the station that makes it the most ways, refiner first on a tie, then the Nutrient Processor, then by
-hand, with `?want=<id>`: the provider reads it and the search starts with that item wanted (`docs/seo.md`, An item's
-home). An item no recipe makes has no home.
+hand, with `?want=<id>`: the page reads it and the form starts with that item wanted (`docs/seo.md`, An item's home).
+An item no recipe makes has no home.
 
 ## The trees of the Crafting guides
 
@@ -75,6 +80,7 @@ home). An item no recipe makes has no home.
 
 ## Messages
 
-`archive.crafting.*` are the package's (its README lists them); `recipes.*` are the site's: the refiner sizes, the
-stations' names, a sell value, a dish's bonus, a loop's gain, the variants' button, the expedition switch and an
-expedition's name. Every one is in `lib/i18n/<language>.json` for the four languages; `npm test` fails on one missing.
+`archive.crafting.*` are the package's (its README lists them), for the guides' trees and cards; `recipes.*` are the
+site's: the refiner sizes, the stations' names, a sell value, a dish's bonus, a loop's gain, the variants' button, the
+expedition switch and an expedition's name, and the recipe pages' form, table and card (slots, item wanted, Clear, the
+count, the columns, made from, used in, the tree's depths, more, Close, the refiner the slots need). Every one is in `lib/i18n/<language>.json` for the four languages; `npm test` fails on one missing.
