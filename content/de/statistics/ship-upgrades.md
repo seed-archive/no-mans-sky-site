@@ -14,9 +14,9 @@ Ein gewöhnliches Schiff zieht alle seine Plätze aus einer Liste, also endet je
 
 Jede bewohnte oder verlassene [Raumstation](/guides/space-stations) tut es. Eine verlassene Station verkauft keine Technologie, bietet aber trotzdem die Aufwertung an.
 
-## Werte nach einer Aufwertung
+## Ändert eine Aufwertung die Werte?
 
-Jede Stufe einer Aufwertung würfelt die Werte des Schiffs für die neue Klasse neu aus und ersetzt die alten. Der Wurf gehört zum Schiff, also endet ein auf S aufgewertetes Schiff von C oder von B aus bei denselben Werten. Ein in einer Klasse gefundenes Schiff würfelt zweimal und behält den besseren der beiden, wie [Schiffswerte](/guides/ship-stats) zeigt; ein aufgewertetes Schiff hat nur einen dieser Würfe, also sind seine Werte meist niedriger als die eines in dieser Klasse gefundenen Schiffs. Auch die Aufwertung eines Multiwerkzeugs würfelt neu aus dem Gegenstand selbst, wie [Wie man ein Multiwerkzeug aufwertet](/guides/multitool-upgrades) zeigt.
+Ja: Jede Stufe einer Aufwertung würfelt die Werte des Schiffs für die neue Klasse neu aus und ersetzt die alten. Der Wurf gehört zum Schiff, also endet ein auf S aufgewertetes Schiff von C oder von B aus bei denselben Werten. Ein in einer Klasse gefundenes Schiff würfelt zweimal und behält den besseren der beiden, wie [Schiffswerte](/guides/ship-stats) zeigt; ein aufgewertetes Schiff hat nur einen dieser Würfe, also sind seine Werte meist niedriger als die eines in dieser Klasse gefundenen Schiffs. Auch die Aufwertung eines Multiwerkzeugs würfelt neu aus dem Gegenstand selbst, wie [Wie man ein Multiwerkzeug aufwertet](/guides/multitool-upgrades) zeigt.
 
 Wenn du also die Werte willst, finde das Schiff in Klasse S. Wenn du die Plätze willst, tut es jede Klasse. Module kommen bei beiden obendrauf, und [Technologiehändler der Station](/guides/technology-merchants) sagt, wo solche der Klasse S verkauft werden.
 

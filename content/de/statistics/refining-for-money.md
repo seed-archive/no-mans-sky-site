@@ -4,9 +4,9 @@
 
 <!-- widget:money -->
 
-## Raffinieren für Naniten
+## Wie bekommst du Naniten aus einer Raffinerie?
 
-Nanit-Haufen taugen nicht zum Verkaufen: Sie sind eine eigene Währung, und die Tabelle oben lässt sie aus. Jedes Raffinerie-Rezept, das sie herstellt, die meisten Haufen zuerst:
+Raffiniere eines der Rezepte unten, die Nanit-Haufen herstellen, die meisten Haufen zuerst. Die Haufen sind eine eigene Währung, nichts zum Verkaufen, darum lässt die Tabelle oben sie aus.
 
 <!-- widget:nanites -->
 

@@ -4,9 +4,9 @@
 
 <!-- widget:money -->
 
-## Refinar para conseguir nanites
+## ¿Cómo se consiguen nanites con una refinería?
 
-Los cúmulos de nanites no sirven para vender: son una moneda propia, y la tabla de arriba los deja fuera. Cada receta de refinería que los produce, con más cúmulos primero:
+Refina una de las recetas de abajo, que producen cúmulos de nanites, con más cúmulos primero. Los cúmulos son una moneda propia, no algo para vender, así que la tabla de arriba los deja fuera.
 
 <!-- widget:nanites -->
 

@@ -36,9 +36,9 @@ In a pirate system a try comes at S {{pirateS}} of the time and at C {{pirateC}}
 
 A high wealth system gives S only {{highS}} of the time, so half the players need {{highHalf}} tries, and a low wealth system never gives S. So fly to a pirate system first: about {{pirateOneIn}} systems is one, marked with a skull on the galaxy map.
 
-## Can you buy a class S?
+## Buying a class S
 
-Yes, a regular one. A system has three regular freighters of its own, and its fleets fly those three. The [regular freighters](/tools/freighter-finder) page shows every shape a regular freighter can take. Each freighter's class is rolled from the [wealth](/guides/economy) of the system every time a fleet arrives: class S is {{pirateS}} of them in a pirate system, {{highS}} at high wealth, {{mediumS}} at medium, and never at low. So a fleet is not the same on every visit, and coming back to one system shows new classes.
+You can buy a class S regular freighter. A system has three regular freighters of its own, and its fleets fly those three. The [regular freighters](/tools/freighter-finder) page shows every shape a regular freighter can take. Each freighter's class is rolled from the [wealth](/guides/economy) of the system every time a fleet arrives: class S is {{pirateS}} of them in a pirate system, {{highS}} at high wealth, {{mediumS}} at medium, and never at low. So a fleet is not the same on every visit, and coming back to one system shows new classes.
 
 The price grows with the slots and the class. The game starts at {{costBase}} million units for {{costSlots}} slots, multiplies by the slots over {{costSlots}} to the power {{costPower}}, and adds {{bonusB}} for class B, {{bonusA}} for A, and {{bonusS}} for S. A small class S costs {{smallS}} million units, a large one {{largeS}} million.
 

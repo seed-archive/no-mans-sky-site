@@ -105,9 +105,9 @@ Alrededor del {{toolSystems}} de los sistemas no contienen ninguna multiherramie
 
 Un sistema con seis multiherramientas y dos naves a la vez es raro, alrededor de {{fullOneIn}}. Esos son los sistemas que salimos a buscar, y aun así una lista completa no siempre está ahí. Así que la lista de la página de un sistema no es un sistema típico. Es uno de los mejores que pudimos encontrar.
 
-## ¿Importa la galaxia?
+## La galaxia
 
-Para herramientas y pecios, no mucho: un sistema da más o menos lo mismo en cada tipo de galaxia, y las pequeñas diferencias de abajo están dentro del vaivén de un vistazo más pequeño. Los planetas y los centinelas son lo que de verdad cambia, como muestra [galaxias](/guides/galaxies).
+Para herramientas y pecios la galaxia importa poco: un sistema da más o menos lo mismo en cada tipo de galaxia, y las pequeñas diferencias de abajo están dentro del vaivén de un vistazo más pequeño. Los planetas y los centinelas son lo que de verdad cambia, como muestra [galaxias](/guides/galaxies).
 
 <!-- widget:galaxies -->
 

@@ -105,9 +105,9 @@ Etwa {{toolSystems}} der Systeme enthalten kein Multiwerkzeug, das sich aufzufü
 
 Ein System mit sechs Multiwerkzeugen und zwei Schiffen zugleich ist selten, etwa {{fullOneIn}}. Das sind die Systeme, nach denen wir suchen, und selbst dann ist nicht immer eine volle Liste da. Die Liste auf einer Systemseite ist also kein typisches System. Sie ist eines der besten, die wir finden konnten.
 
-## Spielt die Galaxie eine Rolle?
+## Die Galaxie
 
-Für Werkzeuge und Wracks kaum: Ein System gibt in jedem Galaxietyp etwa dasselbe, und die kleinen Unterschiede unten liegen im Schwanken eines kleineren Blicks. Was sich wirklich ändert, sind die Planeten und die Wächter, wie [Galaxien](/guides/galaxies) zeigt.
+Für Werkzeuge und Wracks spielt die Galaxie kaum eine Rolle: Ein System gibt in jedem Galaxietyp etwa dasselbe, und die kleinen Unterschiede unten liegen im Schwanken eines kleineren Blicks. Was sich wirklich ändert, sind die Planeten und die Wächter, wie [Galaxien](/guides/galaxies) zeigt.
 
 <!-- widget:galaxies -->
 
