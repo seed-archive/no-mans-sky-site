@@ -710,6 +710,8 @@
     "expeditions": "Incluir fórmulas exclusivas de expediciones ({count})",
     "expedition": "Expedición {number}",
     "station": "Estación",
+    "seconds": "{seconds, number} s por tanda",
+    "minutes": "{minutes, number} min por tanda",
     "slot": "Espacio {number}",
     "wanted": "Lo que quieres fabricar",
     "clear": "Borrar",

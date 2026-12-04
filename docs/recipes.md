@@ -68,7 +68,10 @@ package's finder; the package's tree stays in the guides (below).
 - No recipe of No Man's Sky takes "one of" several items (each ingredient in `recipes.json` is one item), so neither
   the table nor the card draws the shared "one of" block.
 - The table (`RecipeRows`): "Item | Ingredients", every cell at the top of its row; the item made, its expedition
-  under it where only an expedition teaches it, and its ingredients under one another. A count above 1 stands on the
+  under it where only an expedition teaches it, and its ingredients under one another. Under the item made, how long
+  one batch takes at a refiner or the Nutrient Processor (`recipes.seconds`, or `recipes.minutes` from a minute up,
+  to a tenth), from the recipe's `seconds` in `recipes.json`, the time the game really takes; a craft by hand has
+  none and prints none. A count above 1 stands on the
   picture's badge (`SlotTile`'s `amount`), the item made's too; a click on any item opens its card.
 - The card (a dialog): the item's picture, name, kind and description in the page's language (`itemOf`), its sell
   value, a dish's bonus, its assembly steps (the shared `RecipeTree` of `@seed-archive/ui/crafting` under the

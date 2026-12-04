@@ -710,6 +710,8 @@
     "expeditions": "Включить рецепты только из экспедиций ({count})",
     "expedition": "Экспедиция {number}",
     "station": "Станция",
+    "seconds": "{seconds, number} с за партию",
+    "minutes": "{minutes, number} мин за партию",
     "slot": "Ячейка {number}",
     "wanted": "Что вы хотите сделать",
     "clear": "Очистить",

@@ -131,6 +131,29 @@ const ExpeditionNote: FC<{ expedition: number | null }> = ({ expedition }) =>
     </Typography>
   );
 
+// Seconds in a minute, for a batch of a minute or more.
+const MINUTE = 60;
+
+// How long one batch takes at a refiner or the Nutrient Processor, a grey line
+// under the result; a craft by hand (0) takes none.
+const TimeNote: FC<{ seconds: number }> = ({ seconds }) =>
+  seconds > 0 ? (
+    <Typography
+      variant="caption"
+      color="text.secondary"
+      sx={{ display: "block", pl: 0.5 }}
+    >
+      {seconds < MINUTE ? (
+        <FormattedMessage id="recipes.seconds" values={{ seconds }} />
+      ) : (
+        <FormattedMessage
+          id="recipes.minutes"
+          values={{ minutes: Math.round((seconds / MINUTE) * 10) / 10 }}
+        />
+      )}
+    </Typography>
+  ) : null;
+
 // Recipes as a table: the result first, its ingredients under one another, every
 // cell at the top of its row (the portal's docs/crafting.md, The recipe tool).
 // The page's list and an item's card both draw it, so their columns line up the
@@ -164,6 +187,7 @@ const RecipeRows: FC<{
           >
             <TableCell>
               <PartButton part={[row[0], row[1]]} book={book} onOpen={onOpen} />
+              <TimeNote seconds={row[3]} />
               <ExpeditionNote expedition={row[4]} />
             </TableCell>
             <TableCell>
