@@ -16,7 +16,7 @@ Un puesto avanzado infestado es el que más guarda. En un pecio espacial, toma p
 
 ## Horrores de la frontera
 
-Estar cerca de un tarro o de un Alijo encantado desgasta tu frontera, una barra propia junto a tu protección frente a peligros, y no se recupera sola; si te alejas, deja de bajar. Abrir un alijo quita {{cacheDrain}} de sus 100 de golpe, suficiente para llamar a los Horrores de la frontera. Una vez que se ha debilitado en {{firstHorror}}, llega un Horror de la frontera; cuanto más débil está, más llegan a la vez, y a partir de {{packFrom}} llegan en manadas, tanto en un planeta como en el espacio. Cada uno tiene {{horrorHealth}} de salud. El Elixir de vidrio restaura {{elixirRestore}} de la frontera, pero solo La condena, la decimosexta de las [expediciones](/quests/expeditions), enseñó su receta, como muestran las [recetas de fabricación](/tools/crafting-recipes).
+Estar cerca de un tarro o de un Alijo encantado desgasta tu frontera, una barra propia junto a tu protección frente a peligros, y no se recupera sola; si te alejas, deja de bajar. Abrir un alijo quita {{cacheDrain}} de sus 100 de golpe, suficiente para llamar a los Horrores de la frontera. Una vez que se ha debilitado en {{firstHorror}}, llega un Horror de la frontera; cuanto más débil está, más llegan a la vez, y a partir de {{packFrom}} llegan en manadas, tanto en un planeta como en el espacio. Cada uno tiene {{horrorHealth}} de salud. El Elixir de vidrio restaura {{elixirRestore}} de la frontera, pero solo La condena, la decimosexta de las [expediciones](/quests/expeditions), enseñó su fórmula, como muestran las [fórmulas de fabricación y refinería](/tools/crafting-recipes).
 
 <!-- widget:horrors -->
 

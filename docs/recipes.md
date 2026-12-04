@@ -104,3 +104,8 @@ item's home). An item no recipe makes has no home.
 site's: the refiner sizes, the stations' names, a sell value, a dish's bonus, a loop's gain, the variants' button, the
 expedition switch and an expedition's name, and the recipe pages' form, table and card (slots, item wanted, Clear, the
 count, the columns, made from, used in, the tree's depths, more, Close, the refiner the slots need). Every one is in `lib/i18n/<language>.json` for the four languages; `npm test` fails on one missing.
+
+In Spanish a recipe is "fórmula" on every page and at every station, the game's own word: its catalogue calls
+recipes "Fórmulas" (`UI_PORTAL_CAT_RECIPES`) and a refiner's "Fórmulas de refinador" (`UI_PORTAL_CAT_REC_REF2`). Its
+one "Recetas de cocina" (`UI_PORTAL_CAT_REC_COOKER`) is not followed, so a dish's recipe reads the same as any other.
+`lib/i18n/glossary.json` holds the term, and `test/glossary.test.ts` fails on "receta" in the Spanish texts.

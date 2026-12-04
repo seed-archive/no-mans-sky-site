@@ -12,4 +12,4 @@ Un plato frena lo rápido que su peligro agota tu protección, y funciona como c
 
 <!-- widget:dishes -->
 
-Todas las recetas de estos platos están en [fórmulas del procesador de nutrientes](/tools/cooking-recipes). Lo que queda por refinar son los propios recursos: [bucles de refinería](/guides/refiner-loops).
+Todas las fórmulas de estos platos están en [fórmulas del procesador de nutrientes](/tools/cooking-recipes). Lo que queda por refinar son los propios recursos: [bucles de refinería](/guides/refiner-loops).

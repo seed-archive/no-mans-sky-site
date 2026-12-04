@@ -1,4 +1,10 @@
 {
+  "recipe": {
+    "es": {
+      "use": "fórmula",
+      "avoid": ["receta", "recetas", "Receta", "Recetas"]
+    }
+  },
   "slot": {
     "es": { "use": "espacio", "avoid": ["ranura"] },
     "de": { "use": "Platz", "avoid": ["Slot"] },

@@ -6,7 +6,7 @@
 
 ## ¿Cómo se consiguen nanites con una refinería?
 
-Refina una de las recetas de abajo, que producen cúmulos de nanites, con más cúmulos primero. Los cúmulos son una moneda propia, no algo para vender, así que la tabla de arriba los deja fuera.
+Refina una de las fórmulas de abajo, que producen cúmulos de nanites, con más cúmulos primero. Los cúmulos son una moneda propia, no algo para vender, así que la tabla de arriba los deja fuera.
 
 <!-- widget:nanites -->
 
