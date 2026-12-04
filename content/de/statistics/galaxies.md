@@ -8,7 +8,7 @@ Eine fruchtbare Galaxie tauscht tote Welten und die gewöhnlichen felsigen Typen
 
 <!-- widget:worlds -->
 
-Der Rest sieht aus wie in Euclid: Sterne, Himmelskörper, Raumstationen, Völker, Reichtum und die Klassen von Werkzeugen und Schiffen.
+Der Rest sieht aus wie in Euclid: Sterne, Himmelskörper, Raumstationen, Völker, Reichtum und die Klassen von Werkzeugen und Schiffen. Eine Reise in eine andere Galaxie lohnt sich also nur für eine Jagd: Für Wächter-Werkzeuge oder Abfangjäger flieg in die nächste raue Galaxie, für alles andere bleib, wo du bist.
 
 ## Der Ring
 

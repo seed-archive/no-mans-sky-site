@@ -8,6 +8,8 @@ Werkzeuge werden auf dem Weg nach außen langsam mehr. Der Mittelwert der Klasse
 
 <!-- widget:rings -->
 
+Der Rand lohnt die Reise also nicht für sich: Er bringt nur langsam mehr Werkzeuge, und ob ein Werkzeug Klasse S ist, hängt vom [Reichtum](/guides/economy) des Systems ab, nicht von der Entfernung. Wähle ein System mit hohem Reichtum, wo immer es liegt.
+
 ## Sterne
 
 Die Sterne selbst sind gleichmäßig verteilt: Ein typisches Voxel hält im Median im Kern und am Rand gleichermaßen {{innerStars, plural, one {# Stern} other {# Sterne}}}. Was sich ändert, ist, wie viele Systeme Leben tragen, nicht wie viele Sterne es gibt. Spiralarme gibt es auch keine, vom Kern bis zu den fernsten Voxeln am Rand und durch die ganze Höhe der Scheibe. Karten, die die Galaxie als leuchtende Spirale mit Armen und dunklen Lücken dazwischen zeichnen, sind hübsch, aber so sind die Sterne nicht angeordnet.

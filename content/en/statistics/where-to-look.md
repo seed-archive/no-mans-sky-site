@@ -8,6 +8,8 @@ Tools grow slowly on the way out. The mean of class S stays high out to 500,000 
 
 <!-- widget:rings -->
 
+So the rim is not worth the trip for its own sake: it adds tools slowly, while whether a tool is class S follows the system's [wealth](/guides/economy), not its distance. Pick a high-wealth system wherever it lies.
+
 ## Stars
 
 The stars themselves are spread evenly: a median voxel holds {{innerStars}} stars at the core and at the rim alike. What changes is how many systems hold life, not how many stars there are. There are no spiral arms either, from the core to the farthest voxels at the rim and through the whole height of the disc. Maps that draw the galaxy as a glowing spiral with arms and dark gaps between them are pretty, but the stars are not laid out that way.

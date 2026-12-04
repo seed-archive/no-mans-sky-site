@@ -8,7 +8,7 @@ A Lush galaxy trades Dead worlds and the common rocky types for Lush worlds, so 
 
 <!-- widget:worlds -->
 
-The rest reads as in Euclid: stars, bodies, space stations, races, wealth, and the classes of tools and ships.
+The rest reads as in Euclid: stars, bodies, space stations, races, wealth, and the classes of tools and ships. So a trip to another galaxy pays only for one hunt: go to the nearest Harsh galaxy for Sentinel tools or Interceptors, and for anything else stay where you are.
 
 ## The ring
 
