@@ -98,16 +98,32 @@ function recipeOf(station: Station, row: RecipeRow): Recipe {
   };
 }
 
-// Every recipe, the stations in turn, and those a player can learn now before
-// those only an expedition teaches: a tree takes an item's first recipe.
+// What one unit of a recipe's result costs in its ingredients, at base value.
+function costOf(row: RecipeRow) {
+  const [, amount, parts] = row;
+  return (
+    parts.reduce((sum, [item, n]) => sum + n * (STORED[item]?.value ?? 0), 0) /
+    amount
+  );
+}
+
+// Every recipe, the stations in turn; those a player can learn now before those
+// only an expedition teaches, and of those the cheapest in its ingredients
+// first: a tree takes an item's first recipe, so it takes the way a player
+// would choose (Carbon Nanotubes from Carbon by hand, not from a dish).
 const WAYS: Way[] = STATIONS.flatMap((station) =>
   stationRows(station).map((row) => ({
     station,
+    row,
     recipe: recipeOf(station, row),
   })),
-).sort(
-  (a, b) => Number(Boolean(a.recipe.unlock)) - Number(Boolean(b.recipe.unlock)),
-);
+)
+  .sort(
+    (a, b) =>
+      Number(Boolean(a.recipe.unlock)) - Number(Boolean(b.recipe.unlock)) ||
+      costOf(a.row) - costOf(b.row),
+  )
+  .map(({ station, recipe }) => ({ station, recipe }));
 
 // The home of an item, the one page that states its recipes (the site's
 // docs/seo.md, An item's home): the station that makes it the most ways, the

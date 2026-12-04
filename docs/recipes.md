@@ -31,8 +31,10 @@ station without an address; the browser reads the address and draws the search a
     `recipes.station*`;
   - an expedition-only craft carries `unlock: ["expedition-<n>"]`, drawn as the recipe's needs note
     (`archive.crafting.needs`, `recipes.expedition`);
-  - recipes stand in the order refiner, Nutrient Processor, by hand, and every expedition-only craft after the
-    others; a tree takes an item's first recipe, so it takes one a player can learn;
+  - every expedition-only craft stands after the others, and among the rest the cheapest in its ingredients at base
+    value comes first (`costOf`), the stations' order refiner, Nutrient Processor, by hand breaking a tie; a tree
+    takes an item's first recipe, so it takes the way a player would choose and can learn (Carbon Nanotubes from
+    Carbon by hand, not from Chewy Wires at the Nutrient Processor; `test/crafting-book.test.ts`);
   - an item's name, subtitle and description are the game's own in the page's language: `recipeTexts(language)`
     (`lib/i18n/statistics.ts`) reads the keys `recipes.<id>`, `recipe-subtitles.<id>` and `recipe-descriptions.<id>`
     of the language's catalogue (`lib/i18n/statistics/game/<language>.json`, written by the No Man's Sky generator
@@ -69,9 +71,10 @@ package's finder; the package's tree stays in the guides (below).
   under it where only an expedition teaches it, and its ingredients under one another. A count above 1 stands on the
   picture's badge (`SlotTile`'s `amount`), the item made's too; a click on any item opens its card.
 - The card (a dialog): the item's picture, name, kind and description in the page's language (`itemOf`), its sell
-  value, a dish's bonus, its assembly steps (`RecipeTreeSwitch`: Short, the last step; Full, every step down to what you
-  gather, the cheapest way, `lib/archive/recipe-tree.ts`, at most `FULL_DEPTH` deep), what makes it and what it goes
-  into (each `CARD_ROWS` rows, then how many more), and the buttons that fill the form with those recipes.
+  value, a dish's bonus, its assembly steps (the shared `RecipeTree` of `@seed-archive/ui/crafting` under the
+  `Crafting` provider, as the guides draw it: whole by default, one arrow button to the last step and back, each item
+  centred over its own bar, counts on the slots' badges; a click on an item in it opens this page's card through the
+  provider's `onOpen`), what makes it and what it goes into (each `CARD_ROWS` rows, then how many more), and the buttons that fill the form with those recipes.
 - The address, read in the browser only, so the page stays static (`filterFor`): `?station=<slug>` opens that
   station (`portable-refiner`, `medium-refiner`, `large-refiner`, `by-hand`; an unknown one opens the first);
   `?want=<id>`, an item id in any case, picks that item, with the switch on where only an expedition teaches it there.

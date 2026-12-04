@@ -14,13 +14,16 @@ export interface ICraftingProps {
   // The items' texts in the page's language, by id (`recipeTexts`, read on the
   // server); a text missing keeps its English.
   texts: RecipeTexts;
+  // A click on an item in a tree, handed to the page's own card; without it the
+  // package opens its card.
+  onOpen?: (item: string) => void;
   children: ReactNode;
 }
 
 // The crafting of a page: the book of every recipe in the page's language (its
 // items, the stations and an expedition's blueprint named in it, every item
 // linking to its home), its one sheet, and the game's facts in an item's card.
-export const Crafting: FC<ICraftingProps> = ({ texts, children }) => {
+export const Crafting: FC<ICraftingProps> = ({ texts, onOpen, children }) => {
   const intl = useIntl();
   const language = useLanguage();
   const book = useMemo(
@@ -56,6 +59,7 @@ export const Crafting: FC<ICraftingProps> = ({ texts, children }) => {
       sheets={SHEETS}
       basePath={BASE_PATH}
       facts={facts}
+      onOpen={onOpen}
     >
       {children}
     </CraftingProvider>

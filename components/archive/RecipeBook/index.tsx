@@ -25,10 +25,11 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
+import { RecipeTree } from "@seed-archive/ui/crafting";
 import { SlotTile } from "@seed-archive/ui/slot-tile";
 
 import { Article } from "@/components/archive/Article";
-import { RecipeTreeSwitch } from "@/components/archive/RecipeTreeSwitch";
+import { Crafting } from "@/components/archive/Crafting";
 import {
   BENCH_LABELS,
   BENCH_SLOTS,
@@ -47,7 +48,6 @@ import {
   type Item,
   type Way,
 } from "@/lib/archive/recipe-book";
-import { recipeTrees } from "@/lib/archive/recipe-tree";
 import {
   ITEM_SHEET,
   SLOTS,
@@ -296,14 +296,16 @@ const ItemCard: FC<{
           ) : null}
           {made.length ? (
             <Box>
-              <RecipeTreeSwitch
-                title={
-                  <Typography variant="subtitle2">
-                    <FormattedMessage id="recipes.assembly" />
-                  </Typography>
-                }
-                {...recipeTrees(made[0].row, book.texts.names)}
-              />
+              <Crafting texts={book.texts} onOpen={onOpen}>
+                <RecipeTree
+                  item={id}
+                  title={
+                    <Typography variant="subtitle2">
+                      <FormattedMessage id="recipes.assembly" />
+                    </Typography>
+                  }
+                />
+              </Crafting>
               <Typography variant="subtitle2" gutterBottom>
                 <FormattedMessage id="recipes.madeFrom" />
               </Typography>
