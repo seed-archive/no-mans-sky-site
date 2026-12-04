@@ -71,8 +71,9 @@ export const SHEETS: Record<string, Sheet> = { [SHEET]: ITEM_SHEET };
 // fits it, the Portable for one ingredient, the Medium for two, the Large for three.
 const REFINERS = ["", "refiner-portable", "refiner-medium", "refiner-large"];
 
+// The page that lists a station's recipes: the refiners and by hand share one.
 const SLUGS: Record<Station, ToolSlug> = {
-  refiner: "refiner-recipes",
+  refiner: "crafting-recipes",
   cooking: "cooking-recipes",
   crafting: "crafting-recipes",
 };

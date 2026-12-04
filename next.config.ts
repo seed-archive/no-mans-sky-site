@@ -58,6 +58,10 @@ function languageMoves(): Move[] {
       source: `/:lang(${LANGUAGE_PATTERN})${old}`,
       destination: `/:lang${toolPath(FRIGATE_TOOL)}`,
     })),
+    ...OLD_REFINER_PATHS.map((old) => ({
+      source: `/:lang(${LANGUAGE_PATTERN})${old}`,
+      destination: `/:lang${toolPath(CRAFTING_TOOL)}`,
+    })),
   ];
 }
 
@@ -66,6 +70,15 @@ const OLD_FRIGATE_PATHS = [
   "/living-frigate-finder",
   "/tools/living-frigate-finder",
   "/tools/ships/living-frigate-finder",
+];
+
+// The refiner recipes joined crafting by hand on one page on 2026-12-04 (the
+// owner): every old address of the refiners' page.
+const CRAFTING_TOOL = "crafting-recipes";
+const OLD_REFINER_PATHS = [
+  "/refiner-recipes",
+  "/tools/refiner-recipes",
+  "/tools/recipes/refiner-recipes",
 ];
 
 // The old paths without a language, each to its page now, inside this section.
@@ -119,6 +132,10 @@ function guideMoves(): Move[] {
     ...OLD_FRIGATE_PATHS.map((source) => ({
       source,
       destination: toolPath(FRIGATE_TOOL),
+    })),
+    ...OLD_REFINER_PATHS.map((source) => ({
+      source,
+      destination: toolPath(CRAFTING_TOOL),
     })),
     // The catalog became the Database on 2026-11-24: /<kind>[/<id>] to
     // /database/<kind>[/<id>].

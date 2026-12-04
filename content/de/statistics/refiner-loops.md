@@ -6,4 +6,4 @@ Ein Kreislauf beginnt und endet mit demselben Gegenstand. Jeder Schritt ist ein 
 
 <!-- widget:loops -->
 
-Jedes Rezept der drei Raffinerien steht unter [Raffinerie-Rezepte](/tools/refiner-recipes), und die Persönliche Raffinerie in deinem Exo-Anzug führt die mit einer Zutat aus. Eine Raffinerie macht auch in einem einzigen Schritt aus billigen Ressourcen teurere: [Raffinieren für Geld](/guides/refining-for-money).
+Jedes Rezept der drei Raffinerien steht unter [Herstellungs- und Raffinerie-Rezepte](/tools/crafting-recipes), und die Persönliche Raffinerie in deinem Exo-Anzug führt die mit einer Zutat aus. Eine Raffinerie macht auch in einem einzigen Schritt aus billigen Ressourcen teurere: [Raffinieren für Geld](/guides/refining-for-money).

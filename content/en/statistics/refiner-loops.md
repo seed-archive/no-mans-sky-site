@@ -6,4 +6,4 @@ A loop starts and ends with the same item. Each step is a refiner recipe, and a 
 
 <!-- widget:loops -->
 
-Every recipe of the three refiners is on [refiner recipes](/tools/refiner-recipes), and the Personal Refiner in your exosuit runs the ones of one ingredient. A refiner also turns cheap resources into dearer ones in a single step: [refining for money](/guides/refining-for-money).
+Every recipe of the three refiners is on [crafting and refiner recipes](/tools/crafting-recipes), and the Personal Refiner in your exosuit runs the ones of one ingredient. A refiner also turns cheap resources into dearer ones in a single step: [refining for money](/guides/refining-for-money).

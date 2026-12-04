@@ -110,9 +110,8 @@ ship-upgrades, organic-frigates, how-lucky-am-i.
 | `/tools/ships/organic-frigate-finder`                                       | living frigate parts, organic frigate parts                                                                      | organic frigate shapes; cosmic whale parts                               |
 | `/tools/ships/starship-finder`                                              | starship builder; exotic, solar, fighter, hauler, explorer, shuttle parts                 | squid exotic; exotic ship shapes; solar sail ship; starship builder      |
 | `/tools/finds/how-lucky-am-i`                                               | multitool rating                                                                          | is my multitool good; ship stats calculator; best staff stats            |
-| `/tools/recipes/refiner-recipes`                                            | refiner recipes                                                                           | portable refiner recipes; large refiner recipes; refiner loops           |
+| `/tools/recipes/crafting-recipes`                                           | crafting recipes; refiner recipes                                                         | what can I craft; portable refiner recipes; large refiner recipes        |
 | `/tools/recipes/cooking-recipes`                                            | cooking recipes                                                                           | nutrient processor recipes; food bonus; anomalous doughnut               |
-| `/tools/recipes/crafting-recipes`                                           | crafting recipes                                                                          | what can I craft; craftable items                                        |
 | best-selling-dishes                                                         | best selling food                                                                         | most valuable food; cooking for money                                    |
 | food-for-scanning                                                           | best food for scanning                                                                    | anomalous doughnut; fauna analysis rewards; scan bonus food              |
 | food-for-hazards                                                            | food for hazard protection                                                                | cold resistance food; radiation food                                     |
@@ -184,8 +183,8 @@ modules, ship types, frigates' boosts, space stations' other merchants).
   Gauntlet, `#every-exosuit-module`).
 - **An item's home** (the coordinator, 2026-11-30; the portal's `docs/crafting.md`, Pages). The section has no item
   database, so an item's home is the recipe page of the station that makes it the most ways, the refiner first, then
-  the Nutrient Processor, then crafting by hand on a tie: `/tools/<group>/<station>-recipes?want=<id>` opens that
-  page with the search on the item's recipes (`homePath` in `lib/crafting.ts`). An item no recipe makes has no home and its card no
+  the Nutrient Processor, then crafting by hand on a tie: the page that lists that station, `?want=<id>`, opens it
+  at that station with the search on the item's recipes (`homePath` in `lib/crafting.ts`). An item no recipe makes has no home and its card no
   link. Every card and every item of a guide's recipe tree leads there; the query never changes the page's canonical.
 - **The prefix and the anchors here.** `withBase` in `lib/archive/content.ts` prefixes the links and pictures of the
   Markdown, `BASE_PATH` the sprites, renders, galaxy pictures, placeholders, and the builders' folders; `anchorHeadings`

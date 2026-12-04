@@ -10,6 +10,6 @@ Refina una de las recetas de abajo, que producen cúmulos de nanites, con más c
 
 <!-- widget:nanites -->
 
-Todas las recetas de las tres refinerías están en [fórmulas de refinería](/tools/refiner-recipes), y los bucles que devuelven más de lo que entra están en [bucles de refinería](/guides/refiner-loops).
+Todas las fórmulas de las tres refinerías están en [fórmulas de fabricación y refinería](/tools/crafting-recipes), y los bucles que devuelven más de lo que entra están en [bucles de refinería](/guides/refiner-loops).
 
 Aquí termina el recorrido de las [guías](/guides), desde la galaxia hasta el banco de fabricación. [Cómo funciona](/about) lo recorre de nuevo, hasta la lista corta de la página de un sistema.

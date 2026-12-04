@@ -29,9 +29,8 @@ export const TOOL_GROUPS = [
     slug: "recipes",
     id: "archive.toolsRecipes",
     tools: [
-      { slug: "refiner-recipes", id: "archive.refinerRecipes" },
-      { slug: "cooking-recipes", id: "archive.cookingRecipes" },
       { slug: "crafting-recipes", id: "archive.craftingRecipes" },
+      { slug: "cooking-recipes", id: "archive.cookingRecipes" },
     ],
   },
   {
