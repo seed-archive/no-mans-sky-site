@@ -8,7 +8,7 @@ Una galaxia exuberante cambia los mundos muertos y los tipos rocosos comunes por
 
 <!-- widget:worlds -->
 
-Lo demás es como en Euclides: estrellas, cuerpos, estaciones espaciales, razas, riqueza y las clases de herramientas y naves.
+Lo demás es como en Euclides: estrellas, cuerpos, estaciones espaciales, razas, riqueza y las clases de herramientas y naves. Así que un viaje a otra galaxia solo compensa para una caza: ve a la galaxia hostil más cercana a por multiherramientas centinela o interceptores, y para todo lo demás quédate donde estás.
 
 ## El anillo
 
