@@ -2,7 +2,11 @@
 
 **¿Qué puede llevar el Vagabundo?** El Vagabundo, el buggy de seis ruedas, admite todos los módulos de exonave terrestre, en 28 espacios de tecnología, y módulos de mejora de cuatro tipos de C a S: cañón montado, láser de extracción de exonave, potenciadores de exonave y motor de fusión.
 
-El Vagabundo, el Nómada, la Peregrina y el Coloso comparten sus módulos de mejora y la mayor parte de su tecnología; lo que los distingue es el espacio. El [Nautilo](/guides/nautilon-modules) bajo el agua y el [Minotauro](/guides/minotaur-modules) sobre patas admiten conjuntos propios. Cada estadística se lee como la imprime la tarjeta del módulo.
+El Vagabundo, el Nómada, la Peregrina y el Coloso comparten sus módulos de mejora y la mayor parte de su tecnología; lo que los distingue es el espacio y cómo se conducen. El [Nautilo](/guides/nautilon-modules) bajo el agua y el [Minotauro](/guides/minotaur-modules) sobre patas admiten conjuntos propios. Cada estadística se lee como la imprime la tarjeta del módulo.
+
+## Velocidad y manejo
+
+El Vagabundo queda en medio de los cuatro: más lento que la Peregrina y el Nómada, más rápido que el Coloso, y gira menos cerrado que las dos motos. Su impulso dura más que el de los otros tres.
 
 ## Todos los módulos del Vagabundo
 

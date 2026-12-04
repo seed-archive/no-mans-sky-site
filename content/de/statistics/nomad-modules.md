@@ -2,7 +2,11 @@
 
 **Was kann der Nomad tragen?** Der Nomad, das Luftkissenfahrzeug, nimmt jedes Modul für Land-Exo-Fahrzeuge auf, 26 Technologieplätze davon, und Upgrade-Module von vier Arten von C bis S: Bordkanone, Exo-Fahrzeug-Minenlaser, Exo-Fahrzeug-Booster und Fusionsantrieb.
 
-Roamer, Nomad, Pilger und Koloss teilen sich ihre Upgrade-Module und den größten Teil ihrer Technologie; was sie unterscheidet, ist der Platz. Jeder Wert ist so angegeben, wie die Karte des Moduls ihn druckt.
+Roamer, Nomad, Pilger und Koloss teilen sich ihre Upgrade-Module und den größten Teil ihrer Technologie; was sie unterscheidet, sind der Platz und wie sie fahren. Jeder Wert ist so angegeben, wie die Karte des Moduls ihn druckt.
+
+## Tempo und Fahrverhalten
+
+Der Nomad schwebt, statt zu rollen. Nur der Pilger ist schneller, der Nomad lenkt so scharf wie er und fällt nach einem Sprung langsamer als die anderen drei. Sein Boost ist der kürzeste der vier, lädt sich aber schnell wieder auf.
 
 ## Jedes Nomad-Modul
 

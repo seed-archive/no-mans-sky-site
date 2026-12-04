@@ -2,7 +2,11 @@
 
 **What can the Pilgrim carry?** The Pilgrim, the motorbike, takes every land exocraft module, 26 technology slots of them, and upgrade modules of four kinds from C to S: Mounted Cannon, Exocraft Mining Laser, Exocraft Boosters, and Fusion Engine.
 
-The Roamer, Nomad, Pilgrim, and Colossus share their upgrade modules and most of their technology; what sets them apart is the room. Each stat reads as the module's card prints it.
+The Roamer, Nomad, Pilgrim, and Colossus share their upgrade modules and most of their technology; what sets them apart is the room and how they drive. Each stat reads as the module's card prints it.
+
+## Speed and handling
+
+The Pilgrim is the fastest of the four land exocraft, both at full throttle and on boost, and it turns as sharply as the Nomad. Its boost is short, but it comes back the quickest of all.
 
 ## Every Pilgrim module
 

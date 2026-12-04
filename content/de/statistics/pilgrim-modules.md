@@ -2,7 +2,11 @@
 
 **Was kann der Pilger tragen?** Der Pilger, das Motorrad, nimmt jedes Modul für Land-Exo-Fahrzeuge auf, 26 Technologieplätze davon, und Upgrade-Module von vier Arten von C bis S: Bordkanone, Exo-Fahrzeug-Minenlaser, Exo-Fahrzeug-Booster und Fusionsantrieb.
 
-Roamer, Nomad, Pilger und Koloss teilen sich ihre Upgrade-Module und den größten Teil ihrer Technologie; was sie unterscheidet, ist der Platz. Jeder Wert ist so angegeben, wie die Karte des Moduls ihn druckt.
+Roamer, Nomad, Pilger und Koloss teilen sich ihre Upgrade-Module und den größten Teil ihrer Technologie; was sie unterscheidet, sind der Platz und wie sie fahren. Jeder Wert ist so angegeben, wie die Karte des Moduls ihn druckt.
+
+## Tempo und Fahrverhalten
+
+Der Pilger ist das schnellste der vier Land-Exo-Fahrzeuge, bei Vollgas wie im Boost, und lenkt so scharf wie der Nomad. Sein Boost ist kurz, lädt sich aber am schnellsten von allen wieder auf.
 
 ## Jedes Pilger-Modul
 

@@ -2,7 +2,11 @@
 
 **¿Qué puede llevar el Coloso?** El Coloso, el gran transportador, admite todos los módulos de exonave terrestre, en 30 espacios de tecnología, y módulos de mejora de cuatro tipos de C a S: cañón montado, láser de extracción de exonave, potenciadores de exonave y motor de fusión. También admite dos módulos que ninguna otra exonave admite: la Pala de excavación, que despeja el terreno por delante, y la Plataforma de procesado de minerales, que refina lo que extrae.
 
-El Vagabundo, el Nómada, la Peregrina y el Coloso comparten sus módulos de mejora y la mayor parte de su tecnología; lo que los distingue es el espacio. Cada estadística se lee como la imprime la tarjeta del módulo.
+El Vagabundo, el Nómada, la Peregrina y el Coloso comparten sus módulos de mejora y la mayor parte de su tecnología; lo que los distingue es el espacio y cómo se conducen. Cada estadística se lee como la imprime la tarjeta del módulo.
+
+## Velocidad y manejo
+
+El Coloso paga su espacio en el camino: es el más lento de los cuatro, el que menos gira y el que más tarda en recargar el impulso. Con el impulso, aun así, alcanza la velocidad del Vagabundo.
 
 ## Todos los módulos del Coloso
 
