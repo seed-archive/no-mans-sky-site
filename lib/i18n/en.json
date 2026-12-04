@@ -710,6 +710,8 @@
     "expeditions": "Include expedition-only recipes ({count})",
     "expedition": "Expedition {number}",
     "station": "Station",
+    "seconds": "{seconds, number} s a batch",
+    "minutes": "{minutes, number} min a batch",
     "slot": "Slot {number}",
     "wanted": "What you want to make",
     "clear": "Clear",

@@ -710,6 +710,8 @@
     "expeditions": "Rezepte nur aus Expeditionen einbeziehen ({count})",
     "expedition": "Expedition {number}",
     "station": "Station",
+    "seconds": "{seconds, number} s pro Durchgang",
+    "minutes": "{minutes, number} min pro Durchgang",
     "slot": "Platz {number}",
     "wanted": "Was du herstellen möchtest",
     "clear": "Zurücksetzen",
