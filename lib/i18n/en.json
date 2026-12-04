@@ -520,29 +520,29 @@
     "galaxy": "Galaxies"
   },
   "kindLine": {
-    "galaxy": "<link>Galaxies</link>: every galaxy with its type and the star systems listed in it.",
-    "system": "<link>Star systems</link> of the listed finds: their star, economy, and space station.",
-    "planet": "<link>Planets</link> of those systems: biome, Sentinels, resources, and what each holds.",
-    "ship": "<link>Crashed ships</link> with four adjacent supercharged slots, with the portal glyphs and coordinates of each wreck.",
-    "tool": "<link>Multitools</link> and staffs with four adjacent supercharged slots at class S.",
-    "creature": "<link>Creatures</link> you can adopt whose three grades are S."
+    "galaxy": "Every galaxy with its type, and the star systems listed in it.",
+    "system": "The star systems of the listed finds, with their star, economy, and space station.",
+    "planet": "The planets of those systems, with their biome, Sentinels, resources, and what each holds.",
+    "ship": "Wrecks with four adjacent supercharged slots, with the portal glyphs and coordinates of each.",
+    "tool": "Every multitool and staff with four adjacent supercharged slots at class S.",
+    "creature": "The ones you can adopt whose three grades are S."
   },
   "toolLine": {
-    "interceptor-finder": "<link>Sentinel Interceptors</link>: put one together from every part the game can give it.",
-    "capital-freighter-finder": "<link>Capital freighters</link>: every shape a capital freighter can take.",
-    "freighter-finder": "<link>Regular freighters</link>: every shape a regular freighter can take.",
-    "living-ship-finder": "<link>Living ships</link>: every shape a living ship can take.",
-    "organic-frigate-finder": "<link>Organic frigates</link>: every shape the cosmic whale can take.",
-    "starship-finder": "<link>Starships</link>: every shape of every ship type, exotic, solar, Fighter, hauler, explorer, and shuttle.",
-    "how-lucky-am-i": "<link>How lucky am I?</link> A score from 0 to 100 for a multitool, a staff, or a ship you found.",
-    "crafting-recipes": "<link>Crafting and refiner recipes</link>: what the Portable, Medium, and Large Refiner make, and everything you craft by hand.",
-    "cooking-recipes": "<link>Nutrient Processor recipes</link>: every dish, and the bonus it gives in the Nutrient Ingestor.",
-    "planet-globe": "<link>Planet globe</link>: turn a planet of the Database, with every find marked where it stands."
+    "interceptor-finder": "Put one together from every part the game can give it.",
+    "capital-freighter-finder": "Every shape a capital freighter can take.",
+    "freighter-finder": "Every shape a regular freighter can take.",
+    "living-ship-finder": "Every shape a living ship can take.",
+    "organic-frigate-finder": "Every shape the cosmic whale can take.",
+    "starship-finder": "Every shape of every ship type: exotic, solar, Fighter, hauler, explorer, and shuttle.",
+    "how-lucky-am-i": "A score from 0 to 100 for a multitool, a staff, or a ship you found.",
+    "crafting-recipes": "What the Portable, Medium, and Large Refiner make, and everything you craft by hand.",
+    "cooking-recipes": "Every dish, and the bonus it gives in the Nutrient Ingestor.",
+    "planet-globe": "Turn a planet of the Database, with every find marked where it stands."
   },
   "menuLine": {
-    "page": "<link>{title}</link>: {fact}",
+    "page": "{fact}",
     "database": "Every find the guides lead to, with the star systems, planets, and galaxies that hold it.",
-    "guides": "Where to look for the best item, from the largest thing to the smallest: which galaxy, which system, which planet, and what multitools, ships, and creatures it can hold.",
+    "guides": "Where to look for the best item, from the largest to the smallest: which galaxy, system, and planet, and what multitools, ships, and creatures it holds.",
     "quests": "What each quest gives and how to pass it, from the puzzle answers to the main story chains.",
     "tools": "Give a tool what you know, and it gives back the rest: the shape a ship can take, how lucky a find is, or what a recipe needs.",
     "toolGroup": {

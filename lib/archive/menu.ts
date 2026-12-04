@@ -39,13 +39,13 @@ export function menuPath(menu: MenuItem[], href: string): MenuItem[] {
   return [];
 }
 
-// A guide's or a quest's line on an index is the shape `menuLine.page`
-// (`<link>{title}</link>: {fact}`) with these values, the page's own title and
-// fact from the catalogue, so the index and the page's description share one
-// sentence (the coordinator, 2026-11-30).
+// A guide's or a quest's line on an index is `menuLine.page` (`{fact}`), the
+// page's own fact from the catalogue, so the index and the page's description
+// share one sentence (the coordinator, 2026-11-30); the index draws the page's
+// name above it (the owner, 2026-12-04: an index line is the name as a bold
+// link, the description below).
 function pageValues(slug: string, language: Language) {
-  const { title, fact } = pageTopic(slug, language);
-  return { title, fact };
+  return { fact: pageTopic(slug, language).fact };
 }
 
 // The section's one menu (the portal's docs/seo.md, "One menu, one kind of
