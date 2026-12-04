@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo, useState, type FC } from "react";
+import { Suspense, useEffect, useMemo, useState, type FC } from "react";
 import { useSearchParams } from "next/navigation";
 import { Controller, useForm, useWatch, type Control } from "react-hook-form";
 import { FormattedMessage, useIntl } from "react-intl";
@@ -14,6 +14,7 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import FormControlLabel from "@mui/material/FormControlLabel";
+import MenuItem from "@mui/material/MenuItem";
 import Stack from "@mui/material/Stack";
 import Switch from "@mui/material/Switch";
 import Table from "@mui/material/Table";
@@ -23,27 +24,33 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import TextField from "@mui/material/TextField";
-import ToggleButton from "@mui/material/ToggleButton";
-import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
 import { SlotTile } from "@seed-archive/ui/slot-tile";
 
 import { Article } from "@/components/archive/Article";
 import { RecipeTreeSwitch } from "@/components/archive/RecipeTreeSwitch";
 import {
-  EMPTY,
+  BENCH_LABELS,
+  BENCH_SLOTS,
+  addressOf,
+  benchOf,
+  benchesOf,
   cardFor,
+  emptyAt,
   filterFor,
   itemOf,
+  madeAt,
   matches,
+  waysOf,
+  type Bench,
   type Filter,
   type Item,
+  type Way,
 } from "@/lib/archive/recipe-book";
 import { recipeTrees } from "@/lib/archive/recipe-tree";
 import {
   ITEM_SHEET,
   SLOTS,
-  stationRows,
   type Part,
   type RecipeRow,
   type RecipeTexts,
@@ -53,23 +60,36 @@ import { BASE_PATH } from "@/lib/site";
 
 // How many recipes a card lists under each head before it says how many more.
 const CARD_ROWS = 12;
-// The refiner a recipe needs, by its count of ingredients: the Portable takes one,
-// the Medium two, the Large three (the owner, 2026-11-08).
+// The smallest refiner that takes a count of ingredients, for the line under the
+// slots: the Portable takes one, the Medium two, the Large three (the owner,
+// 2026-11-08).
 const REFINERS = ["", "recipes.portable", "recipes.medium", "recipes.large"];
 
-// One station's page: its recipes and its items in the page's language.
+// A page's recipes, its benches in the dropdown's order, and its items in the
+// page's language.
 type Book = {
-  station: Station;
-  rows: RecipeRow[];
+  ways: Way[];
+  benches: Bench[];
   item: (id: string) => Item;
   texts: RecipeTexts;
 };
 
-const Tile: FC<{ tile: number | null }> = ({ tile }) => (
-  <SlotTile tile={tile} sprite={ITEM_SHEET} basePath={BASE_PATH} />
+// An item's picture; a count above 1 stands on its badge (the portal's
+// docs/crafting.md, The recipe tool).
+const Tile: FC<{ tile: number | null; amount?: number }> = ({
+  tile,
+  amount = 1,
+}) => (
+  <SlotTile
+    tile={tile}
+    sprite={ITEM_SHEET}
+    basePath={BASE_PATH}
+    amount={amount > 1 ? String(amount) : undefined}
+  />
 );
 
-// An item of a recipe: its picture, name, and count, opening its card.
+// An item of a recipe: its picture with its count, and its name, opening its
+// card.
 const PartButton: FC<{
   part: Part;
   book: Book;
@@ -89,11 +109,8 @@ const PartButton: FC<{
       }}
     >
       <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-        <Tile tile={item.tile} />
-        <Typography variant="body2">
-          {amount > 1 ? `${amount} × ` : ""}
-          {item.name}
-        </Typography>
+        <Tile tile={item.tile} amount={amount} />
+        <Typography variant="body2">{item.name}</Typography>
       </Stack>
     </ButtonBase>
   );
@@ -114,14 +131,16 @@ const ExpeditionNote: FC<{ expedition: number | null }> = ({ expedition }) =>
     </Typography>
   );
 
-// Recipes as a table: the result first, its ingredients under one another.
+// Recipes as a table: the result first, its ingredients under one another, every
+// cell at the top of its row (the portal's docs/crafting.md, The recipe tool).
 // The page's list and an item's card both draw it, so their columns line up the
-// same way.
+// same way. `hidden` rows stay in the HTML, out of view.
 const RecipeRows: FC<{
   rows: RecipeRow[];
   book: Book;
   onOpen: (id: string) => void;
-}> = ({ rows, book, onOpen }) => (
+  hidden?: boolean[];
+}> = ({ rows, book, onOpen, hidden }) => (
   <TableContainer component={Card} variant="outlined">
     <Table size="small" sx={{ tableLayout: "fixed" }}>
       <TableHead>
@@ -136,7 +155,13 @@ const RecipeRows: FC<{
       </TableHead>
       <TableBody>
         {rows.map((row, index) => (
-          <TableRow key={index} sx={{ verticalAlign: "top" }}>
+          <TableRow
+            key={index}
+            sx={{
+              verticalAlign: "top",
+              display: hidden?.[index] ? "none" : undefined,
+            }}
+          >
             <TableCell>
               <PartButton part={[row[0], row[1]]} book={book} onOpen={onOpen} />
               <ExpeditionNote expedition={row[4]} />
@@ -198,26 +223,38 @@ const ItemField: FC<{
 const ItemCard: FC<{
   id: string;
   book: Book;
+  bench: Bench;
   onOpen: (id: string) => void;
   onClose: () => void;
   onFilter: (filter: Filter) => void;
-}> = ({ id, book, onOpen, onClose, onFilter }) => {
+}> = ({ id, book, bench, onOpen, onClose, onFilter }) => {
   const item = book.item(id);
-  const made = book.rows.filter((row) => row[0] === id);
-  const used = book.rows.filter((row) => row[2].some((part) => part[0] === id));
-  const list = (rows: RecipeRow[]) => (
+  const made = book.ways.filter(({ row }) => row[0] === id);
+  const used = book.ways.filter(({ row }) =>
+    row[2].some((part) => part[0] === id),
+  );
+  const list = (ways: Way[]) => (
     <Stack spacing={0.5}>
-      <RecipeRows rows={rows.slice(0, CARD_ROWS)} book={book} onOpen={onOpen} />
-      {rows.length > CARD_ROWS ? (
+      <RecipeRows
+        rows={ways.slice(0, CARD_ROWS).map((way) => way.row)}
+        book={book}
+        onOpen={onOpen}
+      />
+      {ways.length > CARD_ROWS ? (
         <Typography variant="body2" color="text.secondary">
           <FormattedMessage
             id="recipes.more"
-            values={{ count: rows.length - CARD_ROWS }}
+            values={{ count: ways.length - CARD_ROWS }}
           />
         </Typography>
       ) : null}
     </Stack>
   );
+  // Recipes with the item: at the bench picked when it has some there, else at
+  // the station of the first.
+  const usedAt = used.some((way) => madeAt(way, bench))
+    ? bench
+    : benchOf(used[0]?.station ?? "crafting");
   return (
     <Dialog open onClose={onClose} fullWidth maxWidth="sm" scroll="body">
       <DialogTitle>
@@ -230,7 +267,7 @@ const ItemCard: FC<{
             <Typography variant="body2" color="text.secondary">
               {item.subtitle}
             </Typography>
-            <ExpeditionNote expedition={made[0]?.[4] ?? null} />
+            <ExpeditionNote expedition={made[0]?.row[4] ?? null} />
           </Box>
         </Stack>
       </DialogTitle>
@@ -265,7 +302,7 @@ const ItemCard: FC<{
                     <FormattedMessage id="recipes.assembly" />
                   </Typography>
                 }
-                {...recipeTrees(made[0], book.texts.names)}
+                {...recipeTrees(made[0].row, book.texts.names)}
               />
               <Typography variant="subtitle2" gutterBottom>
                 <FormattedMessage id="recipes.madeFrom" />
@@ -274,7 +311,9 @@ const ItemCard: FC<{
               <Stack direction="row" sx={{ justifyContent: "flex-end" }}>
                 <Button
                   size="small"
-                  onClick={() => onFilter({ ...EMPTY, result: id })}
+                  onClick={() =>
+                    onFilter(filterFor(book.ways, book.benches, null, id))
+                  }
                 >
                   <FormattedMessage id="recipes.showMade" />
                 </Button>
@@ -291,7 +330,7 @@ const ItemCard: FC<{
                 <Button
                   size="small"
                   onClick={() =>
-                    onFilter({ ...EMPTY, slots: [id, null, null] })
+                    onFilter({ ...emptyAt(usedAt), slots: [id, null, null] })
                   }
                 >
                   <FormattedMessage id="recipes.showUsed" />
@@ -316,23 +355,28 @@ const RecipeTable: FC<{
   onOpen: (id: string) => void;
 }> = ({ book, control, onOpen }) => {
   const filter = useWatch({ control }) as Filter;
-  const shown = useMemo(
-    () => book.rows.filter((row) => matches(row, filter)),
-    [book.rows, filter],
+  // Every recipe of every station stays in the HTML, so the page is whole for a
+  // crawler; the filter only hides the rows it leaves out (the portal's
+  // docs/crafting.md, The recipe tool).
+  const hidden = useMemo(
+    () => book.ways.map((way) => !matches(way, filter)),
+    [book.ways, filter],
   );
+  const count = hidden.filter((out) => !out).length;
+  const rows = useMemo(() => book.ways.map((way) => way.row), [book.ways]);
   return (
     <Stack spacing={1}>
       <Typography variant="body2" color="text.secondary">
-        <FormattedMessage id="recipes.count" values={{ count: shown.length }} />
+        <FormattedMessage id="recipes.count" values={{ count }} />
       </Typography>
-      <RecipeRows rows={shown} book={book} onOpen={onOpen} />
+      <RecipeRows rows={rows} book={book} onOpen={onOpen} hidden={hidden} />
     </Stack>
   );
 };
 
 // The filter, the table, and the card: one component, so the form keeps its
 // fields while a card opens and closes. `start` and `card`: what the address asks
-// for (`?want=`, `?result=`).
+// for (`?station=`, `?want=`, `?result=`).
 const Finder: FC<{ book: Book; start: Filter; card: string | null }> = ({
   book,
   start,
@@ -343,55 +387,85 @@ const Finder: FC<{ book: Book; start: Filter; card: string | null }> = ({
     defaultValues: start,
   });
   const [open, setOpen] = useState<string | null>(card);
-  const refiner = book.station === "refiner";
-  const expeditionCount = book.rows.filter((row) => row[4] !== null).length;
-  const size = useWatch({ control, name: "size" });
+  const bench = useWatch({ control, name: "bench" });
   const slots = useWatch({ control, name: "slots" });
+  const result = useWatch({ control, name: "result" });
+  const expeditions = useWatch({ control, name: "expeditions" });
   const filled = slots.filter(Boolean).length;
-  const ingredients = useMemo(() => {
-    const byName = (a: string, b: string) =>
-      book.item(a).name.localeCompare(book.item(b).name);
-    return [
-      ...new Set(book.rows.flatMap((row) => row[2].map((part) => part[0]))),
-    ].sort(byName);
-  }, [book]);
-  const results = useMemo(() => {
-    const byName = (a: string, b: string) =>
-      book.item(a).name.localeCompare(book.item(b).name);
-    return [...new Set(book.rows.map((row) => row[0]))].sort(byName);
-  }, [book]);
+  // The bench's recipes, whatever is picked: the two dropdowns list their items.
+  const here = useMemo(
+    () => book.ways.filter((way) => madeAt(way, bench)),
+    [book.ways, bench],
+  );
+  const expeditionCount = here.filter((way) => way.row[4] !== null).length;
+  const byName = (a: string, b: string) =>
+    book.item(a).name.localeCompare(book.item(b).name);
+  const ingredients = [
+    ...new Set(here.flatMap(({ row }) => row[2].map((part) => part[0]))),
+  ].sort(byName);
+  const results = [...new Set(here.map(({ row }) => row[0]))].sort(byName);
+  // The address follows each choice, replaced, so Back leaves the page.
+  useEffect(() => {
+    window.history.replaceState(
+      null,
+      "",
+      addressOf({ ...emptyAt(bench), result }),
+    );
+  }, [bench, result]);
   return (
     <>
       <Stack spacing={2}>
-        {refiner ? (
-          <Controller
-            name="size"
+        <Stack
+          direction="row"
+          spacing={2}
+          useFlexGap
+          sx={{ flexWrap: "wrap", alignItems: "center" }}
+        >
+          {book.benches.length > 1 ? (
+            <Controller
+              name="bench"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  select
+                  size="small"
+                  label={intl.formatMessage({ id: "recipes.station" })}
+                  value={field.value}
+                  onChange={(event) => {
+                    const next = event.target.value as Bench;
+                    field.onChange(next);
+                    // A new bench empties the item and the slots it has no
+                    // room for.
+                    setValue("result", null);
+                    for (let at = BENCH_SLOTS[next]; at < SLOTS; at += 1) {
+                      setValue(`slots.${at}`, null);
+                    }
+                  }}
+                  sx={{ minWidth: 200 }}
+                >
+                  {book.benches.map((one) => (
+                    <MenuItem key={one} value={one}>
+                      <FormattedMessage id={BENCH_LABELS[one]} />
+                    </MenuItem>
+                  ))}
+                </TextField>
+              )}
+            />
+          ) : null}
+          <ItemField
+            name="result"
+            label={intl.formatMessage({ id: "recipes.wanted" })}
+            options={results}
+            book={book}
             control={control}
-            render={({ field }) => (
-              <ToggleButtonGroup
-                exclusive
-                size="small"
-                value={field.value}
-                onChange={(_, value: number | null) => {
-                  if (value === null) {
-                    return;
-                  }
-                  field.onChange(value);
-                  // A smaller refiner has no room for the slots past its size.
-                  for (let at = value; at < SLOTS; at += 1) {
-                    setValue(`slots.${at}`, null);
-                  }
-                }}
-              >
-                {[1, 2, 3].map((count) => (
-                  <ToggleButton key={count} value={count}>
-                    <FormattedMessage id={REFINERS[count]} />
-                  </ToggleButton>
-                ))}
-              </ToggleButtonGroup>
-            )}
           />
-        ) : null}
+          <Button
+            disabled={!filled && !result}
+            onClick={() => reset({ ...emptyAt(bench), expeditions })}
+          >
+            <FormattedMessage id="recipes.clear" />
+          </Button>
+        </Stack>
         <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
           {Array.from({ length: SLOTS }, (_, at) => (
             <ItemField
@@ -404,11 +478,11 @@ const Finder: FC<{ book: Book; start: Filter; card: string | null }> = ({
               options={ingredients}
               book={book}
               control={control}
-              disabled={at >= size}
+              disabled={at >= BENCH_SLOTS[bench]}
             />
           ))}
         </Stack>
-        {refiner && filled > 0 ? (
+        {here[0]?.station === "refiner" && filled > 0 ? (
           <Typography variant="body2" color="text.secondary">
             <FormattedMessage
               id="recipes.needs"
@@ -418,23 +492,6 @@ const Finder: FC<{ book: Book; start: Filter; card: string | null }> = ({
             />
           </Typography>
         ) : null}
-        <Stack
-          direction="row"
-          spacing={1}
-          useFlexGap
-          sx={{ flexWrap: "wrap", alignItems: "center" }}
-        >
-          <ItemField
-            name="result"
-            label={intl.formatMessage({ id: "recipes.wanted" })}
-            options={results}
-            book={book}
-            control={control}
-          />
-          <Button onClick={() => reset(EMPTY)}>
-            <FormattedMessage id="recipes.clear" />
-          </Button>
-        </Stack>
         {expeditionCount ? (
           <Controller
             name="expeditions"
@@ -463,11 +520,12 @@ const Finder: FC<{ book: Book; start: Filter; card: string | null }> = ({
         <ItemCard
           id={open}
           book={book}
+          bench={bench}
           onOpen={setOpen}
           onClose={() => setOpen(null)}
           onFilter={(filter) => {
             // A card's own recipes stay in view, an expedition's too.
-            reset({ ...filter, expeditions: expeditionCount > 0 });
+            reset({ ...filter, expeditions: true });
             setOpen(null);
           }}
         />
@@ -484,35 +542,42 @@ const AskedFinder: FC<{ book: Book }> = ({ book }) => {
   return (
     <Finder
       book={book}
-      start={filterFor(book.rows, query.get("want"))}
-      card={cardFor(book.rows, query.get("result"))}
+      start={filterFor(
+        book.ways,
+        book.benches,
+        query.get("station"),
+        query.get("want"),
+      )}
+      card={cardFor(book.ways, query.get("result")?.toUpperCase() ?? null)}
     />
   );
 };
 
 export interface IRecipeBookProps {
   html: string;
-  station: Station;
+  // The stations whose recipes the page lists, in the dropdown's order.
+  stations: Station[];
   // The items' texts in the page's language (`recipeTexts`).
   texts: RecipeTexts;
 }
 
-export const RecipeBook: FC<IRecipeBookProps> = ({ html, station, texts }) => {
+export const RecipeBook: FC<IRecipeBookProps> = ({ html, stations, texts }) => {
   const book = useMemo<Book>(
     () => ({
-      station,
-      rows: stationRows(station),
+      ways: waysOf(stations),
+      benches: benchesOf(stations),
       item: (id) => itemOf(id, texts),
       texts,
     }),
-    [station, texts],
+    [stations, texts],
   );
+  const empty = emptyAt(book.benches[0]);
   return (
     <Article
       html={html}
       widgets={{
         book: () => (
-          <Suspense fallback={<Finder book={book} start={EMPTY} card={null} />}>
+          <Suspense fallback={<Finder book={book} start={empty} card={null} />}>
             <AskedFinder book={book} />
           </Suspense>
         ),

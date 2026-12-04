@@ -187,9 +187,8 @@
     "globeFilterOff": "Colour filter off. Click to see the planet as on its ground",
     "globeFilterOn": "The planet's colour filter, as on its ground. Click to turn it off",
     "luckCalculator": "How lucky am I?",
-    "refinerRecipes": "Refiner recipes",
     "cookingRecipes": "Nutrient Processor recipes",
-    "craftingRecipes": "Crafting recipes",
+    "craftingRecipes": "Crafting and refiner recipes",
     "noteLucky": "Found one of your own? <lucky>How lucky am I?</lucky> scores it from 0 to 100.",
     "noteLuckyItem": "How rare is this one? <lucky>How lucky am I?</lucky> opens with it filled in and scores it from 0 to 100.",
     "noteFinder": "The <finder>Sentinel Interceptors</finder> page shows every form an Interceptor can take.",
@@ -536,9 +535,8 @@
     "organic-frigate-finder": "<link>Organic frigates</link>: every shape the cosmic whale can take.",
     "starship-finder": "<link>Starships</link>: every shape of every ship type, exotic, solar, Fighter, hauler, explorer, and shuttle.",
     "how-lucky-am-i": "<link>How lucky am I?</link> A score from 0 to 100 for a multitool, a staff, or a ship you found.",
-    "refiner-recipes": "<link>Refiner recipes</link>: what the Portable, Medium, and Large Refiner make.",
+    "crafting-recipes": "<link>Crafting and refiner recipes</link>: what the Portable, Medium, and Large Refiner make, and everything you craft by hand.",
     "cooking-recipes": "<link>Nutrient Processor recipes</link>: every dish, and the bonus it gives in the Nutrient Ingestor.",
-    "crafting-recipes": "<link>Crafting recipes</link>: everything you craft by hand.",
     "planet-globe": "<link>Planet globe</link>: turn a planet of the Database, with every find marked where it stands."
   },
   "menuLine": {
@@ -711,6 +709,7 @@
     "hideVariants": "Hide the other variants",
     "expeditions": "Include expedition-only recipes ({count})",
     "expedition": "Expedition {number}",
+    "station": "Station",
     "slot": "Slot {number}",
     "wanted": "What you want to make",
     "clear": "Clear",
@@ -779,12 +778,8 @@
       "description": "Every No Man's Sky Nutrient Processor recipe, filtered by ingredient or dish, with each dish's sell value and its bonus in the Nutrient Ingestor."
     },
     "crafting-recipes": {
-      "title": "No Man's Sky crafting recipes: everything you craft by hand — Seed Archive",
-      "description": "Every No Man's Sky crafting recipe, filtered by the parts you hold or the item you need, with each item's sell value."
-    },
-    "refiner-recipes": {
-      "title": "No Man's Sky refiner recipes: Portable, Medium, and Large — Seed Archive",
-      "description": "Every No Man's Sky refiner recipe, filtered by the ingredients you hold or the item you want, with the refiner each one needs."
+      "title": "No Man's Sky crafting and refiner recipes: by hand, Portable, Medium, and Large — Seed Archive",
+      "description": "Every No Man's Sky crafting and refiner recipe, filtered by station, by the ingredients you hold, or by the item you need, with each item's sell value."
     },
     "capital-freighter-finder": {
       "title": "No Man's Sky capital freighters: every capital freighter shape — Seed Archive",

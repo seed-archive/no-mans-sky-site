@@ -10,6 +10,6 @@ Raffiniere eines der Rezepte unten, die Nanit-Haufen herstellen, die meisten Hau
 
 <!-- widget:nanites -->
 
-Jedes Rezept der drei Raffinerien steht unter [Raffinerie-Rezepte](/tools/refiner-recipes), und die Kreisläufe, die mehr zurückgeben, als hineingeht, stehen unter [Raffinerie-Kreisläufe](/guides/refiner-loops).
+Jedes Rezept der drei Raffinerien steht unter [Herstellungs- und Raffinerie-Rezepte](/tools/crafting-recipes), und die Kreisläufe, die mehr zurückgeben, als hineingeht, stehen unter [Raffinerie-Kreisläufe](/guides/refiner-loops).
 
 Das ist das Ende des Pfads der [Ratgeber](/guides), von der Galaxie bis zur Werkbank. [So funktioniert es](/about) geht ihn noch einmal ab, bis zur kurzen Liste auf einer Systemseite.

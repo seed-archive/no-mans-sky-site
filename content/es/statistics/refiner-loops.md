@@ -6,4 +6,4 @@ Un bucle empieza y termina con el mismo objeto. Cada paso es una receta de refin
 
 <!-- widget:loops -->
 
-Todas las recetas de las tres refinerías están en [fórmulas de refinería](/tools/refiner-recipes), y la refinería personal de tu exotraje hace las de un solo ingrediente. Una refinería también convierte recursos baratos en otros más caros en un solo paso: [refinar para ganar dinero](/guides/refining-for-money).
+Todas las fórmulas de las tres refinerías están en [fórmulas de fabricación y refinería](/tools/crafting-recipes), y la refinería personal de tu exotraje hace las de un solo ingrediente. Una refinería también convierte recursos baratos en otros más caros en un solo paso: [refinar para ganar dinero](/guides/refining-for-money).

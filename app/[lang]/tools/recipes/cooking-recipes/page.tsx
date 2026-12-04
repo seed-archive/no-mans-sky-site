@@ -20,7 +20,7 @@ export default async function CookingRecipesPage() {
       <Trail steps={toolTrail(language, SLUG)} />
       <RecipeBook
         html={await readContent("cooking-recipes")}
-        station="cooking"
+        stations={["cooking"]}
         texts={recipeTexts(language)}
       />
     </>

@@ -187,9 +187,8 @@
     "globeFilterOff": "Farbfilter aus. Klicke, um den Planeten wie auf seiner Oberfläche zu sehen",
     "globeFilterOn": "Der Farbfilter des Planeten, wie auf seiner Oberfläche. Klicke, um ihn auszuschalten",
     "luckCalculator": "Wie viel Glück habe ich?",
-    "refinerRecipes": "Raffinerie-Rezepte",
     "cookingRecipes": "Rezepte des Nährstoffprozessors",
-    "craftingRecipes": "Herstellungsrezepte",
+    "craftingRecipes": "Herstellungs- und Raffinerie-Rezepte",
     "noteLucky": "Selbst eines gefunden? <lucky>Wie viel Glück habe ich?</lucky> bewertet es von 0 bis 100.",
     "noteLuckyItem": "Wie selten ist dieses? <lucky>Wie viel Glück habe ich?</lucky> öffnet sich mit ihm ausgefüllt und bewertet es von 0 bis 100.",
     "noteFinder": "Die Seite <finder>Wächter-Abfangjäger</finder> zeigt jede Form, die ein Abfangjäger annehmen kann.",
@@ -536,9 +535,8 @@
     "organic-frigate-finder": "<link>Organische Fregatten</link>: jede Form, die der kosmische Wal annehmen kann.",
     "starship-finder": "<link>Raumschiffe</link>: jede Form jedes Schiffstyps, exotisch, solar, Jäger, Frachtschiff, Forscher und Shuttle.",
     "how-lucky-am-i": "<link>Wie viel Glück habe ich?</link> Eine Wertung von 0 bis 100 für ein Multiwerkzeug, einen Stab oder ein Schiff, das du gefunden hast.",
-    "refiner-recipes": "<link>Raffinerie-Rezepte</link>: was die tragbare, die mittlere und die große Raffinerie herstellen.",
+    "crafting-recipes": "<link>Herstellungs- und Raffinerie-Rezepte</link>: was die tragbare, die mittlere und die große Raffinerie herstellen, und alles, was du von Hand herstellst.",
     "cooking-recipes": "<link>Rezepte des Nährstoffprozessors</link>: jedes Gericht und der Bonus, den es im Nährstoffaufnehmer gibt.",
-    "crafting-recipes": "<link>Herstellungsrezepte</link>: alles, was du von Hand herstellst.",
     "planet-globe": "<link>Planetenglobus</link>: Dreh einen Planeten der Datenbank, jeder Fund dort markiert, wo er steht."
   },
   "menuLine": {
@@ -711,6 +709,7 @@
     "hideVariants": "Die anderen Varianten ausblenden",
     "expeditions": "Rezepte nur aus Expeditionen einbeziehen ({count})",
     "expedition": "Expedition {number}",
+    "station": "Station",
     "slot": "Platz {number}",
     "wanted": "Was du herstellen möchtest",
     "clear": "Zurücksetzen",
@@ -779,12 +778,8 @@
       "description": "Jedes Rezept des Nährstoffprozessors in No Man's Sky, gefiltert nach Zutat oder Gericht, mit dem Verkaufswert jedes Gerichts und seinem Bonus im Nährstoffaufnehmer."
     },
     "crafting-recipes": {
-      "title": "Herstellungsrezepte für No Man's Sky: alles, was du von Hand herstellst — Seed Archive",
-      "description": "Jedes Herstellungsrezept von No Man's Sky, gefiltert nach den Teilen, die du hast, oder dem Gegenstand, den du brauchst, mit dem Verkaufswert jedes Gegenstands."
-    },
-    "refiner-recipes": {
-      "title": "Raffinerie-Rezepte für No Man's Sky: tragbar, mittel und groß — Seed Archive",
-      "description": "Jedes Raffinerie-Rezept von No Man's Sky, gefiltert nach den Zutaten, die du hast, oder dem Gegenstand, den du willst, mit der Raffinerie, die jedes braucht."
+      "title": "Herstellungs- und Raffinerie-Rezepte für No Man's Sky: von Hand, tragbar, mittel und groß — Seed Archive",
+      "description": "Jedes Herstellungs- und Raffinerie-Rezept von No Man's Sky, gefiltert nach Station, nach den Zutaten, die du hast, oder nach dem Gegenstand, den du brauchst, mit dem Verkaufswert jedes Gegenstands."
     },
     "capital-freighter-finder": {
       "title": "Großfrachter in No Man's Sky: jede Form eines Großfrachters — Seed Archive",

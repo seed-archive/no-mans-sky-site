@@ -1,19 +1,23 @@
-# Recipes: the three recipe pages and the trees of the Crafting guides
+# Recipes: the two recipe pages and the trees of the Crafting guides
 
 What a player does here: finds what the refiners, the Nutrient Processor and crafting by hand make from what he holds,
 or what an item needs down to what he gathers.
 
 ## Pages
 
-| Address | Station | Component |
+| Address | Stations | Component |
 |---|---|---|
-| `/tools/recipes/refiner-recipes` | the refiners | `components/archive/RecipeBook` with `station="refiner"` |
-| `/tools/recipes/cooking-recipes` | the Nutrient Processor | the same, `station="cooking"` |
-| `/tools/recipes/crafting-recipes` | crafting by hand | the same, `station="crafting"` |
-| `/tools/recipes` | the group page that lists the three | `ToolGroupPage` |
+| `/tools/recipes/crafting-recipes` | the three refiners and crafting by hand | `components/archive/RecipeBook` with `stations={["refiner", "crafting"]}` |
+| `/tools/recipes/cooking-recipes` | the Nutrient Processor | the same, `stations={["cooking"]}` |
+| `/tools/recipes` | the group page that lists the two | `ToolGroupPage` |
 
-Each page is static: the server renders the Markdown of `content/<language>/<station>-recipes.md` and the search
-without an address; the browser reads the address and draws the search again.
+The Nutrient Processor keeps a page of its own: it holds more recipes than the others together. The shape of both
+pages follows the portal's `docs/crafting.md` → The recipe tool, the same on every game's site. The old
+`/tools/recipes/refiner-recipes` (and its older short forms) redirects to the crafting page (`next.config.ts`,
+`OLD_REFINER_PATHS`).
+
+Each page is static: the server renders the Markdown of `content/<language>/<slug>.md` and the search at the first
+station without an address; the browser reads the address and draws the search again.
 
 ## Data
 
@@ -36,35 +40,51 @@ without an address; the browser reads the address and draws the search again.
     `RecipeTexts`; a text missing there, and every text in English, comes from `recipes.json`;
   - a gathered item is `raw`, so a tree stops there;
   - each item's `icon` is its tile in the one sheet `public/recipes/items.webp` (`SHEETS`, 16 tiles a row), shared by
-    the three pages and the guides;
+    both pages and the guides;
   - each item made by a recipe has an `href` to its home (below).
-- `stationRows(station)` gives one page's recipes as the generator writes them.
+- `stationRows(station)` gives a station's recipes as the generator writes them; `waysOf(stations)`
+  (`lib/archive/recipe-book.ts`) gives a page's recipes, each with its station.
 
 ## The recipe pages (`RecipeBook`)
 
-The three pages draw the site's own table and card (the owner's decision, seed-archive/packages#59), not the
+The two pages draw the site's own table and card (the owner's decision, seed-archive/packages#59), not the
 package's finder; the package's tree stays in the guides (below).
 
-- The form (React Hook Form, `Filter` of `lib/archive/recipe-book.ts`): three slots of ingredients, the item wanted,
-  on the refiner page the refiner's size (`SLOTS` 3 by default; a smaller one empties the slots past it and the page
-  says which refiner the slots filled need), the switch "Include expedition-only recipes", off by default, and Clear.
-- `matches(row, filter)`: a recipe shows when it fits the refiner, the switch allows it, it holds every ingredient
-  picked, each as often as picked, and it gives the item wanted. The count of recipes shown stands over the table.
-- The table (`RecipeRows`): the item made, its expedition under it where only an expedition teaches it, and its
-  ingredients under one another; a click on any item opens its card.
+- The form (React Hook Form, `Filter` of `lib/archive/recipe-book.ts`), in its first row:
+  - "Station" (`Bench`, shown when a page has more than one): Portable, Medium, Large Refiner, then By hand
+    (`benchesOf`), the first by default. A refiner takes as many ingredients as `BENCH_SLOTS`: one, two, three.
+    A new station empties the item wanted and the slots past its room.
+  - "What you want to make": the items the station makes, by name.
+  - Clear: empties the item and the slots, keeps the station and the switch; disabled when nothing is picked.
+- Under them, three slots of ingredients (the ingredients of the station's recipes; the slots past the station's
+  room are disabled), at a refiner the line naming the smallest refiner the slots filled need, and the switch
+  "Include expedition-only recipes", off by default, shown when the station has such recipes.
+- `matches(way, filter)`: a recipe shows when it is made at the station and fits it (`madeAt`), the switch allows it,
+  it holds every ingredient picked, each as often as picked, and it gives the item wanted. The count of recipes shown
+  stands over the table. Every recipe of every station stays in the table's HTML, the server's too, so the page is
+  whole for a crawler; the filter only hides (`display: none`) the rows it leaves out.
+- No recipe of No Man's Sky takes "one of" several items (each ingredient in `recipes.json` is one item), so neither
+  the table nor the card draws the shared "one of" block.
+- The table (`RecipeRows`): "Item | Ingredients", every cell at the top of its row; the item made, its expedition
+  under it where only an expedition teaches it, and its ingredients under one another. A count above 1 stands on the
+  picture's badge (`SlotTile`'s `amount`), the item made's too; a click on any item opens its card.
 - The card (a dialog): the item's picture, name, kind and description in the page's language (`itemOf`), its sell
   value, a dish's bonus, its assembly steps (`RecipeTreeSwitch`: Short, the last step; Full, every step down to what you
   gather, the cheapest way, `lib/archive/recipe-tree.ts`, at most `FULL_DEPTH` deep), what makes it and what it goes
   into (each `CARD_ROWS` rows, then how many more), and the buttons that fill the form with those recipes.
-- The address, read in the browser only, so the page stays static: `?want=<id>` starts the form on that item wanted,
-  with the switch on where only an expedition teaches it here (`filterFor`); `?result=<id>` opens that item's card
-  (`cardFor`). An id the page's recipes do not name is ignored.
+- The address, read in the browser only, so the page stays static (`filterFor`): `?station=<slug>` opens that
+  station (`portable-refiner`, `medium-refiner`, `large-refiner`, `by-hand`; an unknown one opens the first);
+  `?want=<id>`, an item id in any case, picks that item, with the switch on where only an expedition teaches it there.
+  A want the station does not make is ignored; a want with no station opens the station that makes it the most ways,
+  a refiner as the Large. The form writes the station and the item, lower case, back into the address by
+  `history.replaceState` (`addressOf`), so Back leaves the page. `?result=<id>` opens that item's card (`cardFor`);
+  an id the page's recipes do not name is ignored.
 
 ## An item's home
 
-The page of the station that makes it the most ways, refiner first on a tie, then the Nutrient Processor, then by
-hand, with `?want=<id>`: the page reads it and the form starts with that item wanted (`docs/seo.md`, An item's home).
-An item no recipe makes has no home.
+The page that lists the station that makes it the most ways, refiner first on a tie, then the Nutrient Processor,
+then by hand, with `?want=<id>`: the page reads it and opens that station with the item wanted (`docs/seo.md`, An
+item's home). An item no recipe makes has no home.
 
 ## The trees of the Crafting guides
 

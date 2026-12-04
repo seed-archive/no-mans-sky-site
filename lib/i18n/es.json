@@ -187,9 +187,8 @@
     "globeFilterOff": "Filtro de color desactivado. Pulsa para ver el planeta como en su superficie",
     "globeFilterOn": "El filtro de color del planeta, como en su superficie. Pulsa para desactivarlo",
     "luckCalculator": "¿Qué suerte he tenido?",
-    "refinerRecipes": "Fórmulas de refinería",
     "cookingRecipes": "Fórmulas del procesador de nutrientes",
-    "craftingRecipes": "Fórmulas de fabricación",
+    "craftingRecipes": "Fórmulas de fabricación y refinería",
     "noteLucky": "¿Has encontrado uno propio? <lucky>¿Qué suerte he tenido?</lucky> lo puntúa de 0 a 100.",
     "noteLuckyItem": "¿Qué tan raro es este? <lucky>¿Qué suerte he tenido?</lucky> se abre con él ya rellenado y lo puntúa de 0 a 100.",
     "noteFinder": "La página <finder>Interceptores centinela</finder> muestra cada forma que puede tomar un interceptor.",
@@ -536,9 +535,8 @@
     "organic-frigate-finder": "<link>Fragatas orgánicas</link>: cada forma que puede tomar la ballena cósmica.",
     "starship-finder": "<link>Naves</link>: cada forma de cada tipo de nave, exótica, solar, caza, carguero, exploradora y lanzadera.",
     "how-lucky-am-i": "<link>¿Qué suerte he tenido?</link> Una puntuación de 0 a 100 para una multiherramienta, un bastón o una nave que encontraste.",
-    "refiner-recipes": "<link>Fórmulas de refinería</link>: lo que fabrican la refinería portátil, la mediana y la grande.",
+    "crafting-recipes": "<link>Fórmulas de fabricación y refinería</link>: lo que fabrican la refinería portátil, la mediana y la grande, y todo lo que fabricas a mano.",
     "cooking-recipes": "<link>Fórmulas del procesador de nutrientes</link>: cada plato y la bonificación que da en el ingestor de nutrientes.",
-    "crafting-recipes": "<link>Fórmulas de fabricación</link>: todo lo que fabricas a mano.",
     "planet-globe": "<link>Globo del planeta</link>: gira un planeta de la base de datos, con cada hallazgo marcado donde está."
   },
   "menuLine": {
@@ -711,6 +709,7 @@
     "hideVariants": "Ocultar las otras variantes",
     "expeditions": "Incluir fórmulas exclusivas de expediciones ({count})",
     "expedition": "Expedición {number}",
+    "station": "Estación",
     "slot": "Espacio {number}",
     "wanted": "Lo que quieres fabricar",
     "clear": "Borrar",
@@ -779,12 +778,8 @@
       "description": "Cada fórmula del procesador de nutrientes de No Man's Sky, filtrada por ingrediente o plato, con el precio de venta de cada plato y su bonificación en el consumidor de nutrientes."
     },
     "crafting-recipes": {
-      "title": "Fórmulas de fabricación de No Man's Sky: todo lo que fabricas a mano — Seed Archive",
-      "description": "Cada fórmula de fabricación de No Man's Sky, filtrada por las piezas que tienes o el objeto que necesitas, con el precio de venta de cada objeto."
-    },
-    "refiner-recipes": {
-      "title": "Fórmulas de refinería de No Man's Sky: portátil, mediana y grande — Seed Archive",
-      "description": "Cada fórmula de refinería de No Man's Sky, filtrada por los ingredientes que tienes o el objeto que quieres, con la refinería que necesita cada una."
+      "title": "Fórmulas de fabricación y refinería de No Man's Sky: a mano, portátil, mediana y grande — Seed Archive",
+      "description": "Cada fórmula de fabricación y refinería de No Man's Sky, filtrada por estación, por los ingredientes que tienes o por el objeto que necesitas, con el precio de venta de cada objeto."
     },
     "capital-freighter-finder": {
       "title": "Cargueros capitales de No Man's Sky: cada forma de carguero capital — Seed Archive",
