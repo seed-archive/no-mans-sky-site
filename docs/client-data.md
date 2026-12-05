@@ -23,6 +23,26 @@ still renders the first tab whole.
 - The menu file `statistics-menu.json` and the game's version `game.json`. The layout passes the shell the menu
   (`siteMenu`), the footer's guide links (`footerGuides`, two strings a link) and the version string.
 
+## Messages in the browser
+
+The server formats every text of a server component itself; only client components need messages in the browser, and
+only those reach it:
+
+- The layout gives the shared `Providers` the shell's messages, `SHELL_MESSAGES` of `lib/i18n/route-messages.ts`: the
+  package's own ids (`MESSAGE_KEYS`), the footer's labels, a heading's copied link, the Database's kinds.
+- A page whose client parts use more wraps its content in `PageMessages` (`components/providers/PageMessages.tsx`)
+  with its path as `route`. It picks, on the server in the page's language, the ids and namespaces `ROUTE_MESSAGES`
+  lists for that path, and hands them to the shared `MessagesProvider`, which merges them into the layout's.
+- Each entry of the lists is a message id or a namespace (a dotted path into `lib/i18n/<language>.json`). The
+  Database's cards build labels from a field's name (`archive.${field}`), so their pages take the whole `archive`
+  namespace.
+
+`test/route-messages.test.ts` reads every client module the layout and each page may send, dynamic imports included.
+It takes each quoted string the English catalogue holds as an id, and each template that builds one
+(`kinds.${kind}`) as a namespace. It fails when the shell's or the page's lists miss one, and when a page with its
+own list does not render `PageMessages` under its own path. A message a server component passes a client one as an
+id is beyond its reach. `next build` prints a missing one as `MISSING_TRANSLATION` while it renders the static pages.
+
 ## The check
 
 `test/client-boundary.test.ts` follows every page's and layout's static imports. It fails when a client module reaches

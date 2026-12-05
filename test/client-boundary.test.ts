@@ -1,7 +1,6 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
-import path from "node:path";
-
 import { describe, expect, it } from "vitest";
+
+import { browserModules, ENTRIES, isClient, source } from "./modules";
 
 // The `react` rule, Server and client components: a page is a server component,
 // and no client component carries a data file the browser does not compute with.
@@ -9,8 +8,6 @@ import { describe, expect, it } from "vitest";
 // become the route's browser JavaScript, so the test follows each page's static
 // imports and collects the modules reached through a client file. A dynamic
 // `import()` is not followed: `next/dynamic` loads it only where it is drawn.
-
-const ROOT = path.resolve(__dirname, "..");
 
 // The data files no client module may reach.
 const STATISTICS = "lib/archive/statistics.json";
@@ -28,80 +25,6 @@ const RECIPE_PAGES = [
 // The one module that imports `recipes.json` for the browser; the comment
 // above its import says why.
 const RECIPE_READER = "lib/crafting.ts";
-
-const EXTENSIONS = ["", ".ts", ".tsx", "/index.ts", "/index.tsx"];
-
-// A static import or re-export of a value, within one statement; `import type`
-// is erased, and `import(` is dynamic.
-const STATIC_IMPORT =
-  /^\s*(?:import\s+(?!type\s)(?:[^;'"]*?\sfrom\s+)?|export\s+(?!type\s)(?:\*|\{)[^;'"]*?\sfrom\s+)["']([^"']+)["']/gm;
-
-const USE_CLIENT =
-  /^(?:\s*(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/))*\s*["']use client["']/;
-
-function source(file: string) {
-  return readFileSync(path.join(ROOT, file), "utf8");
-}
-
-function isClient(file: string) {
-  return /\.tsx?$/.test(file) && USE_CLIENT.test(source(file));
-}
-
-// The repository file an import names, or none for a package.
-function resolved(from: string, name: string): string | undefined {
-  const base = name.startsWith("@/")
-    ? name.slice(2)
-    : name.startsWith(".")
-      ? path.join(path.dirname(from), name)
-      : undefined;
-  if (base === undefined) {
-    return undefined;
-  }
-  const found = EXTENSIONS.map((extension) => base + extension).find(
-    (file) => existsSync(path.join(ROOT, file)) && /\.\w+$/.test(file),
-  );
-  if (!found) {
-    throw new Error(`${from}: cannot resolve ${name}`);
-  }
-  return found;
-}
-
-function importsOf(file: string): string[] {
-  if (!/\.tsx?$/.test(file)) {
-    return [];
-  }
-  return Array.from(source(file).matchAll(STATIC_IMPORT), (match) =>
-    resolved(file, match[1]),
-  ).filter((found): found is string => found !== undefined);
-}
-
-// Every module a page sends to the browser: those reached through a client
-// file by static imports.
-function browserModules(page: string): Set<string> {
-  const browser = new Set<string>();
-  const seen = new Set<string>();
-  const visit = (file: string, client: boolean) => {
-    const inBrowser = client || isClient(file);
-    const key = `${file}:${inBrowser}`;
-    if (seen.has(key)) {
-      return;
-    }
-    seen.add(key);
-    if (inBrowser) {
-      browser.add(file);
-    }
-    for (const next of importsOf(file)) {
-      visit(next, inBrowser);
-    }
-  };
-  visit(page, false);
-  return browser;
-}
-
-const ENTRIES = readdirSync(path.join(ROOT, "app"), { recursive: true })
-  .map((entry) => path.join("app", String(entry)))
-  .filter((file) => /(?:^|\/)(?:page|layout)\.tsx$/.test(file))
-  .sort();
 
 describe("pages and layouts", () => {
   it.each(ENTRIES)("%s is a server component", (entry) => {

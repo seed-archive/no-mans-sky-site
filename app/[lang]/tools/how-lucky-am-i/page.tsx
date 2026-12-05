@@ -1,5 +1,6 @@
 import { LuckCalculator } from "@/components/archive/LuckCalculator";
 import { Trail } from "@/components/archive/Trail";
+import { PageMessages } from "@/components/providers/PageMessages";
 import { readContent } from "@/lib/archive/content";
 import { luckItemOf } from "@/lib/archive/luck-link";
 import { toolPath } from "@/lib/archive/paths";
@@ -19,13 +20,13 @@ export default async function HowLuckyPage(props: {
   const language = await requireTranslation(PATH);
   const query = await props.searchParams;
   return (
-    <>
+    <PageMessages route={PATH}>
       <Trail steps={toolTrail(language, SLUG)} />
       <LuckCalculator
         html={await readContent("how-lucky-am-i")}
         tab={typeof query.tab === "string" ? query.tab : undefined}
         item={luckItemOf(query)}
       />
-    </>
+    </PageMessages>
   );
 }

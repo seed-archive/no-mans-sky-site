@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { RecordScreen } from "@/components/archive/RecordScreen";
 import { StructuredData } from "@/components/archive/StructuredData";
+import { PageMessages } from "@/components/providers/PageMessages";
 import { childKinds, isKind, isRecordKind } from "@/lib/archive/kinds";
 import { recordPath } from "@/lib/archive/paths";
 import { recordTrail } from "@/lib/archive/trails";
@@ -219,14 +220,16 @@ export default async function RecordPage(props: {
   }
 
   return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
-      {trail ? <StructuredData data={trailData(trail)} /> : null}
-      <RecordScreen
-        kind={kindParam}
-        id={id}
-        pathname={recordPath(kindParam, id)}
-        query={query}
-      />
-    </HydrationBoundary>
+    <PageMessages route="/database/[kind]/[id]">
+      <HydrationBoundary state={dehydrate(queryClient)}>
+        {trail ? <StructuredData data={trailData(trail)} /> : null}
+        <RecordScreen
+          kind={kindParam}
+          id={id}
+          pathname={recordPath(kindParam, id)}
+          query={query}
+        />
+      </HydrationBoundary>
+    </PageMessages>
   );
 }
