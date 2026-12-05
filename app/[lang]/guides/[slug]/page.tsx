@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { TopicScreen } from "@/components/archive/StatisticsScreen";
 import { StructuredData } from "@/components/archive/StructuredData";
 import { Trail } from "@/components/archive/Trail";
+import { PageMessages } from "@/components/providers/PageMessages";
 import { fillCatalogExamples } from "@/lib/archive/catalog-examples";
 import { readContent } from "@/lib/archive/content";
 import {
@@ -87,7 +88,7 @@ export default async function TopicPage(props: Props) {
     await readContent(`statistics/${slug}`),
   );
   return (
-    <>
+    <PageMessages route="/guides/[slug]">
       <StructuredData
         data={articleData(
           topic.title,
@@ -101,6 +102,6 @@ export default async function TopicPage(props: Props) {
         tables={tablesOf(slug, language)}
         charts={chartsOf(slug, language)}
       />
-    </>
+    </PageMessages>
   );
 }

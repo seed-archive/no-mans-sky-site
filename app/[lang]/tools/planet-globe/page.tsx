@@ -1,5 +1,6 @@
 import { PlanetGlobe } from "@/components/archive/PlanetGlobe";
 import { Trail } from "@/components/archive/Trail";
+import { PageMessages } from "@/components/providers/PageMessages";
 import { readContent } from "@/lib/archive/content";
 import { readGlobePlanets } from "@/lib/archive/read/globe";
 import { createArchiveClient } from "@/lib/db/supabase.server";
@@ -22,13 +23,13 @@ export default async function PlanetGlobePage(props: {
   const supabase = await createArchiveClient();
   const planets = supabase ? await readGlobePlanets(supabase) : [];
   return (
-    <>
+    <PageMessages route={PATH}>
       <Trail steps={toolTrail(language, SLUG)} />
       <PlanetGlobe
         html={await readContent("planet-globe")}
         planets={planets}
         planet={planet ?? null}
       />
-    </>
+    </PageMessages>
   );
 }

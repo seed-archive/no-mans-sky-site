@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CatalogScreen } from "@/components/archive/CatalogScreen";
 import { Trail } from "@/components/archive/Trail";
+import { PageMessages } from "@/components/providers/PageMessages";
 import { isKind } from "@/lib/archive/kinds";
 import { kindPath } from "@/lib/archive/paths";
 import { catalogKey, parseCatalogQuery } from "@/lib/archive/query";
@@ -44,9 +45,11 @@ export default async function KindPage(props: {
   }
 
   return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
-      <Trail steps={kindTrail(language, kindParam)} />
-      <CatalogScreen pathname={kindPath(kindParam)} query={query} heading />
-    </HydrationBoundary>
+    <PageMessages route="/database/[kind]">
+      <HydrationBoundary state={dehydrate(queryClient)}>
+        <Trail steps={kindTrail(language, kindParam)} />
+        <CatalogScreen pathname={kindPath(kindParam)} query={query} heading />
+      </HydrationBoundary>
+    </PageMessages>
   );
 }
