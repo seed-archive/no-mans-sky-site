@@ -3,33 +3,78 @@
 import Stack from "@mui/material/Stack";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { FormattedMessage } from "react-intl";
 
 import { Article } from "@/components/archive/Article";
 import { Builder } from "@/components/archive/builder/Builder";
 import type { ShipModule } from "@/lib/archive/builder/ship";
-import { DROPSHIP } from "@/lib/archive/dropship-parts";
-import { EXOTIC } from "@/lib/archive/exotic-parts";
-import { FIGHTER } from "@/lib/archive/fighter-parts";
-import { SAIL } from "@/lib/archive/sail-parts";
-import { SCIENTIFIC } from "@/lib/archive/scientific-parts";
-import { SHUTTLE } from "@/lib/archive/shuttle-parts";
+
+// One hull's builder over its tree of parts.
+function builderOf(ship: ShipModule) {
+  return function Hull() {
+    return <Builder ship={ship} />;
+  };
+}
 
 // The hulls of the starships a system offers, one tab each, each built on its own
 // tree of parts (the owner, 2026-11-20). The other hulls join as their trees are read.
-const HULLS: { id: string; ship: ShipModule }[] = [
-  { id: "archive.hullExotic", ship: EXOTIC },
-  { id: "archive.hullSail", ship: SAIL },
-  { id: "archive.hullFighter", ship: FIGHTER },
-  { id: "archive.hullDropship", ship: DROPSHIP },
-  { id: "archive.hullScientific", ship: SCIENTIFIC },
-  { id: "archive.hullShuttle", ship: SHUTTLE },
+// A visitor builds one hull at a time, so each hull's parts load when its tab
+// opens (the shuttle's alone weigh 276 KB), still rendered on the server.
+const HULLS = [
+  {
+    id: "archive.hullExotic",
+    Hull: dynamic(() =>
+      import("@/lib/archive/exotic-parts").then(({ EXOTIC }) =>
+        builderOf(EXOTIC),
+      ),
+    ),
+  },
+  {
+    id: "archive.hullSail",
+    Hull: dynamic(() =>
+      import("@/lib/archive/sail-parts").then(({ SAIL }) => builderOf(SAIL)),
+    ),
+  },
+  {
+    id: "archive.hullFighter",
+    Hull: dynamic(() =>
+      import("@/lib/archive/fighter-parts").then(({ FIGHTER }) =>
+        builderOf(FIGHTER),
+      ),
+    ),
+  },
+  {
+    id: "archive.hullDropship",
+    Hull: dynamic(() =>
+      import("@/lib/archive/dropship-parts").then(({ DROPSHIP }) =>
+        builderOf(DROPSHIP),
+      ),
+    ),
+  },
+  {
+    id: "archive.hullScientific",
+    Hull: dynamic(() =>
+      import("@/lib/archive/scientific-parts").then(({ SCIENTIFIC }) =>
+        builderOf(SCIENTIFIC),
+      ),
+    ),
+  },
+  {
+    id: "archive.hullShuttle",
+    Hull: dynamic(() =>
+      import("@/lib/archive/shuttle-parts").then(({ SHUTTLE }) =>
+        builderOf(SHUTTLE),
+      ),
+    ),
+  },
 ];
 
 // The starship builder: a hull switch over the builder core.
 function Finder() {
   const [hull, setHull] = useState(0);
+  const { Hull } = HULLS[hull];
   return (
     <Stack spacing={2}>
       <Tabs value={hull} onChange={(_event, value: number) => setHull(value)}>
@@ -37,7 +82,7 @@ function Finder() {
           <Tab key={each.id} label={<FormattedMessage id={each.id} />} />
         ))}
       </Tabs>
-      <Builder key={HULLS[hull].ship.kind} ship={HULLS[hull].ship} />
+      <Hull />
     </Stack>
   );
 }

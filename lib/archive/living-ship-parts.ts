@@ -1,3 +1,4 @@
+// The whole file, in the browser: the builder draws every part of its ship.
 import groups from "@/lib/archive/living-ship-groups.json";
 import { LIVING_SHIP_PAINT } from "@/lib/archive/living-ship-paint";
 import type { PartGroup } from "@/lib/archive/builder/parts";

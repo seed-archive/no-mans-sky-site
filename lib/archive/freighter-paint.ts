@@ -1,3 +1,4 @@
+// The whole file, in the browser: the builder paints its ship in any look.
 import looks from "@/lib/archive/freighter-looks.json";
 import {
   bakeLayer,
