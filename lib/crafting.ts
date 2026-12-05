@@ -1,5 +1,10 @@
 import type { Book, Item, Recipe, Sheet } from "@seed-archive/ui/crafting";
 
+// The whole file, in the browser: a recipe tree and an item's card cross every
+// station and item (a card opens another card), and the recipe pages filter
+// every recipe of their stations, so the browser computes with all of it. Only
+// the components that draw recipes import this module; the guides load them
+// lazily, where a page draws one (`DishList/lazy.tsx`, `LoopList/lazy.tsx`).
 import recipes from "@/lib/archive/recipes.json";
 import { toolPath } from "@/lib/archive/paths";
 import type { ToolSlug } from "@/lib/archive/tools";
@@ -61,8 +66,8 @@ export type RecipeTexts = {
 // crafting menu take up to three as well.
 export const SLOTS = 3;
 
-// The one sheet of every item a recipe names, 16 tiles a row
-// (`recipes_emit.py`): one for the three pages, cached once.
+// The one sheet of every item a recipe names, 16 tiles a row (the generator
+// draws it): one for the three pages, cached once.
 const SHEET = "items";
 export const ITEM_SHEET: Sheet = { src: "/recipes/items.webp", columns: 16 };
 export const SHEETS: Record<string, Sheet> = { [SHEET]: ITEM_SHEET };

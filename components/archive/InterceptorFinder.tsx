@@ -10,5 +10,5 @@ function Finder() {
 }
 
 export function InterceptorFinder(props: { html: string }) {
-  return <Article html={props.html} widgets={{ finder: Finder }} />;
+  return <Article html={props.html} widgets={{ finder: <Finder /> }} />;
 }

@@ -11,5 +11,5 @@ function Finder() {
 }
 
 export function CapitalFreighterFinder(props: { html: string }) {
-  return <Article html={props.html} widgets={{ finder: Finder }} />;
+  return <Article html={props.html} widgets={{ finder: <Finder /> }} />;
 }

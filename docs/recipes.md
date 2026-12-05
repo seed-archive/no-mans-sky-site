@@ -103,6 +103,11 @@ item's home). An item no recipe makes has no home.
   `TreeDrawing`, by the ids, under the same `Crafting` provider: an item's name and picture come from the book, and a
   click opens its card; a count of 0 prints none. Both guides get the items' texts in the page's language with their table (`texts`, from
   `tablesOf`).
+- The browser builds the book from the whole `recipes.json`, since a card opened from another card reaches any
+  item: `lib/crafting.ts` imports it in the browser, and only `Crafting` and the recipe pages use it. A book built on
+  the server and passed as props weighs more than the file and is not cached between pages, so it stays in the
+  browser. The guides load `DishList` and `LoopList` lazily (`lazy.tsx` beside each, `docs/guide-numbers.md`), so
+  the file reaches only the pages that draw a recipe.
 
 ## Messages
 

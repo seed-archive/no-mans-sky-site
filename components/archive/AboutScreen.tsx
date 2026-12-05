@@ -696,20 +696,20 @@ function Galaxies() {
   );
 }
 
-const WIDGETS: Record<string, () => ReactNode> = {
-  tiles: Tiles,
-  scale: Scale,
-  colours: Colours,
-  sources: Sources,
-  toolFunnel: () => <Funnel steps={euclid.tools} />,
-  types: Types,
-  staffs: Staffs,
-  figures: Figures,
-  classes: Classes,
-  shipFunnel: () => <Funnel steps={euclid.ships} />,
-  hulls: Hulls,
-  histogram: Histogram,
-  galaxies: Galaxies,
+const WIDGETS: Record<string, ReactNode> = {
+  tiles: <Tiles />,
+  scale: <Scale />,
+  colours: <Colours />,
+  sources: <Sources />,
+  toolFunnel: <Funnel steps={euclid.tools} />,
+  types: <Types />,
+  staffs: <Staffs />,
+  figures: <Figures />,
+  classes: <Classes />,
+  shipFunnel: <Funnel steps={euclid.ships} />,
+  hulls: <Hulls />,
+  histogram: <Histogram />,
+  galaxies: <Galaxies />,
 };
 
 // How it works: its text, its widgets, and the guided tour.
