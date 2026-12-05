@@ -1343,7 +1343,7 @@
       "title": "anomaly-module-merchant.space-anomaly-module-merchant-40dd18"
     },
     "autophage-merchant": {
-      "fact": "autophage-merchant.autophage-outfits-for-void-motes-f5670b",
+      "fact": "autophage-merchant.in-autophage-settlements-autophage-outfits-83cf50",
       "numbers": {
         "shownMax": { "k": "plain", "v": 29 },
         "shownMin": { "k": "plain", "v": 29 },
@@ -7388,7 +7388,7 @@
     },
     "economy": {
       "fact": {
-        "t": "economy.farm-high-wealth-systems-class-8ab73b",
+        "t": "economy.farm-high-wealth-systems-class-16aa01",
         "v": [
           { "k": "share", "v": 0 },
           { "k": "share", "v": 0.02000137265 }
@@ -7785,7 +7785,7 @@
     },
     "empty-worlds": {
       "fact": {
-        "t": "empty-worlds.only-the-planets-of-uncharted-83bd9a",
+        "t": "empty-worlds.only-uncharted-systems-hold-empty-8326cc",
         "v": [{ "k": "share", "v": 0.2442615502 }]
       },
       "numbers": {
@@ -15116,7 +15116,7 @@
       "title": "freighter-modules.freighter-modules-bea53e"
     },
     "freighter-technology": {
-      "fact": "freighter-technology.an-s-class-freighter-hyperdrive-a6a116",
+      "fact": "freighter-technology.no-merchant-sells-freighter-upgrade-4f60bf",
       "numbers": {
         "derelictA": { "k": "share", "v": 0.15 },
         "derelictB": { "k": "share", "v": 0.25 },
@@ -17730,7 +17730,7 @@
       "title": "frigates.frigates-2f4124"
     },
     "galactic-trade-terminal": {
-      "fact": "galactic-trade-terminal.crafted-products-and-raw-resources-24e57d",
+      "fact": "galactic-trade-terminal.on-space-stations-planets-freighters-60bbf3",
       "numbers": {
         "shownMax": { "k": "plain", "v": 18 },
         "shownMax2": { "k": "plain", "v": 18 },
@@ -18322,10 +18322,7 @@
       "title": "galactic-trade-terminal.galactic-trade-terminal-082ca9"
     },
     "galaxies": {
-      "fact": {
-        "t": "galaxies.search-the-galaxy-you-are-17010e",
-        "v": [{ "k": "share", "v": 0.69921875 }]
-      },
+      "fact": "galaxies.four-galaxy-types-normal-lush-a9d629",
       "numbers": {
         "empty": { "k": "about", "v": 26 },
         "harsh": { "k": "about", "v": 26 },
@@ -47475,7 +47472,7 @@
       "title": "scientific-research.scientific-research-50631d"
     },
     "scrap-dealer": {
-      "fact": "scrap-dealer.contraband-repair-kits-decorations-banners-a44be2",
+      "fact": "scrap-dealer.behind-a-station-s-galactic-404eeb",
       "numbers": {
         "shownMax": { "k": "plain", "v": 16 },
         "shownMin": { "k": "plain", "v": 16 },
@@ -55040,7 +55037,7 @@
       "title": "station-decoration.space-station-decoration-619281"
     },
     "supercharged-slots": {
-      "fact": "supercharged-slots.put-a-weapon-s-three-3f5156",
+      "fact": "supercharged-slots.put-a-weapon-s-modules-e3545e",
       "numbers": {
         "apart": "1.47",
         "block": "1.82",
@@ -55533,7 +55530,7 @@
     },
     "technology-merchants": {
       "fact": {
-        "t": "technology-merchants.inhabited-space-stations-sell-class-c04506",
+        "t": "technology-merchants.inhabited-space-stations-sell-class-e6ec85",
         "v": [
           { "k": "share", "v": 0.375 },
           { "k": "oneIn", "v": 419.5333333 }

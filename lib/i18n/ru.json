@@ -156,6 +156,7 @@
     "tourTools": "Страницы кораблей показывают каждую форму перехватчика, грузового корабля и живого корабля (поиск системы ещё не готов), а «Насколько мне повезло?» оценивает найденный вами мультитул или корабль.",
     "tools": "Инструменты",
     "guideTitle": "{title} в No Man's Sky",
+    "questTitle": "{title}: как начать, все шаги и награды в No Man's Sky",
     "groupTitle": "Справочники по No Man's Sky: {title}",
     "groupDescription": "{title} в No Man's Sky: {pages}.",
     "toolsShips": "Конструкторы кораблей",
@@ -837,11 +838,16 @@
     "living-ships": "Как получить живой корабль в No Man's Sky",
     "technology-merchants": "Торговцы технологиями: где купить модули улучшения класса S в No Man's Sky",
     "freighter-modules": "Как фармить модули грузового корабля класса S в No Man's Sky",
-    "galaxies": "Какая галактика лучшая в No Man's Sky",
+    "galaxies": "Типы галактик в No Man's Sky: обычная, пышная, суровая, пустая и какая лучше",
     "where-to-look": "Где в галактике искать предметы класса S",
     "staffs": "Какое навершие посоха выбрать в No Man's Sky",
     "economy": "Богатые системы и экономика в No Man's Sky",
-    "forsaken-trader": "Отверженный торговец и призрачные сувениры: где их найти в No Man's Sky"
+    "forsaken-trader": "Отверженный торговец и призрачные сувениры: где их найти в No Man's Sky",
+    "freighter-technology": "Улучшения технологий грузового корабля: гипердвигатель и модули экспедиций в No Man's Sky",
+    "scrap-dealer": "Сборщик утиля: где его найти и что он продает в No Man's Sky",
+    "galactic-trade-terminal": "Терминал галактической торговли: где его найти и что он продает в No Man's Sky",
+    "autophage-merchant": "Терминал синтеза аутофагов: где его найти и что он продает в No Man's Sky",
+    "races": "Расы: геки, корваксы и вай’кины, и что меняет каждая в No Man's Sky"
   },
   "recordMeta": {
     "page": "{title} в No Man's Sky — Seed Archive",

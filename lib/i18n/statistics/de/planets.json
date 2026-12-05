@@ -44,7 +44,7 @@
   "empty-worlds.matrix.most-planets-f0b505": "Die meisten Planeten",
   "empty-worlds.matrix.no-366ffa": "nein",
   "empty-worlds.no-planet-is-empty-crashed-67fdca": "Nur Planeten unerforschter Systeme sind leer; sonst gibt es abgestürzte Schiffe überall außer auf Wasserwelten. {0} verlieren nichts an den Meeresspiegel.",
-  "empty-worlds.only-the-planets-of-uncharted-83bd9a": "Nur Planeten unerforschter Systeme sind leer; sonst gibt es abgestürzte Schiffe überall außer auf Wasserwelten. {0} verlieren nichts an den Meeresspiegel.",
+  "empty-worlds.only-uncharted-systems-hold-empty-8326cc": "Nur unerforschte Systeme haben leere Planeten; sonst gibt es abgestürzte Schiffe überall, auf Wasserwelten versunkene. {0} verlieren nichts ans Meer.",
   "empty-worlds.biomes.no-tool-source-13b14d": "Keine Werkzeugquelle",
   "empty-worlds.sizes.no-tool-source-13b14d": "Keine Werkzeugquelle",
   "empty-worlds.sea.none-lost-9e356f": "Nichts verloren",

@@ -156,6 +156,7 @@
     "tourTools": "Die Schiffsseiten zeigen jede Form von Abfangjäger, Frachter und lebendem Schiff (die Suche nach einem System gibt es noch nicht), und „Wie viel Glück habe ich?“ bewertet ein Multiwerkzeug oder ein Schiff, das du gefunden hast.",
     "tools": "Werkzeuge",
     "guideTitle": "{title} in No Man's Sky",
+    "questTitle": "{title} in No Man's Sky: so startest du, alle Schritte und Belohnungen",
     "groupTitle": "Ratgeber zu No Man's Sky: {title}",
     "groupDescription": "{title} in No Man's Sky: {pages}.",
     "toolsShips": "Schiffsbaukasten",
@@ -837,11 +838,16 @@
     "living-ships": "So bekommst du ein lebendes Schiff in No Man's Sky",
     "technology-merchants": "Technologiehändler: wo du Verbesserungsmodule der Klasse S in No Man's Sky kaufst",
     "freighter-modules": "So farmst du Frachtermodule der Klasse S in No Man's Sky",
-    "galaxies": "Welche Galaxie in No Man's Sky die beste ist",
+    "galaxies": "Galaxietypen in No Man's Sky: Normal, Fruchtbar, Rau, Leer und welcher der beste ist",
     "where-to-look": "Wo du in einer Galaxie nach Gegenständen der Klasse S suchst",
     "staffs": "Welchen Stabkopf du in No Man's Sky wählst",
     "economy": "Wohlhabende Systeme und Wirtschaft in No Man's Sky",
-    "forsaken-trader": "Verlorener Händler und gespenstische Andenken: wo du sie in No Man's Sky findest"
+    "forsaken-trader": "Verlorener Händler und gespenstische Andenken: wo du sie in No Man's Sky findest",
+    "freighter-technology": "Frachtertechnologie-Upgrades: Hyperantrieb und Expeditionsmodule in No Man's Sky",
+    "scrap-dealer": "Schrotthändler: wo du ihn in No Man's Sky findest und was er verkauft",
+    "galactic-trade-terminal": "Terminal des galaktischen Marktes: wo du es in No Man's Sky findest und was es verkauft",
+    "autophage-merchant": "Autophagen-Synthese-Terminal: wo du es in No Man's Sky findest und was es verkauft",
+    "races": "Völker in No Man's Sky: Gek, Korvax und Vy‘keen, und was jedes ändert"
   },
   "recordMeta": {
     "page": "{title} in No Man's Sky — Seed Archive",

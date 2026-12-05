@@ -43,6 +43,11 @@ const QUESTION_TITLES = new Set([
   "staffs",
   "economy",
   "forsaken-trader",
+  "freighter-technology",
+  "scrap-dealer",
+  "galactic-trade-terminal",
+  "autophage-merchant",
+  "races",
 ]);
 
 export function generateStaticParams() {
