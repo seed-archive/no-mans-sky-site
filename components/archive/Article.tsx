@@ -11,7 +11,7 @@ import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { FormattedMessage } from "react-intl";
 import { AnchorHeadings } from "@seed-archive/ui/anchor-heading";
 
@@ -168,16 +168,17 @@ const H2_END = "</h2>";
 // widget up to the next. The heading is a child of its section, so it stays
 // under the bar over the section's tables too. Every heading is an anchor: a
 // chain icon, a click copies the address.
+// `widgets` are drawn elements, so a server component may pass the ones it drew.
 export function Article(props: {
   html: string;
-  widgets: Record<string, () => ReactNode>;
+  widgets: Record<string, ReactNode>;
 }) {
   const sections: Section[] = [{ heading: "", items: [] }];
   props.html.split(/<!-- widget:(\w+) -->/).forEach((part, index) => {
     if (index % 2 === 1) {
-      const Widget = props.widgets[part];
-      if (Widget) {
-        sections.at(-1)!.items.push(<Widget key={index} />);
+      const widget = props.widgets[part];
+      if (widget) {
+        sections.at(-1)!.items.push(<Fragment key={index}>{widget}</Fragment>);
       }
       return;
     }

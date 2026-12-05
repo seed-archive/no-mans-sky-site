@@ -1,5 +1,7 @@
-"use client";
-
+// A server component: a guide's or a quest's tables are drawn here, on the
+// server, and only the parts that need the browser (a chart's switch, a recipe
+// tree's cards) are client components.
+import type { ReactNode } from "react";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { ChartBlock } from "@seed-archive/ui/chart";
@@ -12,8 +14,8 @@ import {
   GalaxyLink,
 } from "@/components/archive/Article";
 import { SentinelMeme } from "@/components/archive/SentinelMeme";
-import { DishList } from "@/components/archive/DishList";
-import { LoopList } from "@/components/archive/LoopList";
+import { LazyDishList } from "@/components/archive/DishList/lazy";
+import { LazyLoopList } from "@/components/archive/LoopList/lazy";
 import {
   DreadnoughtCannons,
   DreadnoughtEngines,
@@ -144,57 +146,61 @@ function StatisticsTable(props: { table: StatTable; noted?: boolean }) {
 }
 
 // Pictures a page's text may place besides its tables.
-const PICTURES = {
-  meme: SentinelMeme,
-  dreadnoughtRender: DreadnoughtRender,
-  dreadnoughtShields: DreadnoughtShields,
-  dreadnoughtEngines: DreadnoughtEngines,
-  dreadnoughtCannons: DreadnoughtCannons,
-  sentinelRender: SentinelRender,
-  sentinelShields: SentinelShields,
+const PICTURES: Record<string, ReactNode> = {
+  meme: <SentinelMeme />,
+  dreadnoughtRender: <DreadnoughtRender />,
+  dreadnoughtShields: <DreadnoughtShields />,
+  dreadnoughtEngines: <DreadnoughtEngines />,
+  dreadnoughtCannons: <DreadnoughtCannons />,
+  sentinelRender: <SentinelRender />,
+  sentinelShields: <SentinelShields />,
 };
 
+function widgetOf(table: StatTable, spec: ChartSpec | undefined) {
+  if (table.dishes && table.texts) {
+    return (
+      <LazyDishList
+        dishes={table.dishes}
+        note={table.note}
+        texts={table.texts}
+      />
+    );
+  }
+  if (table.trees && table.texts) {
+    return (
+      <LazyLoopList
+        groups={table.trees}
+        note={table.note}
+        texts={table.texts}
+      />
+    );
+  }
+  return spec ? (
+    <Stack spacing={0.75}>
+      <ChartBlock spec={spec}>
+        <StatisticsTable table={table} noted={false} />
+      </ChartBlock>
+      <TableNote note={table.note} />
+    </Stack>
+  ) : (
+    <StatisticsTable table={table} />
+  );
+}
+
+// The widgets a page's text may name: the pictures and its tables, drawn here.
 function widgetsOf(
   tables: Record<string, StatTable>,
   charts: Record<string, ChartSpec>,
 ) {
-  return Object.fromEntries([
-    ...Object.entries(PICTURES),
-    ...Object.entries(tables).map(([name, table]) => [
-      name,
-      function Widget() {
-        const spec = charts[name];
-        if (table.dishes && table.texts) {
-          return (
-            <DishList
-              dishes={table.dishes}
-              note={table.note}
-              texts={table.texts}
-            />
-          );
-        }
-        if (table.trees && table.texts) {
-          return (
-            <LoopList
-              groups={table.trees}
-              note={table.note}
-              texts={table.texts}
-            />
-          );
-        }
-        return spec ? (
-          <Stack spacing={0.75}>
-            <ChartBlock spec={spec}>
-              <StatisticsTable table={table} noted={false} />
-            </ChartBlock>
-            <TableNote note={table.note} />
-          </Stack>
-        ) : (
-          <StatisticsTable table={table} />
-        );
-      },
-    ]),
-  ]);
+  return {
+    ...PICTURES,
+    ...Object.fromEntries(
+      Object.entries(tables).map(([name, table]) => [
+        name,
+        widgetOf(table, charts[name]),
+      ]),
+    ),
+  };
 }
 
 export function TopicScreen(props: {

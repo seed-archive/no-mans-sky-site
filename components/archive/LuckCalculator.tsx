@@ -652,7 +652,7 @@ export function LuckCalculator(props: {
   return (
     <Article
       html={props.html}
-      widgets={{ calculator: () => <Calculator first={first} item={item} /> }}
+      widgets={{ calculator: <Calculator first={first} item={item} /> }}
     />
   );
 }

@@ -10,6 +10,16 @@ number is a mark `{ k, v }`, its kind and its value. A sentence or a cell with n
 `lib/i18n/statistics/<language>.json` (English written by the generator, the rest translated), read by
 `lib/i18n/statistics.ts`.
 
+Only the server reads these files. A guide's or a quest's page prints its numbers and tables in its language
+(`fillStatistics`, `tablesOf`, `chartsOf`), and `TopicScreen` (`components/archive/StatisticsScreen.tsx`), a
+server component, draws the tables and hands the client `Article` drawn widgets. The parts that need the browser
+are client components of their own: a chart's switch (`ChartBlock`), a ship's render, and the recipe trees.
+
+Every guide and quest shares one route, so a client component the screen imports statically loads on all of them.
+The recipe trees carry the whole recipe book (`docs/recipes.md`), so the screen imports them lazily
+(`LazyDishList`, `LazyLoopList`, a `next/dynamic` in a client file beside each): only a page that draws them
+loads them, still rendered on the server. A server component's own dynamic import splits no code in this Next.js.
+
 ## How a number prints
 
 `printNumber(kind, value, style)` in `lib/archive/statistics-format.ts` is the one place a number becomes text:

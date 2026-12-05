@@ -602,7 +602,7 @@ export const RecipeBook: FC<IRecipeBookProps> = ({ html, stations, texts }) => {
     <Article
       html={html}
       widgets={{
-        book: () => (
+        book: (
           <Suspense fallback={<Finder book={book} start={empty} card={null} />}>
             <AskedFinder book={book} />
           </Suspense>

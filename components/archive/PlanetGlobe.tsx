@@ -443,7 +443,7 @@ export function PlanetGlobe(props: {
   return (
     <Article
       html={props.html}
-      widgets={{ finder: () => <Finder planets={planets} planet={planet} /> }}
+      widgets={{ finder: <Finder planets={planets} planet={planet} /> }}
     />
   );
 }
