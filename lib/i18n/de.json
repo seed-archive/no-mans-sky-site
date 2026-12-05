@@ -156,6 +156,7 @@
     "tourTools": "Die Schiffsseiten zeigen jede Form von Abfangjäger, Frachter und lebendem Schiff (die Suche nach einem System gibt es noch nicht), und „Wie viel Glück habe ich?“ bewertet ein Multiwerkzeug oder ein Schiff, das du gefunden hast.",
     "tools": "Werkzeuge",
     "guideTitle": "{title} in No Man's Sky",
+    "questTitle": "{title} in No Man's Sky: so startest du, alle Schritte und Belohnungen",
     "groupTitle": "Ratgeber zu No Man's Sky: {title}",
     "groupDescription": "{title} in No Man's Sky: {pages}.",
     "toolsShips": "Schiffsbaukasten",
@@ -520,31 +521,31 @@
     "galaxy": "Galaxien"
   },
   "kindLine": {
-    "galaxy": "<link>Galaxien</link>: jede Galaxie mit ihrem Typ und den aufgeführten Sternensystemen darin.",
-    "system": "<link>Sternensysteme</link> der aufgeführten Funde: ihr Stern, ihre Wirtschaft und ihre Raumstation.",
-    "planet": "<link>Planeten</link> dieser Systeme: Biom, Wächter, Ressourcen und was jeder enthält.",
-    "ship": "<link>Abgestürzte Schiffe</link> mit vier turbogeladenen Plätzen nebeneinander, mit den Portalglyphen und Koordinaten jedes Wracks.",
-    "tool": "<link>Multiwerkzeuge</link> und Stäbe mit vier turbogeladenen Plätzen nebeneinander bei Klasse S.",
-    "creature": "<link>Kreaturen</link>, die du adoptieren kannst und deren drei Bewertungen S sind."
+    "galaxy": "Jede Galaxie mit ihrem Typ und den aufgeführten Sternensystemen darin.",
+    "system": "Die Systeme der aufgeführten Funde mit ihrem Stern, ihrer Wirtschaft und ihrer Raumstation.",
+    "planet": "Die Himmelskörper dieser Systeme mit Biom, Wächtern, Ressourcen und was jeder enthält.",
+    "ship": "Wracks mit vier turbogeladenen Plätzen nebeneinander, mit den Portalglyphen und Koordinaten von jedem.",
+    "tool": "Jedes Multiwerkzeug und jeder Stab mit vier turbogeladenen Plätzen nebeneinander bei Klasse S.",
+    "creature": "Die, die du adoptieren kannst und deren drei Bewertungen S sind."
   },
   "toolLine": {
-    "interceptor-finder": "<link>Wächter-Abfangjäger</link>: Bau einen aus jedem Teil, das das Spiel ihm geben kann.",
-    "capital-freighter-finder": "<link>Großfrachter</link>: jede Form, die ein Großfrachter annehmen kann.",
-    "freighter-finder": "<link>Gewöhnliche Frachter</link>: jede Form, die ein gewöhnlicher Frachter annehmen kann.",
-    "living-ship-finder": "<link>Lebende Schiffe</link>: jede Form, die ein lebendes Schiff annehmen kann.",
-    "organic-frigate-finder": "<link>Organische Fregatten</link>: jede Form, die der kosmische Wal annehmen kann.",
-    "starship-finder": "<link>Raumschiffe</link>: jede Form jedes Schiffstyps, exotisch, solar, Jäger, Frachtschiff, Forscher und Shuttle.",
-    "how-lucky-am-i": "<link>Wie viel Glück habe ich?</link> Eine Wertung von 0 bis 100 für ein Multiwerkzeug, einen Stab oder ein Schiff, das du gefunden hast.",
-    "crafting-recipes": "<link>Herstellungs- und Raffinerie-Rezepte</link>: was die tragbare, die mittlere und die große Raffinerie herstellen, und alles, was du von Hand herstellst.",
-    "cooking-recipes": "<link>Rezepte des Nährstoffprozessors</link>: jedes Gericht und der Bonus, den es im Nährstoffaufnehmer gibt.",
-    "planet-globe": "<link>Planetenglobus</link>: Dreh einen Planeten der Datenbank, jeder Fund dort markiert, wo er steht."
+    "interceptor-finder": "Bau einen aus jedem Teil, das das Spiel ihm geben kann.",
+    "capital-freighter-finder": "Jede Form, die ein Großfrachter annehmen kann.",
+    "freighter-finder": "Jede Form, die ein gewöhnlicher Frachter annehmen kann.",
+    "living-ship-finder": "Jede Form, die ein lebendes Schiff annehmen kann.",
+    "organic-frigate-finder": "Jede Form, die der kosmische Wal annehmen kann.",
+    "starship-finder": "Jede Form jedes Schiffstyps: exotisch, solar, Jäger, Frachtschiff, Forscher und Shuttle.",
+    "how-lucky-am-i": "Eine Wertung von 0 bis 100 für ein Multiwerkzeug, einen Stab oder ein Schiff, das du gefunden hast.",
+    "crafting-recipes": "Was die tragbare, die mittlere und die große Raffinerie herstellen, und alles, was du von Hand herstellst.",
+    "cooking-recipes": "Jedes Gericht und der Bonus, den es im Nährstoffaufnehmer gibt.",
+    "planet-globe": "Dreh einen Planeten der Datenbank, jeder Fund dort markiert, wo er steht."
   },
   "menuLine": {
-    "page": "<link>{title}</link>: {fact}",
+    "page": "{fact}",
     "database": "Jeder Fund, zu dem die Ratgeber führen, mit den Sternensystemen, Planeten und Galaxien, die ihn enthalten.",
-    "guides": "Wo du das beste Stück suchst, vom Größten zum Kleinsten: welche Galaxie, welches System, welcher Planet und welche Multiwerkzeuge, Schiffe und Kreaturen er haben kann.",
+    "guides": "Wo du das beste Stück suchst, vom Größten zum Kleinsten: welche Galaxie, welches System, welcher Planet, und welche Werkzeuge, Schiffe und Kreaturen dort sind.",
     "quests": "Was jede Mission gibt und wie du sie schaffst, von den Antworten der Rätsel bis zu den Ketten der Hauptgeschichte.",
-    "tools": "Gib einem Werkzeug, was du weißt, und es gibt dir den Rest zurück: die Form, die ein Schiff annehmen kann, wie viel Glück ein Fund hat, oder was ein Rezept braucht.",
+    "tools": "Gib einem Werkzeug, was du weißt, und es gibt dir den Rest: die Formen eines Schiffs, wie viel Glück ein Fund hat oder was ein Rezept braucht.",
     "toolGroup": {
       "ships": "Bau ein Schiff aus jedem Teil, das das Spiel ihm geben kann, und sieh jede Form seines Typs.",
       "finds": "Bewerte deinen Fund gegen alles, was das Spiel hätte geben können.",
@@ -837,11 +838,16 @@
     "living-ships": "So bekommst du ein lebendes Schiff in No Man's Sky",
     "technology-merchants": "Technologiehändler: wo du Verbesserungsmodule der Klasse S in No Man's Sky kaufst",
     "freighter-modules": "So farmst du Frachtermodule der Klasse S in No Man's Sky",
-    "galaxies": "Welche Galaxie in No Man's Sky die beste ist",
+    "galaxies": "Galaxietypen in No Man's Sky: Normal, Fruchtbar, Rau, Leer und welcher der beste ist",
     "where-to-look": "Wo du in einer Galaxie nach Gegenständen der Klasse S suchst",
     "staffs": "Welchen Stabkopf du in No Man's Sky wählst",
     "economy": "Wohlhabende Systeme und Wirtschaft in No Man's Sky",
-    "forsaken-trader": "Verlorener Händler und gespenstische Andenken: wo du sie in No Man's Sky findest"
+    "forsaken-trader": "Verlorener Händler und gespenstische Andenken: wo du sie in No Man's Sky findest",
+    "freighter-technology": "Frachtertechnologie-Upgrades: Hyperantrieb und Expeditionsmodule in No Man's Sky",
+    "scrap-dealer": "Schrotthändler: wo du ihn in No Man's Sky findest und was er verkauft",
+    "galactic-trade-terminal": "Terminal des galaktischen Marktes: wo du es in No Man's Sky findest und was es verkauft",
+    "autophage-merchant": "Autophagen-Synthese-Terminal: wo du es in No Man's Sky findest und was es verkauft",
+    "races": "Völker in No Man's Sky: Gek, Korvax und Vy‘keen, und was jedes ändert"
   },
   "recordMeta": {
     "page": "{title} in No Man's Sky — Seed Archive",

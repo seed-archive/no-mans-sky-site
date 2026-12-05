@@ -117,7 +117,7 @@ ship-upgrades, organic-frigates, how-lucky-am-i.
 | food-for-hazards                                                            | food for hazard protection                                                                | cold resistance food; radiation food                                     |
 | refiner-loops                                                               | refiner loops                                                                             | chlorine loop; gold refiner loop; di-hydrogen jelly loop                 |
 | refining-for-money                                                          | what to refine for money                                                                  | refining for profit; how to get nanites from a refiner                   |
-| galaxies                                                                    | best galaxy                                                                               | harsh, lush galaxy; galaxy types                                         |
+| galaxies                                                                    | galaxy types (Search Console, 2026-12-05: by far the page's most searched words)         | best galaxy; how many galaxies; galaxy list; harsh, lush galaxy          |
 | where-to-look                                                               | where to find multitools                                                                  | galaxy core or rim; uncharted systems                                    |
 | systems                                                                     | star system types                                                                         | star colour; how many planets                                            |
 | economy                                                                     | wealthy system                                                                            | economy and class S; pirate system                                       |
@@ -155,6 +155,24 @@ ship-upgrades, organic-frigates, how-lucky-am-i.
 | farming (`/guides/crafting/farming`, 308 from `/quests/farming`)            | best plant to farm                                                                        | Gravitino Ball price; NipNip Buds sell; farming money; Haz-Mat Gauntlet  |
 | each quest (`/quests/<slug>`)                                               | the quest's name and "rewards"                                                            | the quest's steps; the item it gives                                     |
 | the merchant guides of Stations (forsaken-trader … anomaly-module-merchant) | what the merchant sells                                                                   | its stock; what it takes in trade; where it stands                       |
+
+### Titles that say the query
+
+A guide's title is `<title> in No Man's Sky` (`archive.guideTitle`), or, for a page in `QUESTION_TITLES` of
+`app/[lang]/guides/[group]/[slug]/page.tsx`, the message `guideQuestion.<slug>`: the words players search the page
+for. The pages there: freighters, multitool-classes, ship-classes, interceptors, living-ships,
+technology-merchants, freighter-modules, galaxies, where-to-look, staffs, economy, forsaken-trader,
+freighter-technology, scrap-dealer, galactic-trade-terminal, autophage-merchant, races. A merchant's says "where to
+find it and what it sells"; galaxies names the four galaxy types.
+
+A quest's title is one shape for every quest, the message `archive.questTitle`: "<quest>: how to start it, every
+step and the rewards in No Man's Sky", what its page answers under "How it starts", "The steps" and its items. The
+two pages of the section that are no quest, `puzzles` and `expeditions` (`PLAIN_TITLES` in
+`app/[lang]/quests/[slug]/page.tsx`), keep the plain title.
+
+A page's description is its `fact`, written by the No Man's Sky generator; it starts with what the query asks
+(where a merchant stands, the galaxy types) and is 160 characters or fewer in every language
+(`test/index-lines.test.ts`).
 
 ### The game's name
 

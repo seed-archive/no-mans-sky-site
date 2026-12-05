@@ -2,7 +2,11 @@
 
 **Was kann der Koloss tragen?** Der Koloss, der große Transporter, nimmt jedes Modul für Land-Exo-Fahrzeuge auf, 30 Technologieplätze davon, und Upgrade-Module von vier Arten von C bis S: Bordkanone, Exo-Fahrzeug-Minenlaser, Exo-Fahrzeug-Booster und Fusionsantrieb. Er nimmt außerdem zwei Module auf, die kein anderes Exo-Fahrzeug nimmt: die Aushubschaufel, die den Boden vor ihm räumt, und die Mineralienaufbereitungsanlage, die raffiniert, was er abbaut.
 
-Roamer, Nomad, Pilger und Koloss teilen sich ihre Upgrade-Module und den größten Teil ihrer Technologie; was sie unterscheidet, ist der Platz. Jeder Wert ist so angegeben, wie die Karte des Moduls ihn druckt.
+Roamer, Nomad, Pilger und Koloss teilen sich ihre Upgrade-Module und den größten Teil ihrer Technologie; was sie unterscheidet, sind der Platz und wie sie fahren. Jeder Wert ist so angegeben, wie die Karte des Moduls ihn druckt.
+
+## Tempo und Fahrverhalten
+
+Der Koloss bezahlt seinen Platz auf der Straße: Er ist der langsamste der vier, lenkt am wenigsten und braucht am längsten, bis sein Boost wieder bereit ist. Im Boost erreicht er trotzdem das Tempo des Roamers.
 
 ## Jedes Koloss-Modul
 

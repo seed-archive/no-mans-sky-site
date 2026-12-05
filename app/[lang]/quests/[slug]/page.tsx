@@ -30,15 +30,25 @@ export function generateStaticParams() {
   return QUESTS.map((quest) => ({ slug: quest.slug }));
 }
 
+// The pages of the section that are no quest: their title stays the plain
+// "<title> in No Man's Sky". A quest's title says what players search a quest
+// for and its page answers, how it starts, its steps and its rewards
+// (docs/seo.md, the message `archive.questTitle`).
+const PLAIN_TITLES = new Set(["puzzles", "expeditions"]);
+
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const language = await pageLanguage();
   const quest = questOf((await props.params).slug, language);
   return quest
     ? localMetadata(questPath(quest.slug), {
         title: messageOf(language, "meta.page", {
-          title: messageOf(language, "archive.guideTitle", {
-            title: quest.title,
-          }),
+          title: messageOf(
+            language,
+            PLAIN_TITLES.has(quest.slug)
+              ? "archive.guideTitle"
+              : "archive.questTitle",
+            { title: quest.title },
+          ),
         }),
         description: quest.fact,
       })

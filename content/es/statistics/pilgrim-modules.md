@@ -2,7 +2,11 @@
 
 **¿Qué puede llevar la Peregrina?** La Peregrina, la moto, admite todos los módulos de exonave terrestre, en 26 espacios de tecnología, y módulos de mejora de cuatro tipos de C a S: cañón montado, láser de extracción de exonave, potenciadores de exonave y motor de fusión.
 
-El Vagabundo, el Nómada, la Peregrina y el Coloso comparten sus módulos de mejora y la mayor parte de su tecnología; lo que los distingue es el espacio. Cada estadística se lee como la imprime la tarjeta del módulo.
+El Vagabundo, el Nómada, la Peregrina y el Coloso comparten sus módulos de mejora y la mayor parte de su tecnología; lo que los distingue es el espacio y cómo se conducen. Cada estadística se lee como la imprime la tarjeta del módulo.
+
+## Velocidad y manejo
+
+La Peregrina es la más rápida de las cuatro exonaves terrestres, tanto a todo gas como con el impulso, y gira tan cerrado como el Nómada. Su impulso es corto, pero se recarga antes que el de ninguna otra.
 
 ## Todos los módulos de la Peregrina
 

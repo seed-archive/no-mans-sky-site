@@ -2,7 +2,11 @@
 
 **¿Qué puede llevar el Nómada?** El Nómada, el aerodeslizador, admite todos los módulos de exonave terrestre, en 26 espacios de tecnología, y módulos de mejora de cuatro tipos de C a S: cañón montado, láser de extracción de exonave, potenciadores de exonave y motor de fusión.
 
-El Vagabundo, el Nómada, la Peregrina y el Coloso comparten sus módulos de mejora y la mayor parte de su tecnología; lo que los distingue es el espacio. Cada estadística se lee como la imprime la tarjeta del módulo.
+El Vagabundo, el Nómada, la Peregrina y el Coloso comparten sus módulos de mejora y la mayor parte de su tecnología; lo que los distingue es el espacio y cómo se conducen. Cada estadística se lee como la imprime la tarjeta del módulo.
+
+## Velocidad y manejo
+
+El Nómada flota en lugar de rodar. Solo la Peregrina es más rápida, gira tan cerrado como ella y, tras un salto, cae más despacio que los otros tres. Su impulso es el más corto de los cuatro, pero se recarga pronto.
 
 ## Todos los módulos del Nómada
 

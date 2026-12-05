@@ -2,7 +2,11 @@
 
 **What can the Nomad carry?** The Nomad, the hovercraft, takes every land exocraft module, 26 technology slots of them, and upgrade modules of four kinds from C to S: Mounted Cannon, Exocraft Mining Laser, Exocraft Boosters, and Fusion Engine.
 
-The Roamer, Nomad, Pilgrim, and Colossus share their upgrade modules and most of their technology; what sets them apart is the room. Each stat reads as the module's card prints it.
+The Roamer, Nomad, Pilgrim, and Colossus share their upgrade modules and most of their technology; what sets them apart is the room and how they drive. Each stat reads as the module's card prints it.
+
+## Speed and handling
+
+The Nomad hovers instead of rolling. Only the Pilgrim is faster, it turns as sharply as the Pilgrim, and it falls slower than the other three after a jump. Its boost is the shortest of the four but comes back quickly.
 
 ## Every Nomad module
 

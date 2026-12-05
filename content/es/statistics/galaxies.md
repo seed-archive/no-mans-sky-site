@@ -2,7 +2,7 @@
 
 **¿En qué galaxia conviene buscar?** En la que estás, salvo que busques [multiherramientas centinela](/guides/multitool-types) o [interceptores](/guides/interceptors): una galaxia hostil casi duplica ambos. Por lo demás, el tipo de galaxia cambia los planetas y los centinelas, y poco más.
 
-## Qué cambia en otra galaxia
+## Qué cambia cada tipo de galaxia
 
 Una galaxia exuberante cambia los mundos muertos y los tipos rocosos comunes por mundos ricos, así que menos planetas se quedan sin ninguna criatura. Una galaxia vacía va en sentido contrario, con muchos menos mundos ricos, más mundos raros y un poco menos de agua. Una galaxia hostil conserva los planetas de [Euclides](/galaxy/b7e59a53-13de-521b-af6b-dcbf6280eb9d) y cambia los centinelas: casi tres veces más planetas agresivos y casi el doble de disonancia, que es lo que duplica esas herramientas y naves. Las galaxias exuberantes y las vacías tienen, ambas, más mundos rojos, verdes y azules.
 

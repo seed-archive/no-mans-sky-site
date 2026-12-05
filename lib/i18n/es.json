@@ -156,6 +156,7 @@
     "tourTools": "Las páginas de naves muestran cada forma de interceptor, carguero y nave viviente (la búsqueda de un sistema aún no está hecha), y ¿Qué suerte he tenido? puntúa una multiherramienta o una nave que hayas encontrado.",
     "tools": "Herramientas",
     "guideTitle": "{title} en No Man's Sky",
+    "questTitle": "{title}: cómo empezar, todos los pasos y las recompensas en No Man's Sky",
     "groupTitle": "Guías de No Man's Sky: {title}",
     "groupDescription": "{title} en No Man's Sky: {pages}.",
     "toolsShips": "Constructores de naves",
@@ -520,27 +521,27 @@
     "galaxy": "Galaxias"
   },
   "kindLine": {
-    "galaxy": "<link>Galaxias</link>: cada galaxia con su tipo y los sistemas estelares de la lista que contiene.",
-    "system": "<link>Sistemas estelares</link> de los hallazgos de la lista: su estrella, su economía y su estación espacial.",
-    "planet": "<link>Planetas</link> de esos sistemas: bioma, centinelas, recursos y lo que contiene cada uno.",
-    "ship": "<link>Naves accidentadas</link> con cuatro espacios supercargados juntos, con los glifos de portal y las coordenadas de cada pecio.",
-    "tool": "<link>Multiherramientas</link> y bastones con cuatro espacios supercargados juntos en la clase S.",
-    "creature": "<link>Criaturas</link> que puedes adoptar cuyos tres grados son S."
+    "galaxy": "Cada galaxia con su tipo y los sistemas estelares de la lista que contiene.",
+    "system": "Los sistemas de los hallazgos de la lista, con su estrella, su economía y su estación espacial.",
+    "planet": "Los cuerpos de esos sistemas, con su bioma, centinelas, recursos y lo que contiene cada uno.",
+    "ship": "Pecios con cuatro espacios supercargados juntos, con los glifos de portal y las coordenadas de cada uno.",
+    "tool": "Cada multiherramienta y bastón con cuatro espacios supercargados juntos en la clase S.",
+    "creature": "Las que puedes adoptar cuyos tres grados son S."
   },
   "toolLine": {
-    "interceptor-finder": "<link>Interceptores centinela</link>: monta uno con cada pieza que el juego puede darle.",
-    "capital-freighter-finder": "<link>Cargueros capitales</link>: cada forma que puede tomar un carguero capital.",
-    "freighter-finder": "<link>Cargueros normales</link>: cada forma que puede tomar un carguero normal.",
-    "living-ship-finder": "<link>Naves vivientes</link>: cada forma que puede tomar una nave viviente.",
-    "organic-frigate-finder": "<link>Fragatas orgánicas</link>: cada forma que puede tomar la ballena cósmica.",
-    "starship-finder": "<link>Naves</link>: cada forma de cada tipo de nave, exótica, solar, caza, carguero, exploradora y lanzadera.",
-    "how-lucky-am-i": "<link>¿Qué suerte he tenido?</link> Una puntuación de 0 a 100 para una multiherramienta, un bastón o una nave que encontraste.",
-    "crafting-recipes": "<link>Fórmulas de fabricación y refinería</link>: lo que fabrican la refinería portátil, la mediana y la grande, y todo lo que fabricas a mano.",
-    "cooking-recipes": "<link>Fórmulas del procesador de nutrientes</link>: cada plato y la bonificación que da en el ingestor de nutrientes.",
-    "planet-globe": "<link>Globo del planeta</link>: gira un planeta de la base de datos, con cada hallazgo marcado donde está."
+    "interceptor-finder": "Monta uno con cada pieza que el juego puede darle.",
+    "capital-freighter-finder": "Cada forma que puede tomar un carguero capital.",
+    "freighter-finder": "Cada forma que puede tomar un carguero normal.",
+    "living-ship-finder": "Cada forma que puede tomar una nave viviente.",
+    "organic-frigate-finder": "Cada forma que puede tomar la ballena cósmica.",
+    "starship-finder": "Cada forma de cada tipo de nave: exótica, solar, caza, carguero, exploradora y lanzadera.",
+    "how-lucky-am-i": "Una puntuación de 0 a 100 para una multiherramienta, un bastón o una nave que encontraste.",
+    "crafting-recipes": "Lo que fabrican la refinería portátil, la mediana y la grande, y todo lo que fabricas a mano.",
+    "cooking-recipes": "Cada plato y la bonificación que da en el ingestor de nutrientes.",
+    "planet-globe": "Gira un planeta de la base de datos, con cada hallazgo marcado donde está."
   },
   "menuLine": {
-    "page": "<link>{title}</link>: {fact}",
+    "page": "{fact}",
     "database": "Cada hallazgo al que llevan las guías, con los sistemas estelares, los planetas y las galaxias que lo contienen.",
     "guides": "Dónde buscar el mejor objeto, de lo más grande a lo más pequeño: qué galaxia, qué sistema, qué planeta y qué multiherramientas, naves y criaturas puede tener.",
     "quests": "Qué da cada misión y cómo superarla, desde las respuestas de los acertijos hasta las cadenas de la historia principal.",
@@ -837,11 +838,16 @@
     "living-ships": "Cómo conseguir una nave viviente en No Man's Sky",
     "technology-merchants": "Comerciantes de tecnología: dónde comprar módulos de mejora de clase S en No Man's Sky",
     "freighter-modules": "Cómo farmear módulos de carguero de clase S en No Man's Sky",
-    "galaxies": "Cuál es la mejor galaxia en No Man's Sky",
+    "galaxies": "Tipos de galaxia en No Man's Sky: normal, exuberante, hostil, vacía y cuál es la mejor",
     "where-to-look": "Dónde buscar objetos de clase S en una galaxia",
     "staffs": "Qué cabeza de bastón elegir en No Man's Sky",
     "economy": "Sistemas ricos y economía en No Man's Sky",
-    "forsaken-trader": "Comerciante abandonado y recuerdos inquietantes: dónde encontrarlos en No Man's Sky"
+    "forsaken-trader": "Comerciante abandonado y recuerdos inquietantes: dónde encontrarlos en No Man's Sky",
+    "freighter-technology": "Mejoras de tecnología de carguero: hiperturbo y módulos de expedición en No Man's Sky",
+    "scrap-dealer": "Chatarrero: dónde encontrarlo y qué vende en No Man's Sky",
+    "galactic-trade-terminal": "Terminal de Comercio Galáctico: dónde encontrarlo y qué vende en No Man's Sky",
+    "autophage-merchant": "Terminal de síntesis autófago: dónde encontrarlo y qué vende en No Man's Sky",
+    "races": "Razas: gek, korvax y vy'keen, y qué cambia cada una en No Man's Sky"
   },
   "recordMeta": {
     "page": "{title} en No Man's Sky — Seed Archive",
