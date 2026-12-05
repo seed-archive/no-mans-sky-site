@@ -6,7 +6,7 @@ Applies to every file in every repository. Apply it while writing, then run it a
 
 ## Occam's razor: no new entities
 
-The user's rule (2026-11-19): do not create new entities when what exists is enough.
+Do not create new entities when what exists is enough.
 
 - Before adding anything (a script, a generator, a file, a helper, a dependency, a tool, a config, a build step, a package export), check whether something already in the project, its tools or its standard library does the job, and use that.
 - A new dependency or tool only when nothing existing can do it, and only with the user's yes.
@@ -49,12 +49,27 @@ An abstraction (helper, service, strategy, shared utility, move to `libs`) is al
 
 Do not add placeholders, unused fields, future-provider branches, TODO-only branches, empty strategy implementations, or flags nobody reads. Unsupported providers fail explicitly with a clear business error. Add provider-specific rules only for providers the flow supports now; add a provider extension point only when a second real provider needs different behavior. Leave an existing enum value in place when removing it would break current clients, and do not return it from new code if the flow does not produce it.
 
+## No fallbacks nobody asked for
+
+Fallbacks and fail-safes are written only when the task asks for them.
+
+- When something is wrong, the code fails explicitly: it throws or returns a typed error.
+- No silent fallback path, no retry, no default value "just in case", no catch that swallows an error and carries on.
+- A fallback the flow needs is a requirement: it comes from the task or from the user's yes, never from habit.
+
+## Architecture stays within the task
+
+The existing structure is not changed unless the task requires it.
+
+- Do not move, split, merge or rename modules, layers or files, and do not introduce a new pattern, when the task can be done in the structure that is there.
+- An idea for a redesign is recorded as a follow-up issue, not done along the way.
+
 ## The simplification pass
 
 During a task the change usually touches only the code it needs. The pass looks wider:
 
 1. Read the full diff against the base branch (`git diff <base>...` plus uncommitted changes) plus the functions and modules the diff touches.
-2. Look for: new code that duplicates something that already exists; helpers with one caller; parameters, fields, branches or types nothing reads; code made obsolete by the change; neighbouring code in the touched flow that can now be simpler.
+2. Look for: new code that duplicates something that already exists; helpers with one caller; parameters, fields, branches or types nothing reads; fallbacks, retries and defaults nobody asked for; structural changes the task did not need; code made obsolete by the change; neighbouring code in the touched flow that can now be simpler.
 3. Make the reductions that stay inside the task's flow. Record larger cleanups outside the flow as follow-ups instead of doing them.
 4. Re-run the checks the reductions affect. A simplification that was not re-verified is not done.
 

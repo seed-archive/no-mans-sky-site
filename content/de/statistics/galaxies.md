@@ -2,13 +2,13 @@
 
 **In welcher Galaxie suchst du am besten?** In der, in der du gerade bist, es sei denn, du jagst [Wächter-Werkzeuge](/guides/multitool-types) oder [Wächter-Abfangjäger](/guides/interceptors): Eine raue Galaxie verdoppelt beide fast. Ansonsten verändert der Typ einer Galaxie die Planeten und die Wächter und sonst wenig.
 
-## Was sich in einer anderen Galaxie ändert
+## Was jeder Galaxietyp ändert
 
 Eine fruchtbare Galaxie tauscht tote Welten und die gewöhnlichen felsigen Typen gegen fruchtbare Welten, sodass weniger Planeten ohne eine Kreatur dastehen. Eine leere Galaxie geht den umgekehrten Weg, mit weit weniger fruchtbaren Welten, mehr seltsamen und etwas weniger Wasser. Eine raue Galaxie behält die Planeten von [Euclid](/galaxy/b7e59a53-13de-521b-af6b-dcbf6280eb9d) und verändert die Wächter: fast dreimal so viele aggressive Planeten und fast doppelt so viel Dissonanz, und genau das verdoppelt diese Werkzeuge und Schiffe. Fruchtbare und leere Galaxien haben beide mehr rote, grüne und blaue Welten.
 
 <!-- widget:worlds -->
 
-Der Rest sieht aus wie in Euclid: Sterne, Himmelskörper, Raumstationen, Völker, Reichtum und die Klassen von Werkzeugen und Schiffen.
+Der Rest sieht aus wie in Euclid: Sterne, Himmelskörper, Raumstationen, Völker, Reichtum und die Klassen von Werkzeugen und Schiffen. Eine Reise in eine andere Galaxie lohnt sich also nur für eine Jagd: Für Wächter-Werkzeuge oder Abfangjäger flieg in die nächste raue Galaxie, für alles andere bleib, wo du bist.
 
 ## Der Ring
 

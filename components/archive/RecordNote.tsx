@@ -8,6 +8,7 @@ import { FormattedMessage } from "react-intl";
 
 import type { AssetCard } from "@/lib/archive/read";
 import { guidePath } from "@/lib/archive/guides";
+import { luckHref } from "@/lib/archive/luck-link";
 import { toolPath } from "@/lib/archive/paths";
 
 // A link for a rich message of react-intl: <tag>words</tag>.
@@ -52,6 +53,14 @@ export const SHIP_GUIDES = {
 
 type Links = Record<string, (chunks: ReactNode) => ReactNode>;
 
+// The note that leads to How lucky am I: filled with the record's own item
+// where the record holds its type and class, bare otherwise.
+function luckyNote(asset: AssetCard): [string, Links] {
+  return asset.luck
+    ? ["archive.noteLuckyItem", { lucky: link(luckHref(asset.luck)) }]
+    : ["archive.noteLucky", TOOLS];
+}
+
 function termValue(asset: AssetCard, label: string) {
   const field = asset.fields.find((one) => one.label === label);
   return field && field.type === "term" ? field.value : null;
@@ -89,7 +98,7 @@ export function RecordNote(props: { asset: AssetCard }) {
       if (below) {
         ids.push(["archive.noteToolBelow", GUIDES]);
       }
-      ids.push(["archive.noteLucky", TOOLS]);
+      ids.push(luckyNote(asset));
       break;
     case "ship":
       if (termValue(asset, "archive.hull") === "interceptor") {
@@ -99,7 +108,7 @@ export function RecordNote(props: { asset: AssetCard }) {
       if (below) {
         ids.push(["archive.noteShipBelow", SHIP_GUIDES]);
       }
-      ids.push(["archive.noteLucky", TOOLS]);
+      ids.push(luckyNote(asset));
       break;
   }
   return ids.map(([id, values]) => (

@@ -36,9 +36,9 @@ In einem Piratensystem kommt ein Versuch in {{pirateS}} der Fälle in S und in {
 
 Ein System mit hohem Reichtum gibt S nur in {{highS}} der Fälle, also braucht die Hälfte der Spieler {{highHalf, plural, one {# Versuch} other {# Versuche}}}, und ein System mit niedrigem Reichtum gibt nie S. Flieg also zuerst in ein Piratensystem: Etwa {{pirateOneIn}} Systemen ist eines, auf der Galaxiekarte mit einem Totenkopf markiert.
 
-## Kannst du eine Klasse S kaufen?
+## Eine Klasse S kaufen
 
-Ja, einen gewöhnlichen. Ein System hat drei eigene gewöhnliche Frachter, und seine Flotten fliegen diese drei. Die Seite [Gewöhnliche Frachter](/tools/freighter-finder) zeigt jede Form, die ein gewöhnlicher Frachter annehmen kann. Die Klasse jedes Frachters wird jedes Mal, wenn eine Flotte ankommt, aus dem [Reichtum](/guides/economy) des Systems gewürfelt: Klasse S ist {{pirateS}} von ihnen in einem Piratensystem, {{highS}} bei hohem Reichtum, {{mediumS}} bei mittlerem und nie bei niedrigem. Eine Flotte ist also nicht bei jedem Besuch dieselbe, und wer in ein System zurückkehrt, sieht neue Klassen.
+Einen gewöhnlichen Frachter der Klasse S kannst du kaufen. Ein System hat drei eigene gewöhnliche Frachter, und seine Flotten fliegen diese drei. Die Seite [Gewöhnliche Frachter](/tools/freighter-finder) zeigt jede Form, die ein gewöhnlicher Frachter annehmen kann. Die Klasse jedes Frachters wird jedes Mal, wenn eine Flotte ankommt, aus dem [Reichtum](/guides/economy) des Systems gewürfelt: Klasse S ist {{pirateS}} von ihnen in einem Piratensystem, {{highS}} bei hohem Reichtum, {{mediumS}} bei mittlerem und nie bei niedrigem. Eine Flotte ist also nicht bei jedem Besuch dieselbe, und wer in ein System zurückkehrt, sieht neue Klassen.
 
 Der Preis wächst mit den Plätzen und der Klasse. Das Spiel beginnt bei {{costBase, plural, one {# Million} other {# Millionen}}} Units für {{costSlots, plural, one {# Platz} other {# Plätze}}}, multipliziert mit den Plätzen geteilt durch {{costSlots}} hoch {{costPower}} und schlägt {{bonusB}} für Klasse B, {{bonusA}} für A und {{bonusS}} für S auf. Ein kleiner Frachter der Klasse S kostet {{smallS}} Millionen Units, ein großer {{largeS}} Millionen.
 

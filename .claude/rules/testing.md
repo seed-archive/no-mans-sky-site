@@ -7,7 +7,7 @@ Tests are the independent check of a task: they prove the requirement, not the i
 ## Tests come from the requirement
 
 - Derive test cases from the acceptance criteria, not from the code you just wrote.
-- Each criterion maps to at least one test. When a test is impossible, do a manual check instead: record the command and its result in the plan file, say in the report why no test exists, and mark the criterion "checked manually".
+- Each criterion maps to at least one test. When a test is impossible, do a manual check instead: record the command and its result in the issue or PR, say in the report why no test exists, and mark the criterion "checked manually".
 - Test behaviour at the level the requirement talks about, through the public API of the unit: an HTTP response and the stored state, a component's rendered output and form state, a package's exports, a generator's command and the data it writes. Not private methods, not a call order the requirement does not care about.
 - Expected values come from the requirement, the contract or the fixtures — never copied from what the new code returned.
 - A bug fix starts with a test that reproduces the bug and fails on the old code; then fix. Say so in the report.
@@ -91,7 +91,7 @@ A failed, interrupted or partially executed test must not affect any following t
 
 ## How test code is written
 
-The user's rule (2026-11-21): tests follow one pattern, as the application code does. A repository's own layout and helpers are in its `.agents/rules/`.
+Tests follow one pattern, as the application code does. A repository's own layout and helpers are in its `.agents/rules/`.
 
 - **Test code is code.** `kiss-dry-yagni` and the language rules apply to it as to the application. A long script-like test, steps copied between files and half-used helpers are rewritten, not extended.
 - **A test body reads as the scenario**: a sequence of named steps and assertions on their results. The mechanics (locators, waits, request shapes, generator calls) live in the steps.

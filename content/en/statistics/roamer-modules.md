@@ -2,7 +2,11 @@
 
 **What can the Roamer carry?** The Roamer, the six-wheeled buggy, takes every land exocraft module, 28 technology slots of them, and upgrade modules of four kinds from C to S: Mounted Cannon, Exocraft Mining Laser, Exocraft Boosters, and Fusion Engine.
 
-The Roamer, Nomad, Pilgrim, and Colossus share their upgrade modules and most of their technology; what sets them apart is the room. The [Nautilon](/guides/nautilon-modules) under water and the [Minotaur](/guides/minotaur-modules) on legs take sets of their own. Each stat reads as the module's card prints it.
+The Roamer, Nomad, Pilgrim, and Colossus share their upgrade modules and most of their technology; what sets them apart is the room and how they drive. The [Nautilon](/guides/nautilon-modules) under water and the [Minotaur](/guides/minotaur-modules) on legs take sets of their own. Each stat reads as the module's card prints it.
+
+## Speed and handling
+
+The Roamer sits in the middle of the four: slower than the Pilgrim and the Nomad, faster than the Colossus, and it turns less sharply than the two bikes. Its boost lasts the longest of the four.
 
 ## Every Roamer module
 

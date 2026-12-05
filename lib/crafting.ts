@@ -1,5 +1,10 @@
 import type { Book, Item, Recipe, Sheet } from "@seed-archive/ui/crafting";
 
+// The whole file, in the browser: a recipe tree and an item's card cross every
+// station and item (a card opens another card), and the recipe pages filter
+// every recipe of their stations, so the browser computes with all of it. Only
+// the components that draw recipes import this module; the guides load them
+// lazily, where a page draws one (`DishList/lazy.tsx`, `LoopList/lazy.tsx`).
 import recipes from "@/lib/archive/recipes.json";
 import { toolPath } from "@/lib/archive/paths";
 import type { ToolSlug } from "@/lib/archive/tools";
@@ -15,12 +20,17 @@ export type Station = "refiner" | "cooking" | "crafting";
 export const STATIONS: Station[] = ["refiner", "cooking", "crafting"];
 
 // One ingredient or result: the item and how many.
-type Part = [string, number];
+export type Part = [string, number];
 
 // `[result, amount, ingredients, seconds, expedition]`, as the generator writes
 // it; `expedition` is the number of the expedition whose missions alone give the
 // blueprint, null for every other recipe.
-type RecipeRow = [string, number, Part[], number, number | null];
+export type RecipeRow = [string, number, Part[], number, number | null];
+
+// One station's recipes, as the generator writes them.
+export function stationRows(station: Station): RecipeRow[] {
+  return recipes[station] as RecipeRow[];
+}
 
 // A dish's bonus in the Nutrient Ingestor, and how long one unit lasts.
 export type Food = {
@@ -56,19 +66,19 @@ export type RecipeTexts = {
 // crafting menu take up to three as well.
 export const SLOTS = 3;
 
-// The one sheet of every item a recipe names, 16 tiles a row
-// (`recipes_emit.py`): one for the three pages, cached once.
+// The one sheet of every item a recipe names, 16 tiles a row (the generator
+// draws it): one for the three pages, cached once.
 const SHEET = "items";
-export const SHEETS: Record<string, Sheet> = {
-  [SHEET]: { src: "/recipes/items.webp", columns: 16 },
-};
+export const ITEM_SHEET: Sheet = { src: "/recipes/items.webp", columns: 16 };
+export const SHEETS: Record<string, Sheet> = { [SHEET]: ITEM_SHEET };
 
 // The station of a recipe as the book names it: a refiner by the smallest that
 // fits it, the Portable for one ingredient, the Medium for two, the Large for three.
 const REFINERS = ["", "refiner-portable", "refiner-medium", "refiner-large"];
 
+// The page that lists a station's recipes: the refiners and by hand share one.
 const SLUGS: Record<Station, ToolSlug> = {
-  refiner: "refiner-recipes",
+  refiner: "crafting-recipes",
   cooking: "cooking-recipes",
   crafting: "crafting-recipes",
 };
@@ -93,16 +103,32 @@ function recipeOf(station: Station, row: RecipeRow): Recipe {
   };
 }
 
-// Every recipe, the stations in turn, and those a player can learn now before
-// those only an expedition teaches: a tree takes an item's first recipe.
+// What one unit of a recipe's result costs in its ingredients, at base value.
+function costOf(row: RecipeRow) {
+  const [, amount, parts] = row;
+  return (
+    parts.reduce((sum, [item, n]) => sum + n * (STORED[item]?.value ?? 0), 0) /
+    amount
+  );
+}
+
+// Every recipe, the stations in turn; those a player can learn now before those
+// only an expedition teaches, and of those the cheapest in its ingredients
+// first: a tree takes an item's first recipe, so it takes the way a player
+// would choose (Carbon Nanotubes from Carbon by hand, not from a dish).
 const WAYS: Way[] = STATIONS.flatMap((station) =>
-  (recipes[station] as RecipeRow[]).map((row) => ({
+  stationRows(station).map((row) => ({
     station,
+    row,
     recipe: recipeOf(station, row),
   })),
-).sort(
-  (a, b) => Number(Boolean(a.recipe.unlock)) - Number(Boolean(b.recipe.unlock)),
-);
+)
+  .sort(
+    (a, b) =>
+      Number(Boolean(a.recipe.unlock)) - Number(Boolean(b.recipe.unlock)) ||
+      costOf(a.row) - costOf(b.row),
+  )
+  .map(({ station, recipe }) => ({ station, recipe }));
 
 // The home of an item, the one page that states its recipes (the site's
 // docs/seo.md, An item's home): the station that makes it the most ways, the
@@ -125,14 +151,6 @@ function homePath(id: string) {
   return station
     ? `${toolPath(SLUGS[station])}?want=${encodeURIComponent(id)}`
     : undefined;
-}
-
-// The recipes one station's page lists.
-export function stationRecipes(book: Book, station: Station): Recipe[] {
-  const ways = new Set(
-    WAYS.filter((way) => way.station === station).map((way) => way.recipe),
-  );
-  return book.recipes.filter((recipe) => ways.has(recipe));
 }
 
 // The book of every recipe of the three pages: a tree and a card cross the

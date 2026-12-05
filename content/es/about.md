@@ -38,7 +38,7 @@ Un planeta puede contener miles de estos lugares, o ninguno, como muestra [mundo
 - Un **monolito** de los korvax da una herramienta Atlantid, en uno de tres colores. Los monolitos gek y vy'keen no dan ninguna.
 - Una **estación espacial** tiene dos vitrinas de armas, y una estación pirata una, con una pistola o un rifle, y de vez en cuando algo más extraño.
 - Un **campo armónico** guarda una herramienta Centinela en una caja sellada, una pistola o un rifle.
-- Un **pilar centinela** es la única fuente de herramientas Real y la principal de Experimental y Alienígena. Todos los pilares de un planeta dan la misma herramienta, así que, por muchos que haya allí, un planeta cuenta una vez.
+- Un **pilar centinela** es la única fuente de herramientas Exóticas y la principal de Experimental y Alienígena. Todos los pilares de un planeta dan la misma herramienta, así que, por muchos que haya allí, un planeta cuenta una vez.
 
 Aquí está el giro. Una vitrina no contiene una herramienta fija, y eso vale también para las vitrinas de la estación. Lo que ofrece depende de dónde del sistema empiezas tu sesión: cualquiera de sus planetas, o la estación espacial. Así que cada fuente es en realidad un puñado de oportunidades distintas, y cada sistema acaba con unas {{offersPerSystem}}.
 
@@ -67,7 +67,7 @@ Esto es lo que sobrevive, tipo a tipo, contado en un vóxel: las familias van ju
 
 <!-- widget:types -->
 
-Mira la fila Real entre los [tipos de multiherramientas](/guides/multitool-types). Un pilar da una Real alrededor de una vez de cada {{royalOneIn}}, lo que suena generoso, pero un planeta da una herramienta de pilar frente a miles de tiendas y monolitos. Las herramientas Real son raras porque los pilares lo son.
+Mira la fila Exótica entre los [tipos de multiherramientas](/guides/multitool-types). Un pilar da una Exótica alrededor de una vez de cada {{royalOneIn}}, lo que suena generoso, pero un planeta da una herramienta de pilar frente a miles de tiendas y monolitos. Las herramientas Exóticas son raras porque los pilares lo son.
 
 Los [bastones](/guides/staffs) no están en esa tabla. Una herramienta espera a que la encuentres, mientras que un bastón no existe hasta que lo construyes, y cada terminal puede construir siete, uno por cada cabeza. Contados con los demás lo inundarían todo, así que tienen una tabla propia.
 
@@ -105,9 +105,9 @@ Alrededor del {{toolSystems}} de los sistemas no contienen ninguna multiherramie
 
 Un sistema con seis multiherramientas y dos naves a la vez es raro, alrededor de {{fullOneIn}}. Esos son los sistemas que salimos a buscar, y aun así una lista completa no siempre está ahí. Así que la lista de la página de un sistema no es un sistema típico. Es uno de los mejores que pudimos encontrar.
 
-## ¿Importa la galaxia?
+## La galaxia
 
-Para herramientas y pecios, no mucho: un sistema da más o menos lo mismo en cada tipo de galaxia, y las pequeñas diferencias de abajo están dentro del vaivén de un vistazo más pequeño. Los planetas y los centinelas son lo que de verdad cambia, como muestra [galaxias](/guides/galaxies).
+Para herramientas y pecios la galaxia importa poco: un sistema da más o menos lo mismo en cada tipo de galaxia, y las pequeñas diferencias de abajo están dentro del vaivén de un vistazo más pequeño. Los planetas y los centinelas son lo que de verdad cambia, como muestra [galaxias](/guides/galaxies).
 
 <!-- widget:galaxies -->
 

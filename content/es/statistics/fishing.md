@@ -4,7 +4,7 @@
 
 ## Por qué pescar
 
-Una captura es dinero, comida o cebo. Todos los peces se venden, y uno legendario es el que más vale. El procesador de nutrientes cocina cada pez en un plato propio, como lista [fórmulas del procesador de nutrientes](/tools/cooking-recipes), y el plato de un pez común o poco común vale más que el pez ([platos que más se venden](/guides/best-selling-dishes)); esos platos van luego a recetas de marisco como Estofado de marisco, Pastel marino, Pescado y arroz y Galleta de pescado. Los restos flotantes no se cocinan en nada, pero un Mensaje en una botella se abre y da un mensaje.
+Una captura es dinero, comida o cebo. Todos los peces se venden, y uno legendario es el que más vale. El procesador de nutrientes cocina cada pez en un plato propio, como lista [fórmulas del procesador de nutrientes](/tools/cooking-recipes), y el plato de un pez común o poco común vale más que el pez ([platos que más se venden](/guides/best-selling-dishes)); esos platos van luego a fórmulas de marisco como Estofado de marisco, Pastel marino, Pescado y arroz y Galleta de pescado. Los restos flotantes no se cocinan en nada, pero un Mensaje en una botella se abre y da un mensaje.
 
 <!-- widget:values -->
 

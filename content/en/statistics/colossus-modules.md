@@ -2,7 +2,11 @@
 
 **What can the Colossus carry?** The Colossus, the big hauler, takes every land exocraft module, 30 technology slots of them, and upgrade modules of four kinds from C to S: Mounted Cannon, Exocraft Mining Laser, Exocraft Boosters, and Fusion Engine. It also takes two modules no other exocraft does: the Excavation Blade, which clears the ground ahead, and the Mineral Processing Rig, which refines what it mines.
 
-The Roamer, Nomad, Pilgrim, and Colossus share their upgrade modules and most of their technology; what sets them apart is the room. Each stat reads as the module's card prints it.
+The Roamer, Nomad, Pilgrim, and Colossus share their upgrade modules and most of their technology; what sets them apart is the room and how they drive. Each stat reads as the module's card prints it.
+
+## Speed and handling
+
+The Colossus pays for its room on the road: it is the slowest of the four, it turns the least, and its boost takes the longest to come back. On boost it still reaches the Roamer's speed.
 
 ## Every Colossus module
 

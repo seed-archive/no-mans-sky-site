@@ -76,6 +76,12 @@
         "tile": ["_Tail_5"]
       },
       {
+        "id": "Tail_6",
+        "label": "Shape 6",
+        "names": ["_Tail_6"],
+        "tile": ["_Tail_6"]
+      },
+      {
         "id": "Tail_7",
         "label": "Shape 7",
         "names": ["_Tail_7"],
@@ -86,13 +92,6 @@
         "label": "Shape 8",
         "names": ["_Tail_8"],
         "tile": ["_Tail_8"]
-      },
-      {
-        "empty": true,
-        "id": "Tail_6",
-        "label": "None",
-        "names": ["_Tail_6"],
-        "tile": []
       }
     ],
     "title": "Tail"

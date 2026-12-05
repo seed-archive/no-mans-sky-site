@@ -1,6 +1,6 @@
 # Platos que más se venden
 
-**¿Qué plato se vende por más?** {{top}}, a {{topValue}} unidades de valor base. Cocinar convierte cosechas y capturas baratas en comida mucho más cara, y la tabla muestra por cuánto se venden los ingredientes de la receta más barata de cada plato, y lo que añade cocinar.
+**¿Qué plato se vende por más?** {{top}}, a {{topValue}} unidades de valor base. Cocinar convierte cosechas y capturas baratas en comida mucho más cara, y la tabla muestra por cuánto se venden los ingredientes de la fórmula más barata de cada plato, y lo que añade cocinar.
 
 <!-- widget:dishes -->
 

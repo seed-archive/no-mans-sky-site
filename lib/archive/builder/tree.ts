@@ -77,10 +77,17 @@ export type TreeCore = {
   unlit: Set<string>;
   // Echo layers (`echo` of the groups): shown only beside one of their recorders.
   echo: Map<string, string[]>;
+  // The game's Id of a part, for the lists that share only some Ids (`ids` of
+  // the ship); empty for most ships.
+  idOf: Map<string, string>;
   start: Assignment;
 };
 
-export function treeCore(parts: Parts, groups: PartGroup[]): TreeCore {
+export function treeCore(
+  parts: Parts,
+  groups: PartGroup[],
+  ids: Record<string, string> = {},
+): TreeCore {
   const tree = parts.tree;
   const lists: ListRow[] = [];
   const listOf = new Map<string, number>();
@@ -142,6 +149,7 @@ export function treeCore(parts: Parts, groups: PartGroup[]): TreeCore {
     draws: new Set(Object.keys(parts.layers)),
     unlit: new Set(groups.flatMap((group) => group.unlit ?? [])),
     echo: new Map(groups.flatMap((group) => Object.entries(group.echo ?? {}))),
+    idOf: new Map(Object.entries(ids)),
     start: [],
   };
   core.start = defaults(core);
@@ -154,9 +162,25 @@ export function treeCore(parts: Parts, groups: PartGroup[]): TreeCore {
 // shows a part only when the walk recorded its Id: a lower row of boxes stands
 // bare when no reached place walked a box container (`echo` of the groups).
 export function walkParts(core: TreeCore, assignment: Assignment) {
+  return walkHolding(core, assignment).out;
+}
+
+// The walk, and which list first holds each Id of `idOf`: as the game walks, a
+// list takes no step when the ship already holds one of its parts' Ids, and shows
+// its first part with that Id (`ids` of the ship: lists that share only some Ids,
+// the Shuttle's cockpit accessories and sub-wings).
+function walkHolding(core: TreeCore, assignment: Assignment) {
   const out: [string, number][] = [];
+  const holder = new Map<string, number>();
   const dig = (list: number, owner: number) => {
-    const key = assignment[list];
+    const held = core.lists[list].parts
+      .map(keyOf)
+      .find((key) => holder.has(core.idOf.get(key) ?? ""));
+    const key = held ?? assignment[list];
+    const id = core.idOf.get(key);
+    if (id && !holder.has(id)) {
+      holder.set(id, list);
+    }
     const here = core.unlit.has(key)
       ? NOT_A_GROUP
       : (core.groupOf.get(key) ?? owner);
@@ -170,6 +194,11 @@ export function walkParts(core: TreeCore, assignment: Assignment) {
       dig(at, NOT_A_GROUP);
     }
   });
+  return { out: echoed(core, out), holder };
+}
+
+// An echo layer is shown only beside one of its recorders.
+function echoed(core: TreeCore, out: [string, number][]) {
   if (!core.echo.size) {
     return out;
   }
@@ -329,7 +358,48 @@ export function pick(
       climb(row.stop, false);
     }
   }
-  return opened(core, next, group, row);
+  return agreed(core, opened(core, next, group, row), row.names);
+}
+
+// A pick the game can make. Where a list the walk reaches earlier already holds
+// an Id of a picked part's list, the game takes no step there and shows that Id,
+// so the earlier list moves: to the picked part's Id, or, where it has none, to its
+// first part whose Id the picked list does not hold (`idOf`; the Shuttle's lists
+// that share only some Ids).
+function agreed(core: TreeCore, assignment: Assignment, names: string[]) {
+  let next = assignment;
+  for (let round = 0; core.idOf.size && round < core.lists.length; round++) {
+    const { out, holder } = walkHolding(core, next);
+    const shown = new Set(out.map(([key]) => key));
+    let moved = false;
+    for (const name of names) {
+      const list = core.listOf.get(name);
+      if (list === undefined || shown.has(name)) {
+        continue;
+      }
+      const keys = core.lists[list].parts.map(keyOf);
+      const instead = keys.find((key) => shown.has(key));
+      const earlier = holder.get(core.idOf.get(instead ?? "") ?? "");
+      if (earlier === undefined || earlier === list) {
+        continue;
+      }
+      const ids = new Set(keys.map((key) => core.idOf.get(key)));
+      const others = core.lists[earlier].parts.map(keyOf);
+      const to =
+        others.find((key) => core.idOf.get(key) === core.idOf.get(name)) ??
+        others.find((key) => !ids.has(core.idOf.get(key)));
+      if (to === undefined) {
+        continue;
+      }
+      next = next.slice();
+      next[earlier] = to;
+      moved = true;
+    }
+    if (!moved) {
+      break;
+    }
+  }
+  return next;
 }
 
 // What the walk reaches under an option's own parts, the option's parts first.

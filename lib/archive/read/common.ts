@@ -2,6 +2,7 @@ import * as Sentry from "@sentry/nextjs";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { Kind } from "@/lib/archive/kinds";
+import type { LuckItem } from "@/lib/archive/luck-link";
 import { listRowSchema } from "@/lib/archive/schema";
 import type { Database } from "@/lib/db/supabase.types";
 import type { Step } from "@/lib/archive/read/route";
@@ -61,6 +62,9 @@ export type AssetCard = {
   // The records above this one, from the galaxy down.
   trail: TrailStep[];
   fields: Field[];
+  // A tool or a ship as the form of How lucky am I takes it; null for the
+  // other kinds and for a record without its type or class.
+  luck: LuckItem | null;
 };
 
 export type TrailStep = { id: string; kind: Kind; name: string };

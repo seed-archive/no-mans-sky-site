@@ -30,4 +30,4 @@ Un descubrimiento nuevo paga una suma fija según su rareza, desde {{animal}} un
 
 <!-- widget:dishes -->
 
-Todas las recetas de estos platos están en [fórmulas del procesador de nutrientes](/tools/cooking-recipes). Un plato también puede mantener a raya un peligro: [comida para peligros](/guides/food-for-hazards).
+Todas las fórmulas de estos platos están en [fórmulas del procesador de nutrientes](/tools/cooking-recipes). Un plato también puede mantener a raya un peligro: [comida para peligros](/guides/food-for-hazards).

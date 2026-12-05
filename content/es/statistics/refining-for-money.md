@@ -4,12 +4,12 @@
 
 <!-- widget:money -->
 
-## Refinar para conseguir nanites
+## ¿Cómo se consiguen nanites con una refinería?
 
-Los cúmulos de nanites no sirven para vender: son una moneda propia, y la tabla de arriba los deja fuera. Cada receta de refinería que los produce, con más cúmulos primero:
+Refina una de las fórmulas de abajo, que producen cúmulos de nanites, con más cúmulos primero. Los cúmulos son una moneda propia, no algo para vender, así que la tabla de arriba los deja fuera.
 
 <!-- widget:nanites -->
 
-Todas las recetas de las tres refinerías están en [fórmulas de refinería](/tools/refiner-recipes), y los bucles que devuelven más de lo que entra están en [bucles de refinería](/guides/refiner-loops).
+Todas las fórmulas de las tres refinerías están en [fórmulas de fabricación y refinería](/tools/crafting-recipes), y los bucles que devuelven más de lo que entra están en [bucles de refinería](/guides/refiner-loops).
 
 Aquí termina el recorrido de las [guías](/guides), desde la galaxia hasta el banco de fabricación. [Cómo funciona](/about) lo recorre de nuevo, hasta la lista corta de la página de un sistema.

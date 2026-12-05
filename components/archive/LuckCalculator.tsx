@@ -30,6 +30,7 @@ import {
   type Luck,
   type Reading,
 } from "@/lib/archive/luck";
+import { itemFor, type LuckItem } from "@/lib/archive/luck-link";
 
 // The grids supercharged slots are marked on: the technology inventory of a
 // multitool, 7 by 4, and of a ship, 10 by 3, as the game lays them out.
@@ -276,10 +277,20 @@ type FormValues = {
 // The scored form: nothing is scored until Submit, and Submit asks for every
 // field the type and class hold, inside its range, and no more supercharged
 // slots than the class holds. Fewer are fine: a slot can stay closed.
-function ItemForm(props: { ship: boolean; rows: ItemRow[]; hidden: boolean }) {
+function ItemForm(props: {
+  ship: boolean;
+  rows: ItemRow[];
+  hidden: boolean;
+  item: LuckItem | null;
+}) {
   const { hidden, rows, ship } = props;
   const intl = useIntl();
-  const defaults: FormValues = {
+  const item = itemFor(
+    rows.map((row) => row.key),
+    props.item,
+  );
+  // Clear empties the form; an item from the address only fills the start.
+  const blank: FormValues = {
     type: rows[0].key,
     head: ITEMS.staffHeads[0],
     klass: TOP_CLASS,
@@ -287,7 +298,15 @@ function ItemForm(props: { ship: boolean; rows: ItemRow[]; hidden: boolean }) {
     fields: {},
   };
   const { control, handleSubmit, reset } = useForm<FormValues>({
-    defaultValues: defaults,
+    defaultValues: item
+      ? {
+          ...blank,
+          type: item.type,
+          klass: item.klass,
+          cells: item.cells.slice(0, MOST_SLOTS),
+          fields: item.fields,
+        }
+      : blank,
   });
   const [result, setResult] = useState<{
     luck: Luck;
@@ -542,7 +561,7 @@ function ItemForm(props: { ship: boolean; rows: ItemRow[]; hidden: boolean }) {
         <Button
           variant="outlined"
           onClick={() => {
-            reset(defaults);
+            reset(blank);
             setResult(null);
           }}
         >
@@ -586,7 +605,7 @@ const TABS = [
 
 // Every form stays mounted, so a tab keeps what was entered in it. The tab goes in
 // the address, so it can be linked.
-function Calculator(props: { first: number }) {
+function Calculator(props: { first: number; item: LuckItem | null }) {
   const [tab, setTab] = useState(props.first);
   const intl = useIntl();
   return (
@@ -611,21 +630,29 @@ function Calculator(props: { first: number }) {
           ship={row.ship}
           rows={row.rows}
           hidden={at !== tab}
+          item={props.item?.tab === row.slug ? props.item : null}
         />
       ))}
     </Stack>
   );
 }
 
-export function LuckCalculator(props: { html: string; tab?: string }) {
+// The tab opens from the address; an item in the address fills its own tab's
+// form, when that tab holds its type.
+export function LuckCalculator(props: {
+  html: string;
+  tab?: string;
+  item: LuckItem | null;
+}) {
+  const { item } = props;
   const first = Math.max(
     0,
-    TABS.findIndex((row) => row.slug === props.tab),
+    TABS.findIndex((row) => row.slug === (item?.tab ?? props.tab)),
   );
   return (
     <Article
       html={props.html}
-      widgets={{ calculator: () => <Calculator first={first} /> }}
+      widgets={{ calculator: <Calculator first={first} item={item} /> }}
     />
   );
 }

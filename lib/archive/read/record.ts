@@ -32,7 +32,12 @@ import {
   itemRoute,
   whereIs,
 } from "@/lib/archive/read/route";
-import { shipStats, toolStats } from "@/lib/archive/read/stats";
+import {
+  shipLuckItem,
+  shipStats,
+  toolLuckItem,
+  toolStats,
+} from "@/lib/archive/read/stats";
 
 // One grid for ships and multitools: the full 10 by 6 inventory. Supercharged
 // cells are drawn inside a smaller rectangle of it, 10 by 3 for a ship and 7
@@ -132,7 +137,19 @@ export async function readRecord(
         name: stepKind === "building" ? stationTitle(chain) : name,
       })),
     fields,
+    luck: luckItemFor(kind, asRecord(data)),
   };
+}
+
+// The How lucky am I form of a tool or a ship; other kinds have none.
+function luckItemFor(kind: Kind, record: Record<string, unknown>) {
+  if (kind === "tool") {
+    return toolLuckItem(asRecord(record.tools));
+  }
+  if (kind === "ship") {
+    return shipLuckItem(asRecord(record.ships));
+  }
+  return null;
 }
 
 function stationTitle(chain: ChainStep[]): string {

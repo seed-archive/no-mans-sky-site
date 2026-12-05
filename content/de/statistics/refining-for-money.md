@@ -4,12 +4,12 @@
 
 <!-- widget:money -->
 
-## Raffinieren für Naniten
+## Wie bekommst du Naniten aus einer Raffinerie?
 
-Nanit-Haufen taugen nicht zum Verkaufen: Sie sind eine eigene Währung, und die Tabelle oben lässt sie aus. Jedes Raffinerie-Rezept, das sie herstellt, die meisten Haufen zuerst:
+Raffiniere eines der Rezepte unten, die Nanit-Haufen herstellen, die meisten Haufen zuerst. Die Haufen sind eine eigene Währung, nichts zum Verkaufen, darum lässt die Tabelle oben sie aus.
 
 <!-- widget:nanites -->
 
-Jedes Rezept der drei Raffinerien steht unter [Raffinerie-Rezepte](/tools/refiner-recipes), und die Kreisläufe, die mehr zurückgeben, als hineingeht, stehen unter [Raffinerie-Kreisläufe](/guides/refiner-loops).
+Jedes Rezept der drei Raffinerien steht unter [Herstellungs- und Raffinerie-Rezepte](/tools/crafting-recipes), und die Kreisläufe, die mehr zurückgeben, als hineingeht, stehen unter [Raffinerie-Kreisläufe](/guides/refiner-loops).
 
 Das ist das Ende des Pfads der [Ratgeber](/guides), von der Galaxie bis zur Werkbank. [So funktioniert es](/about) geht ihn noch einmal ab, bis zur kurzen Liste auf einer Systemseite.

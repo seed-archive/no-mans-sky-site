@@ -21,7 +21,7 @@ import {
 import { pageTopic } from "@/lib/archive/statistics";
 import { TOOL_GROUPS } from "@/lib/archive/tools";
 import { localPath, type Language } from "@/lib/i18n/languages";
-import { messageOf, pageLineOf } from "@/lib/i18n/messages";
+import { messageOf } from "@/lib/i18n/messages";
 import { menuText } from "@/lib/i18n/statistics";
 
 // The entries from the menu's top down to the one at `href`, or none: the
@@ -39,20 +39,13 @@ export function menuPath(menu: MenuItem[], href: string): MenuItem[] {
   return [];
 }
 
-// A guide's or a quest's `line` on an index: one message a page, made on the
-// server from the shape `menuLine.page` (`<link>{title}</link>: {fact}`) with
-// the page's own title and fact from the catalogue, so the index and the
-// page's description share one sentence (the coordinator, 2026-11-30).
-const pageLine = (slug: string) => `pageLine.${slug}`;
-
-// Every guide's and quest's `line` in a language, for the page's messages.
-export function pageLines(language: Language): Record<string, string> {
-  return Object.fromEntries(
-    [...data.order, ...data.quests].map((slug) => {
-      const topic = pageTopic(slug, language);
-      return [pageLine(slug), pageLineOf(language, topic.title, topic.fact)];
-    }),
-  );
+// A guide's or a quest's line on an index is `menuLine.page` (`{fact}`), the
+// page's own fact from the catalogue, so the index and the page's description
+// share one sentence (the coordinator, 2026-11-30); the index draws the page's
+// name above it (the owner, 2026-12-04: an index line is the name as a bold
+// link, the description below).
+function pageValues(slug: string, language: Language) {
+  return { fact: pageTopic(slug, language).fact };
 }
 
 // The section's one menu (the portal's docs/seo.md, "One menu, one kind of
@@ -86,7 +79,8 @@ export function siteMenu(language: Language): MenuItem[] {
         children: group.pages.map((page) => ({
           label: menuText(language, page.title),
           href: href(guidePath(page.slug)),
-          line: pageLine(page.slug),
+          line: "menuLine.page",
+          lineValues: pageValues(page.slug, language),
         })),
       })),
     },
@@ -97,7 +91,8 @@ export function siteMenu(language: Language): MenuItem[] {
       children: data.quests.map((slug) => ({
         label: pageTopic(slug, language).title,
         href: href(questPath(slug)),
-        line: pageLine(slug),
+        line: "menuLine.page",
+        lineValues: pageValues(slug, language),
       })),
     },
     {

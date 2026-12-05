@@ -38,7 +38,7 @@ Ein Planet kann Tausende dieser Fundorte enthalten oder keinen, wie [Leere Welte
 - Ein **Monolith** der Korvax gibt ein Atlantideum-Werkzeug, in einer von drei Farben. Monolithen der Gek und der Vy'keen geben keines.
 - Eine **Raumstation** hat zwei Waffenschränke und eine Piratenstation einen, mit einer Pistole oder einem Gewehr und hin und wieder etwas Seltsamerem.
 - Ein **Harmonisches Lager** enthält ein Wächter-Werkzeug in einer versiegelten Kiste, eine Pistole oder ein Gewehr.
-- Eine **Wächtersäule** ist die einzige Quelle Königlicher Werkzeuge und die wichtigste für Experimentelle und Alien-Werkzeuge. Jede Säule eines Planeten gibt dasselbe Werkzeug, also zählt ein Planet einmal, wie viele dort auch stehen.
+- Eine **Wächtersäule** ist die einzige Quelle Exotischer Werkzeuge und die wichtigste für Experimentelle und Alien-Werkzeuge. Jede Säule eines Planeten gibt dasselbe Werkzeug, also zählt ein Planet einmal, wie viele dort auch stehen.
 
 Jetzt kommt der Haken. Ein Waffenschrank enthält nicht ein festes Werkzeug, und das gilt auch für die Waffenschränke der Station. Was er anbietet, hängt davon ab, wo im System du deine Spielsitzung beginnst: auf einem seiner Planeten oder auf der Raumstation. Also ist jede Quelle in Wahrheit eine Handvoll verschiedener Chancen, und jedes System kommt auf etwa {{offersPerSystem}} davon.
 
@@ -67,7 +67,7 @@ Hier ist, was übrig bleibt, Typ für Typ, gezählt in einem Voxel: Familien ble
 
 <!-- widget:types -->
 
-Sieh dir die Zeile Königlich unter den [Multiwerkzeug-Typen](/guides/multitool-types) an. Eine Säule zahlt etwa einmal in {{royalOneIn}} ein Königliches aus, was großzügig klingt, aber ein Planet gibt ein Säulen-Werkzeug gegen Tausende Shops und Monolithen. Königliche Werkzeuge sind selten, weil Säulen es sind.
+Sieh dir die Zeile Exotisch unter den [Multiwerkzeug-Typen](/guides/multitool-types) an. Eine Säule zahlt etwa einmal in {{royalOneIn}} ein Exotisches aus, was großzügig klingt, aber ein Planet gibt ein Säulen-Werkzeug gegen Tausende Shops und Monolithen. Exotische Werkzeuge sind selten, weil Säulen es sind.
 
 [Stäbe](/guides/staffs) stehen nicht in dieser Tabelle. Ein Werkzeug wartet darauf, dass du es findest, während ein Stab nicht existiert, bis du ihn baust, und jedes Terminal kann sieben bauen, einen für jeden Kopf. Mit den anderen gezählt würden sie alles überschwemmen, also bekommen sie eine eigene Tabelle.
 
@@ -105,9 +105,9 @@ Etwa {{toolSystems}} der Systeme enthalten kein Multiwerkzeug, das sich aufzufü
 
 Ein System mit sechs Multiwerkzeugen und zwei Schiffen zugleich ist selten, etwa {{fullOneIn}}. Das sind die Systeme, nach denen wir suchen, und selbst dann ist nicht immer eine volle Liste da. Die Liste auf einer Systemseite ist also kein typisches System. Sie ist eines der besten, die wir finden konnten.
 
-## Spielt die Galaxie eine Rolle?
+## Die Galaxie
 
-Für Werkzeuge und Wracks kaum: Ein System gibt in jedem Galaxietyp etwa dasselbe, und die kleinen Unterschiede unten liegen im Schwanken eines kleineren Blicks. Was sich wirklich ändert, sind die Planeten und die Wächter, wie [Galaxien](/guides/galaxies) zeigt.
+Für Werkzeuge und Wracks spielt die Galaxie kaum eine Rolle: Ein System gibt in jedem Galaxietyp etwa dasselbe, und die kleinen Unterschiede unten liegen im Schwanken eines kleineren Blicks. Was sich wirklich ändert, sind die Planeten und die Wächter, wie [Galaxien](/guides/galaxies) zeigt.
 
 <!-- widget:galaxies -->
 

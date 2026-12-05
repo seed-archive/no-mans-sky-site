@@ -48,7 +48,7 @@ Las recompensas de una edición o de una plataforma vienen de las opciones, en C
 
 ## 10. Singularidad
 
-*«Resuelve un misterio que deja huella en el tejido de la realidad.»* Desde junio de 2023. Una historia contada en peregrinaciones entre campos armónicos, reconstruyendo un constructo pieza a pieza: su cabeza, piernas, extremidades y caparazón, y las cinco semillas que lo despiertan, son sus recetas.
+*«Resuelve un misterio que deja huella en el tejido de la realidad.»* Desde junio de 2023. Una historia contada en peregrinaciones entre campos armónicos, reconstruyendo un constructo pieza a pieza: su cabeza, piernas, extremidades y caparazón, y las cinco semillas que lo despiertan, son sus fórmulas.
 
 ## 11. Navegantes
 
@@ -72,7 +72,7 @@ Las recompensas de una edición o de una plataforma vienen de las opciones, en C
 
 ## 16. La condena
 
-*«...viajar más allá de las fronteras y cruzar a un universo de inquietantes anomalías...»* Octubre de 2024, dos semanas. Los peligros de los planetas dieron paso a uno solo, la frontera, y los viajes se hacían solo por portal. Su final es el Guardián de la frontera, invocado con el Elixir de agua; los cuatro elixires son sus recetas. Dio el Heraldo de la Frontera y el Huevo brillante. La frontera y sus horrores volvieron con el [Comerciante abandonado](/guides/forsaken-trader).
+*«...viajar más allá de las fronteras y cruzar a un universo de inquietantes anomalías...»* Octubre de 2024, dos semanas. Los peligros de los planetas dieron paso a uno solo, la frontera, y los viajes se hacían solo por portal. Su final es el Guardián de la frontera, invocado con el Elixir de agua; los cuatro elixires son sus fórmulas. Dio el Heraldo de la Frontera y el Huevo brillante. La frontera y sus horrores volvieron con el [Comerciante abandonado](/guides/forsaken-trader).
 
 ## 17. Titán
 
@@ -84,7 +84,7 @@ Las recompensas de una edición o de una plataforma vienen de las opciones, en C
 
 ## 19. Corbeta
 
-*«Diseña, ensambla y mejora una nave habitable...»* Otoño de 2025. Sin comercio de naves: construías una corbeta bajo la presión de los centinelas y llegabas a la estación por el Enlace ascendente orbital, su única receta. Dio el Huevo de ratón mecánico.
+*«Diseña, ensambla y mejora una nave habitable...»* Otoño de 2025. Sin comercio de naves: construías una corbeta bajo la presión de los centinelas y llegabas a la estación por el Enlace ascendente orbital, su única fórmula. Dio el Huevo de ratón mecánico.
 
 ## 20. Breach
 
@@ -96,7 +96,7 @@ Las recompensas de una edición o de una plataforma vienen de las opciones, en C
 
 ## 22. Enjambre
 
-*«Ha surgido una nueva amenaza. El alma del viajero está fragmentada y algo terrible se cierne sobre el cielo...»* Desde mayo de 2026. Tres equipos, Real, Sabio y Tejedor, elegidos con un cuestionario, construyendo el Núcleo prismático contra la Colmena de vidrio; los ecos de cada equipo son sus recetas. Solo el equipo ganador conservó el núcleo. Dio el Desintegrador Avispa feroz.
+*«Ha surgido una nueva amenaza. El alma del viajero está fragmentada y algo terrible se cierne sobre el cielo...»* Desde mayo de 2026. Tres equipos, Real, Sabio y Tejedor, elegidos con un cuestionario, construyendo el Núcleo prismático contra la Colmena de vidrio; los ecos de cada equipo son sus fórmulas. Solo el equipo ganador conservó el núcleo. Dio el Desintegrador Avispa feroz.
 
 ## 23. Nuestro viaje continúa
 

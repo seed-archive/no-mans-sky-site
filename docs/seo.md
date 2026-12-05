@@ -110,15 +110,14 @@ ship-upgrades, organic-frigates, how-lucky-am-i.
 | `/tools/ships/organic-frigate-finder`                                       | living frigate parts, organic frigate parts                                                                      | organic frigate shapes; cosmic whale parts                               |
 | `/tools/ships/starship-finder`                                              | starship builder; exotic, solar, fighter, hauler, explorer, shuttle parts                 | squid exotic; exotic ship shapes; solar sail ship; starship builder      |
 | `/tools/finds/how-lucky-am-i`                                               | multitool rating                                                                          | is my multitool good; ship stats calculator; best staff stats            |
-| `/tools/recipes/refiner-recipes`                                            | refiner recipes                                                                           | portable refiner recipes; large refiner recipes; refiner loops           |
+| `/tools/recipes/crafting-recipes`                                           | crafting recipes; refiner recipes                                                         | what can I craft; portable refiner recipes; large refiner recipes        |
 | `/tools/recipes/cooking-recipes`                                            | cooking recipes                                                                           | nutrient processor recipes; food bonus; anomalous doughnut               |
-| `/tools/recipes/crafting-recipes`                                           | crafting recipes                                                                          | what can I craft; craftable items                                        |
 | best-selling-dishes                                                         | best selling food                                                                         | most valuable food; cooking for money                                    |
 | food-for-scanning                                                           | best food for scanning                                                                    | anomalous doughnut; fauna analysis rewards; scan bonus food              |
 | food-for-hazards                                                            | food for hazard protection                                                                | cold resistance food; radiation food                                     |
 | refiner-loops                                                               | refiner loops                                                                             | chlorine loop; gold refiner loop; di-hydrogen jelly loop                 |
 | refining-for-money                                                          | what to refine for money                                                                  | refining for profit; how to get nanites from a refiner                   |
-| galaxies                                                                    | best galaxy                                                                               | harsh, lush galaxy; galaxy types                                         |
+| galaxies                                                                    | galaxy types (Search Console, 2026-12-05: by far the page's most searched words)         | best galaxy; how many galaxies; galaxy list; harsh, lush galaxy          |
 | where-to-look                                                               | where to find multitools                                                                  | galaxy core or rim; uncharted systems                                    |
 | systems                                                                     | star system types                                                                         | star colour; how many planets                                            |
 | economy                                                                     | wealthy system                                                                            | economy and class S; pirate system                                       |
@@ -157,6 +156,24 @@ ship-upgrades, organic-frigates, how-lucky-am-i.
 | each quest (`/quests/<slug>`)                                               | the quest's name and "rewards"                                                            | the quest's steps; the item it gives                                     |
 | the merchant guides of Stations (forsaken-trader … anomaly-module-merchant) | what the merchant sells                                                                   | its stock; what it takes in trade; where it stands                       |
 
+### Titles that say the query
+
+A guide's title is `<title> in No Man's Sky` (`archive.guideTitle`), or, for a page in `QUESTION_TITLES` of
+`app/[lang]/guides/[group]/[slug]/page.tsx`, the message `guideQuestion.<slug>`: the words players search the page
+for. The pages there: freighters, multitool-classes, ship-classes, interceptors, living-ships,
+technology-merchants, freighter-modules, galaxies, where-to-look, staffs, economy, forsaken-trader,
+freighter-technology, scrap-dealer, galactic-trade-terminal, autophage-merchant, races. A merchant's says "where to
+find it and what it sells"; galaxies names the four galaxy types.
+
+A quest's title is one shape for every quest, the message `archive.questTitle`: "<quest>: how to start it, every
+step and the rewards in No Man's Sky", what its page answers under "How it starts", "The steps" and its items. The
+two pages of the section that are no quest, `puzzles` and `expeditions` (`PLAIN_TITLES` in
+`app/[lang]/quests/[slug]/page.tsx`), keep the plain title.
+
+A page's description is its `fact`, written by the No Man's Sky generator; it starts with what the query asks
+(where a merchant stands, the galaxy types) and is 160 characters or fewer in every language
+(`test/index-lines.test.ts`).
+
 ### The game's name
 
 The shared rule (once a page, in the `<title>`) came from this section on 2026-11-11, when the quest and merchant pages
@@ -184,8 +201,8 @@ modules, ship types, frigates' boosts, space stations' other merchants).
   Gauntlet, `#every-exosuit-module`).
 - **An item's home** (the coordinator, 2026-11-30; the portal's `docs/crafting.md`, Pages). The section has no item
   database, so an item's home is the recipe page of the station that makes it the most ways, the refiner first, then
-  the Nutrient Processor, then crafting by hand on a tie: `/tools/<group>/<station>-recipes?want=<id>` opens that
-  page with the search on the item's recipes (`homePath` in `lib/crafting.ts`). An item no recipe makes has no home and its card no
+  the Nutrient Processor, then crafting by hand on a tie: the page that lists that station, `?want=<id>`, opens it
+  at that station with the search on the item's recipes (`homePath` in `lib/crafting.ts`). An item no recipe makes has no home and its card no
   link. Every card and every item of a guide's recipe tree leads there; the query never changes the page's canonical.
 - **The prefix and the anchors here.** `withBase` in `lib/archive/content.ts` prefixes the links and pictures of the
   Markdown, `BASE_PATH` the sprites, renders, galaxy pictures, placeholders, and the builders' folders; `anchorHeadings`

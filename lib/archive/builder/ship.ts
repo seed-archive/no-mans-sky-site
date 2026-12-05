@@ -20,6 +20,9 @@ export type ShipModule = {
   // The ship's groups, written by the generator; the page walks them over the tree
   // of `parts.json` (lib/archive/builder/tree.ts).
   groups: PartGroup[];
+  // The game's Id of every part of the lists that share only some Ids, written by
+  // the generator (`<ship>-ids.json`); absent on a ship with none.
+  ids?: Record<string, string>;
   // Layers of their own drawn on every ship, outside the tree, each left out where
   // a pick names `unless`: the Interceptor's landing gear gives way to its walker
   // legs.

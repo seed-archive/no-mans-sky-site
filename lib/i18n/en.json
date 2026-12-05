@@ -3,6 +3,10 @@
     "crafting": {
       "amount": "{unit, select, kg {{n} kg} kgs {{n} kg/s} nutrition {{n} nutrition} other {×{n}}}",
       "oneOf": "One of",
+      "short": "Short",
+      "full": "Full",
+      "result": "Result",
+      "ingredients": "Ingredients",
       "kept": "Not used up",
       "material": "Changes the product",
       "byproducts": "On the way you also get",
@@ -152,6 +156,7 @@
     "tourTools": "The ship pages show every Interceptor, freighter, and living ship shape (searching for a system is not built yet), and How lucky am I? scores a multitool or a ship you found.",
     "tools": "Tools",
     "guideTitle": "{title} in No Man's Sky",
+    "questTitle": "{title}: how to start it, every step and the rewards in No Man's Sky",
     "groupTitle": "{title} guides for No Man's Sky",
     "groupDescription": "{title} in No Man's Sky: {pages}.",
     "toolsShips": "Ship builders",
@@ -183,10 +188,10 @@
     "globeFilterOff": "Colour filter off. Click to see the planet as on its ground",
     "globeFilterOn": "The planet's colour filter, as on its ground. Click to turn it off",
     "luckCalculator": "How lucky am I?",
-    "refinerRecipes": "Refiner recipes",
     "cookingRecipes": "Nutrient Processor recipes",
-    "craftingRecipes": "Crafting recipes",
+    "craftingRecipes": "Crafting and refiner recipes",
     "noteLucky": "Found one of your own? <lucky>How lucky am I?</lucky> scores it from 0 to 100.",
+    "noteLuckyItem": "How rare is this one? <lucky>How lucky am I?</lucky> opens with it filled in and scores it from 0 to 100.",
     "noteFinder": "The <finder>Sentinel Interceptors</finder> page shows every form an Interceptor can take.",
     "noteGalaxy": "What the type of a galaxy changes is under <galaxies>galaxies</galaxies>.",
     "noteGrades": "How rare these letters are is under <grades>creature grades</grades>.",
@@ -516,30 +521,29 @@
     "galaxy": "Galaxies"
   },
   "kindLine": {
-    "galaxy": "<link>Galaxies</link>: every galaxy with its type and the star systems listed in it.",
-    "system": "<link>Star systems</link> of the listed finds: their star, economy, and space station.",
-    "planet": "<link>Planets</link> of those systems: biome, Sentinels, resources, and what each holds.",
-    "ship": "<link>Crashed ships</link> with four adjacent supercharged slots, with the portal glyphs and coordinates of each wreck.",
-    "tool": "<link>Multitools</link> and staffs with four adjacent supercharged slots at class S.",
-    "creature": "<link>Creatures</link> you can adopt whose three grades are S."
+    "galaxy": "Every galaxy with its type, and the star systems listed in it.",
+    "system": "The star systems of the listed finds, with their star, economy, and space station.",
+    "planet": "The planets of those systems, with their biome, Sentinels, resources, and what each holds.",
+    "ship": "Wrecks with four adjacent supercharged slots, with the portal glyphs and coordinates of each.",
+    "tool": "Every multitool and staff with four adjacent supercharged slots at class S.",
+    "creature": "The ones you can adopt whose three grades are S."
   },
   "toolLine": {
-    "interceptor-finder": "<link>Sentinel Interceptors</link>: put one together from every part the game can give it.",
-    "capital-freighter-finder": "<link>Capital freighters</link>: every shape a capital freighter can take.",
-    "freighter-finder": "<link>Regular freighters</link>: every shape a regular freighter can take.",
-    "living-ship-finder": "<link>Living ships</link>: every shape a living ship can take.",
-    "organic-frigate-finder": "<link>Organic frigates</link>: every shape the cosmic whale can take.",
-    "starship-finder": "<link>Starships</link>: every shape of every ship type, exotic, solar, Fighter, hauler, explorer, and shuttle.",
-    "how-lucky-am-i": "<link>How lucky am I?</link> A score from 0 to 100 for a multitool, a staff, or a ship you found.",
-    "refiner-recipes": "<link>Refiner recipes</link>: what the Portable, Medium, and Large Refiner make.",
-    "cooking-recipes": "<link>Nutrient Processor recipes</link>: every dish, and the bonus it gives in the Nutrient Ingestor.",
-    "crafting-recipes": "<link>Crafting recipes</link>: everything you craft by hand.",
-    "planet-globe": "<link>Planet globe</link>: turn a planet of the Database, with every find marked where it stands."
+    "interceptor-finder": "Put one together from every part the game can give it.",
+    "capital-freighter-finder": "Every shape a capital freighter can take.",
+    "freighter-finder": "Every shape a regular freighter can take.",
+    "living-ship-finder": "Every shape a living ship can take.",
+    "organic-frigate-finder": "Every shape the cosmic whale can take.",
+    "starship-finder": "Every shape of every ship type: exotic, solar, Fighter, hauler, explorer, and shuttle.",
+    "how-lucky-am-i": "A score from 0 to 100 for a multitool, a staff, or a ship you found.",
+    "crafting-recipes": "What the Portable, Medium, and Large Refiner make, and everything you craft by hand.",
+    "cooking-recipes": "Every dish, and the bonus it gives in the Nutrient Ingestor.",
+    "planet-globe": "Turn a planet of the Database, with every find marked where it stands."
   },
   "menuLine": {
-    "page": "<link>{title}</link>: {fact}",
+    "page": "{fact}",
     "database": "Every find the guides lead to, with the star systems, planets, and galaxies that hold it.",
-    "guides": "Where to look for the best item, from the largest thing to the smallest: which galaxy, which system, which planet, and what multitools, ships, and creatures it can hold.",
+    "guides": "Where to look for the best item, from the largest to the smallest: which galaxy, system, and planet, and what multitools, ships, and creatures it holds.",
     "quests": "What each quest gives and how to pass it, from the puzzle answers to the main story chains.",
     "tools": "Give a tool what you know, and it gives back the rest: the shape a ship can take, how lucky a find is, or what a recipe needs.",
     "toolGroup": {
@@ -705,7 +709,24 @@
     "showVariants": "{count, plural, one {Show # more variant} other {Show # more variants}}",
     "hideVariants": "Hide the other variants",
     "expeditions": "Include expedition-only recipes ({count})",
-    "expedition": "Expedition {number}"
+    "expedition": "Expedition {number}",
+    "station": "Station",
+    "seconds": "{seconds, number} s a batch",
+    "minutes": "{minutes, number} min a batch",
+    "slot": "Slot {number}",
+    "wanted": "What you want to make",
+    "clear": "Clear",
+    "count": "{count, plural, one {# recipe} other {# recipes}}",
+    "ingredients": "Ingredients",
+    "result": "Item",
+    "madeFrom": "Made from",
+    "assembly": "Assembly steps",
+    "usedIn": "Used in",
+    "showMade": "Show these recipes",
+    "showUsed": "Show recipes with it",
+    "more": "and {count} more",
+    "close": "Close",
+    "needs": "These ingredients need a {refiner} Refiner or a larger one."
   },
   "languageNotice": {
     "text": "This page is also in English.",
@@ -757,12 +778,8 @@
       "description": "Every No Man's Sky Nutrient Processor recipe, filtered by ingredient or dish, with each dish's sell value and its bonus in the Nutrient Ingestor."
     },
     "crafting-recipes": {
-      "title": "No Man's Sky crafting recipes: everything you craft by hand — Seed Archive",
-      "description": "Every No Man's Sky crafting recipe, filtered by the parts you hold or the item you need, with each item's sell value."
-    },
-    "refiner-recipes": {
-      "title": "No Man's Sky refiner recipes: Portable, Medium, and Large — Seed Archive",
-      "description": "Every No Man's Sky refiner recipe, filtered by the ingredients you hold or the item you want, with the refiner each one needs."
+      "title": "No Man's Sky crafting and refiner recipes: by hand, Portable, Medium, and Large — Seed Archive",
+      "description": "Every No Man's Sky crafting and refiner recipe, filtered by station, by the ingredients you hold, or by the item you need, with each item's sell value."
     },
     "capital-freighter-finder": {
       "title": "No Man's Sky capital freighters: every capital freighter shape — Seed Archive",
@@ -821,11 +838,16 @@
     "living-ships": "How to get a living ship in No Man's Sky",
     "technology-merchants": "Technology merchants: where to buy class S upgrade modules in No Man's Sky",
     "freighter-modules": "How to farm class S freighter modules in No Man's Sky",
-    "galaxies": "Which galaxy is best in No Man's Sky",
+    "galaxies": "Galaxy types in No Man's Sky: Normal, Lush, Harsh, Empty and which is best",
     "where-to-look": "Where in a galaxy to look for class S items",
     "staffs": "Which staff head to pick in No Man's Sky",
     "economy": "Wealthy systems and economy in No Man's Sky",
-    "forsaken-trader": "Forsaken Trader and Haunting Mementos: where to find them in No Man's Sky"
+    "forsaken-trader": "Forsaken Trader and Haunting Mementos: where to find them in No Man's Sky",
+    "freighter-technology": "Freighter technology upgrades: hyperdrive and expedition modules in No Man's Sky",
+    "scrap-dealer": "Scrap Dealer: where to find him and what he sells in No Man's Sky",
+    "galactic-trade-terminal": "Galactic Trade Terminal: where to find one and what it sells in No Man's Sky",
+    "autophage-merchant": "Autophage Synthesis Terminal: where to find it and what it sells in No Man's Sky",
+    "races": "Races: Gek, Korvax and Vy'keen, and what each changes in No Man's Sky"
   },
   "recordMeta": {
     "page": "{title} in No Man's Sky — Seed Archive",

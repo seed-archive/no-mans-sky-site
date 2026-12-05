@@ -105,9 +105,9 @@ About {{toolSystems}} of systems hold no multitool worth listing, and {{noShipSy
 
 A system with six multitools and two ships at once is rare, about {{fullOneIn}}. Those are the systems we go looking for, and even then a full list is not always there. So the list on a system page is not a typical system. It is one of the best we could find.
 
-## Does the galaxy matter?
+## The galaxy
 
-For tools and wrecks, not much: a system gives about the same in each type of galaxy, and the small differences below are within the wobble of a smaller look. The planets and the Sentinels are what really change, as [galaxies](/guides/galaxies) shows.
+For tools and wrecks the galaxy matters little: a system gives about the same in each type of galaxy, and the small differences below are within the wobble of a smaller look. The planets and the Sentinels are what really change, as [galaxies](/guides/galaxies) shows.
 
 <!-- widget:galaxies -->
 

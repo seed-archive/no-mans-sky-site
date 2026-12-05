@@ -1,4 +1,5 @@
 import groups from "@/lib/archive/shuttle-groups.json";
+import ids from "@/lib/archive/shuttle-ids.json";
 import type { PartGroup } from "@/lib/archive/builder/parts";
 import type { ShipModule } from "@/lib/archive/builder/ship";
 import { BASE_PATH } from "@/lib/site";
@@ -13,6 +14,9 @@ export const SHUTTLE: ShipModule = {
   folder: `${BASE_PATH}/shuttle`,
   format: "grey",
   groups: groups as PartGroup[],
+  // Its cockpit accessories and sub-wings share only some Ids, so the page walks
+  // them by the game's Ids.
+  ids,
   always: [],
   label: "archive.shuttleShip",
 };

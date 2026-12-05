@@ -2,7 +2,11 @@
 
 **Was kann der Roamer tragen?** Der Roamer, der sechsrädrige Buggy, nimmt jedes Modul für Land-Exo-Fahrzeuge auf, 28 Technologieplätze davon, und Upgrade-Module von vier Arten von C bis S: Bordkanone, Exo-Fahrzeug-Minenlaser, Exo-Fahrzeug-Booster und Fusionsantrieb.
 
-Roamer, Nomad, Pilger und Koloss teilen sich ihre Upgrade-Module und den größten Teil ihrer Technologie; was sie unterscheidet, ist der Platz. Die [Nautilon](/guides/nautilon-modules) unter Wasser und der [Minotaurus](/guides/minotaur-modules) auf Beinen haben eigene Sätze. Jeder Wert ist so angegeben, wie die Karte des Moduls ihn druckt.
+Roamer, Nomad, Pilger und Koloss teilen sich ihre Upgrade-Module und den größten Teil ihrer Technologie; was sie unterscheidet, sind der Platz und wie sie fahren. Die [Nautilon](/guides/nautilon-modules) unter Wasser und der [Minotaurus](/guides/minotaur-modules) auf Beinen haben eigene Sätze. Jeder Wert ist so angegeben, wie die Karte des Moduls ihn druckt.
+
+## Tempo und Fahrverhalten
+
+Der Roamer liegt in der Mitte der vier: langsamer als Pilger und Nomad, schneller als der Koloss, und er lenkt weniger scharf als die beiden Bikes. Sein Boost hält länger als bei den anderen drei.
 
 ## Jedes Roamer-Modul
 
