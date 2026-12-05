@@ -57,7 +57,7 @@ exocraft), and **who comes with you** (creatures). Each item group runs find →
 player who stops at any page knows the next step. Each guide's closing sentence leads to the next guide of the menu, and
 the last group's last guide leads back to `/about`.
 
-The menu (2026-11-14), as the No Man's Sky generator writes it into `statistics-menu.json`:
+The menu, as the No Man's Sky generator writes it into `statistics-menu.json`:
 
 | Group      | Guides, in order                                                                                                                                                                                 |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -68,14 +68,13 @@ The menu (2026-11-14), as the No Man's Sky generator writes it into `statistics-
 | Multitools | multitool-types, multitool-classes, multitool-stats, multitool-upgrades, figures, square, supercharged-slots, best-multitools, staffs, multitool-modules                                         |
 | Ships      | ship-types, ship-classes, ship-stats, ship-upgrades, ship-figures, ship-square, interceptors, best-interceptors, interceptor-prices, living-ships, starship-modules, corvettes, corvette-modules |
 | Freighters | freighters, dreadnoughts, freighter-modules, frigates, organic-frigates, sentinel-capital-ship, freighter-technology                                                                             |
-| Exosuit    | exosuit-modules                                                                                                                                                                                  |
-| Exocraft   | roamer-, nomad-, pilgrim-, colossus-, nautilon-, minotaur-modules                                                                                                                                |
+| Exosuit and exocraft | exosuit-modules, then roamer-, nomad-, pilgrim-, colossus-, nautilon-, minotaur-modules                                                                                                |
 | Creatures  | creature-roles, creature-grades, creature-stats, best-creatures, creature-affinity, battle-moves                                                                                                 |
 | Crafting   | farming, best-selling-dishes, food-for-scanning, food-for-hazards, refiner-loops, refining-for-money                                                                                             |
 
-**Exosuit and Exocraft stay two groups** (the owner, 2026-11-07): a merge would move their paths; if made later, it needs
-redirects of `/guides/exosuit`, `/guides/exocraft`, and every guide under them. `frigate-traits` was merged into
-`frigates` and redirects to `frigates#frigate-traits`.
+**Exosuit and exocraft are one group** (the owner, 2026-12-06): no group holds one page, and a group is a divider
+only, so the join moved no address ([menu.md](menu.md)). `frigate-traits` was merged into `frigates` and redirects to
+`frigates#frigate-traits`.
 
 **Open.**
 

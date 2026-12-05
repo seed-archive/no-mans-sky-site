@@ -157,10 +157,6 @@
     "tools": "Werkzeuge",
     "guideTitle": "{title} in No Man's Sky",
     "questTitle": "{title} in No Man's Sky: so startest du, alle Schritte und Belohnungen",
-    "toolsShips": "Schiffsbaukasten",
-    "toolsFinds": "Deine Funde",
-    "toolsRecipes": "Rezepte",
-    "toolsPlanets": "Planeten",
     "interceptorFinder": "Wächter-Abfangjäger",
     "capitalFreighterFinder": "Großfrachter",
     "freighterFinder": "Gewöhnliche Frachter",
@@ -543,13 +539,13 @@
     "database": "Jeder Fund, zu dem die Ratgeber führen, mit den Sternensystemen, Planeten und Galaxien, die ihn enthalten.",
     "guides": "Wo du das beste Stück suchst, vom Größten zum Kleinsten: welche Galaxie, welches System, welcher Planet, und welche Werkzeuge, Schiffe und Kreaturen dort sind.",
     "quests": "Was jede Mission gibt und wie du sie schaffst, von den Antworten der Rätsel bis zu den Ketten der Hauptgeschichte.",
-    "tools": "Gib einem Werkzeug, was du weißt, und es gibt dir den Rest: die Formen eines Schiffs, wie viel Glück ein Fund hat oder was ein Rezept braucht.",
-    "toolGroup": {
-      "ships": "Bau ein Schiff aus jedem Teil, das das Spiel ihm geben kann, und sieh jede Form seines Typs.",
-      "finds": "Bewerte deinen Fund gegen alles, was das Spiel hätte geben können.",
-      "recipes": "Was die Raffinerien, der Nährstoffprozessor und die Herstellung von Hand machen, und was jedes Rezept braucht.",
-      "planets": "Ein Planet der Datenbank zum Drehen, jeder Fund dort markiert, wo er steht."
-    }
+    "tools": "Gib einem Werkzeug, was du weißt, und es gibt dir den Rest: die Formen eines Schiffs, wie viel Glück ein Fund hat oder was ein Rezept braucht."
+  },
+  "menuGroup": {
+    "story": "Geschichte",
+    "base": "Basis und Forschung",
+    "sideStories": "Nebengeschichten",
+    "expeditions": "Expeditionen und Rätsel"
   },
   "affinity": {
     "tropical": "Tropisch",

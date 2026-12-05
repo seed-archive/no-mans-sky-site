@@ -274,13 +274,7 @@
       {
         "slug": "exosuit-modules",
         "title": "exosuit-modules.exosuit-modules-473101"
-      }
-    ],
-    "slug": "exosuit",
-    "title": "menu.exosuit"
-  },
-  {
-    "pages": [
+      },
       {
         "slug": "roamer-modules",
         "title": "roamer-modules.roamer-modules-f4252a"
@@ -306,8 +300,8 @@
         "title": "minotaur-modules.minotaur-modules-ef0805"
       }
     ],
-    "slug": "exocraft",
-    "title": "menu.exocraft"
+    "slug": "exosuit-and-exocraft",
+    "title": "menu.exosuit-and-exocraft"
   },
   {
     "pages": [

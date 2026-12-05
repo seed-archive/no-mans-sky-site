@@ -157,10 +157,6 @@
     "tools": "Tools",
     "guideTitle": "{title} in No Man's Sky",
     "questTitle": "{title}: how to start it, every step and the rewards in No Man's Sky",
-    "toolsShips": "Ship builders",
-    "toolsFinds": "Your finds",
-    "toolsRecipes": "Recipes",
-    "toolsPlanets": "Planets",
     "interceptorFinder": "Sentinel Interceptors",
     "capitalFreighterFinder": "Capital freighters",
     "freighterFinder": "Regular freighters",
@@ -543,13 +539,13 @@
     "database": "Every find the guides lead to, with the star systems, planets, and galaxies that hold it.",
     "guides": "Where to look for the best item, from the largest to the smallest: which galaxy, system, and planet, and what multitools, ships, and creatures it holds.",
     "quests": "What each quest gives and how to pass it, from the puzzle answers to the main story chains.",
-    "tools": "Give a tool what you know, and it gives back the rest: the shape a ship can take, how lucky a find is, or what a recipe needs.",
-    "toolGroup": {
-      "ships": "Put a ship together from every part the game can give it, and see every shape its type can take.",
-      "finds": "Score what you found against everything the game could have given.",
-      "recipes": "What the refiners, the Nutrient Processor, and crafting by hand make, and what each recipe needs.",
-      "planets": "A planet of the Database to turn, with every find marked where it stands."
-    }
+    "tools": "Give a tool what you know, and it gives back the rest: the shape a ship can take, how lucky a find is, or what a recipe needs."
+  },
+  "menuGroup": {
+    "story": "Story",
+    "base": "Base and research",
+    "sideStories": "Side stories",
+    "expeditions": "Expeditions and puzzles"
   },
   "affinity": {
     "tropical": "Tropical",
