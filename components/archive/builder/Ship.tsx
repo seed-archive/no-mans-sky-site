@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Box from "@mui/material/Box";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useIntl } from "react-intl";
 
 import {
   buildStage,
   drawShip,
   paintTexture,
-  type Stage,
 } from "@/components/archive/builder/stage";
 import type { Painted } from "@/lib/archive/builder/paint";
 import type { ShipModule } from "@/lib/archive/builder/ship";
@@ -36,10 +36,46 @@ export function Ship(props: {
   const { folder } = ship;
   const intl = useIntl();
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [stage, setStage] = useState<Stage | null>(null);
   const [hover, setHover] = useState(NOT_A_GROUP);
-  const [texture, setTexture] = useState<ImageData | null>(null);
-  const [tone, setTone] = useState<ImageData | null>(null);
+  // The ship's pictures, read from the server through TanStack Query (the
+  // `react` rule, Server data); a new stage or paint keeps the last one shown
+  // until it is made.
+  const layers = useMemo(
+    () => layersOf(ship, core, assignment),
+    [ship, core, assignment],
+  );
+  const stageQuery = useQuery({
+    queryKey: ["ship-stage", folder, layers],
+    queryFn: () => buildStage(ship, parts, layers),
+    placeholderData: keepPreviousData,
+    staleTime: Infinity,
+    retry: false,
+  });
+  const textureQuery = useQuery({
+    queryKey: ["ship-paint", folder, painted],
+    queryFn: () => paintTexture(folder, painted!),
+    enabled: painted !== null,
+    placeholderData: keepPreviousData,
+    staleTime: Infinity,
+    retry: false,
+  });
+  const toneQuery = useQuery({
+    queryKey: ["ship-tone", folder],
+    queryFn: () => paintTexture(folder, ship.paint!.tone),
+    enabled: Boolean(ship.paint),
+    staleTime: Infinity,
+    retry: false,
+  });
+  const stage = stageQuery.data ?? null;
+  const texture = textureQuery.data ?? null;
+  const tone = toneQuery.data ?? null;
+  const failed =
+    stageQuery.isError || textureQuery.isError || toneQuery.isError;
+  useEffect(() => {
+    if (failed) {
+      onFail();
+    }
+  }, [failed, onFail]);
   const activeIndex = core.groups.findIndex((row) => row.id === active);
   // The last paint stays until the next one is made.
   const shown = painted === null ? null : texture;
@@ -52,44 +88,6 @@ export function Ship(props: {
     }
     return branchOf(core, core.groups[activeIndex]);
   }, [core, stage, activeIndex]);
-
-  useEffect(() => {
-    if (!ship.paint) {
-      return;
-    }
-    void paintTexture(folder, ship.paint.tone).then(setTone).catch(onFail);
-  }, [folder, ship.paint, onFail]);
-
-  useEffect(() => {
-    let current = true;
-    void buildStage(ship, parts, layersOf(ship, core, assignment))
-      .then((built) => {
-        if (current) {
-          setStage(built);
-        }
-      })
-      .catch(onFail);
-    return () => {
-      current = false;
-    };
-  }, [folder, ship, parts, core, assignment, onFail]);
-
-  useEffect(() => {
-    if (painted === null) {
-      return;
-    }
-    let current = true;
-    void paintTexture(folder, painted)
-      .then((image) => {
-        if (current) {
-          setTexture(image);
-        }
-      })
-      .catch(onFail);
-    return () => {
-      current = false;
-    };
-  }, [folder, painted, onFail]);
 
   useEffect(() => {
     if (canvas.current && stage) {

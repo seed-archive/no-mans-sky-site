@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { useCallback, useMemo, useState } from "react";
 import { FormattedMessage } from "react-intl";
 import { useSnackbar } from "notistack";
 import Alert from "@mui/material/Alert";
@@ -18,7 +19,11 @@ import { Ship } from "@/components/archive/builder/Ship";
 import { SignIn } from "@/components/archive/builder/SignIn";
 import { INK, SURFACE } from "@/components/archive/builder/style";
 import { NO_PAINT, type Paint } from "@/lib/archive/builder/paint";
-import { chipNames, optionOf } from "@/lib/archive/builder/parts";
+import {
+  chipNames,
+  optionOf,
+  type PartChoice,
+} from "@/lib/archive/builder/parts";
 import type { ShipModule } from "@/lib/archive/builder/ship";
 import {
   choiceOf,
@@ -28,6 +33,15 @@ import {
   type Parts,
 } from "@/lib/archive/builder/tree";
 import { getBrowserSupabase } from "@/lib/db/supabase.browser";
+
+// The parts of a ship, written by the No Man's Sky generator into its folder.
+async function partsOf(folder: string): Promise<Parts> {
+  const response = await fetch(`${folder}/parts.json`);
+  if (!response.ok) {
+    throw new Error(`parts.json: ${response.status}`);
+  }
+  return response.json();
+}
 
 // Postgres's code for a unique violation: the same player asking the same form
 // again, which counts once (`search_requests_one_form`).
@@ -43,17 +57,47 @@ const UNIQUE_VIOLATION = "23505";
 export function Builder(props: { ship: ShipModule }) {
   const { ship } = props;
   const { paint: colours } = ship;
-  const [parts, setParts] = useState<Parts | null>(null);
   const { user } = useAuth();
   const { enqueueSnackbar } = useSnackbar();
+  // The ship's parts, read from the server through TanStack Query (the `react`
+  // rule, Server data).
+  const partsQuery = useQuery({
+    queryKey: ["ship-parts", ship.folder],
+    queryFn: () => partsOf(ship.folder),
+    staleTime: Infinity,
+    retry: false,
+  });
+  const parts = partsQuery.data ?? null;
   const [picks, setPicks] = useState<Assignment | null>(null);
   const [paint, setPaint] = useState<Paint>(NO_PAINT);
   const [active, setActive] = useState(ship.groups[0].id);
-  const [asked, setAsked] = useState(false);
   const [signIn, setSignIn] = useState(false);
+  // The search request, stored with the player (`search_requests`); asking the
+  // same form again counts once.
+  const request = useMutation({
+    mutationFn: async (form: { choice: PartChoice; paint: Paint }) => {
+      const supabase = getBrowserSupabase();
+      const result = user
+        ? await supabase?.from("search_requests").insert({
+            user_id: user.id,
+            kind: ship.kind,
+            choice: form.choice,
+            paint: form.paint,
+          })
+        : undefined;
+      if (!result || (result.error && result.error.code !== UNIQUE_VIOLATION)) {
+        throw new Error("search request");
+      }
+    },
+    onError: () => {
+      enqueueSnackbar(<FormattedMessage id="archive.unavailable" />, {
+        variant: "error",
+      });
+    },
+  });
   // A load that failed (the parts, a picture) puts a notice with a reload in place
-  // of the builder; each reload mounts the builder again, and a failed load has
-  // left the picture cache (stage.ts), so it is asked again.
+  // of the builder; a reload asks the parts again and mounts the picture again,
+  // whose failed queries then ask again.
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const fail = useCallback(() => setFailed(true), []);
@@ -91,19 +135,7 @@ export function Builder(props: { ship: ShipModule }) {
     ? picked
     : (fits.find((row) => row.title === picked.title) ?? fits[0]);
 
-  useEffect(() => {
-    void fetch(`${ship.folder}/parts.json`)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`parts.json: ${response.status}`);
-        }
-        return response.json();
-      })
-      .then((value: Parts) => setParts(value))
-      .catch(fail);
-  }, [ship.folder, attempt, fail]);
-
-  if (failed) {
+  if (failed || partsQuery.isError) {
     return (
       <Card variant="outlined" sx={{ p: 2, bgcolor: SURFACE, color: INK }}>
         <Alert
@@ -115,6 +147,7 @@ export function Builder(props: { ship: ShipModule }) {
               onClick={() => {
                 setFailed(false);
                 setAttempt((count) => count + 1);
+                void partsQuery.refetch();
               }}
             >
               <FormattedMessage id="archive.builderReload" />
@@ -135,29 +168,11 @@ export function Builder(props: { ship: ShipModule }) {
         spacing={2}
         onSubmit={(event: React.FormEvent) => {
           event.preventDefault();
-          void (async () => {
-            const supabase = getBrowserSupabase();
-            if (!user) {
-              setSignIn(true);
-              return;
-            }
-            const result = await supabase?.from("search_requests").insert({
-              user_id: user.id,
-              kind: ship.kind,
-              choice,
-              paint,
-            });
-            if (
-              !result ||
-              (result.error && result.error.code !== UNIQUE_VIOLATION)
-            ) {
-              enqueueSnackbar(<FormattedMessage id="archive.unavailable" />, {
-                variant: "error",
-              });
-              return;
-            }
-            setAsked(true);
-          })();
+          if (!user) {
+            setSignIn(true);
+            return;
+          }
+          request.mutate({ choice, paint });
         }}
       >
         <Box sx={{ minHeight: 200 }}>
@@ -214,12 +229,16 @@ export function Builder(props: { ship: ShipModule }) {
           <ColourTiles paint={colours} value={paint} onChange={setPaint} />
         ) : null}
         <Stack direction="row" sx={{ alignItems: "center", gap: 2 }}>
-          <Button type="submit" variant="contained" disabled={asked}>
+          <Button
+            type="submit"
+            variant="contained"
+            disabled={request.isPending || request.isSuccess}
+          >
             <FormattedMessage id="archive.finderSearch" />
           </Button>
         </Stack>
         {signIn && !user ? <SignIn /> : null}
-        {asked ? (
+        {request.isSuccess ? (
           <Alert severity="info">
             <FormattedMessage id="archive.searchRequestSoon" />
           </Alert>

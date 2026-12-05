@@ -1,6 +1,7 @@
 import type { BakeLayer, Painted } from "@/lib/archive/builder/paint";
 import type { Parts } from "@/lib/archive/builder/tree";
 import type { ShipModule } from "@/lib/archive/builder/ship";
+import { getQueryClient } from "@/lib/query-client";
 
 // The pictures of a builder in the browser, written by the No Man's Sky
 // generator. Each layer of a ship's folder holds the
@@ -74,22 +75,19 @@ async function imageOf(url: string) {
   return context.getImageData(0, 0, bitmap.width, bitmap.height);
 }
 
-// A load that fails leaves the cache, so the next picture asks again.
-function cached<T>(
-  cache: Map<string, Promise<T>>,
-  key: string,
-  load: () => Promise<T>,
-) {
-  let found = cache.get(key);
-  if (!found) {
-    found = load();
-    found.catch(() => cache.delete(key));
-    cache.set(key, found);
-  }
-  return found;
+// The pictures and baked textures are server data, so they live in the app's
+// TanStack Query cache (the `react` rule, Server data): loaded once a session,
+// kept while the page lives, and a load that failed is asked again by the next
+// caller. A layer counts its own tries, so Query retries none.
+function shared<T>(queryKey: unknown[], load: () => Promise<T>) {
+  return getQueryClient().fetchQuery({
+    queryKey,
+    queryFn: load,
+    staleTime: Infinity,
+    gcTime: Infinity,
+    retry: false,
+  });
 }
-
-const images = new Map<string, Promise<ImageData>>();
 
 // A layer tries again twice before it fails.
 const LAYER_TRIES = 3;
@@ -107,7 +105,7 @@ async function loadLayer(url: string, tries: number): Promise<ImageData> {
 
 function layerImage(folder: string, name: string) {
   const url = `${folder}/${encodeURIComponent(name)}.png`;
-  return cached(images, url, () => loadLayer(url, LAYER_TRIES));
+  return shared(["ship-layer", url], () => loadLayer(url, LAYER_TRIES));
 }
 
 // Lays the layers over each other: the nearest pixel wins, as on the ship.
@@ -180,8 +178,6 @@ export async function buildStage(
 
 const rgb = (hex: string) =>
   [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255);
-
-const textures = new Map<string, Promise<ImageData>>();
 
 // The texture of a paint, baked from its layers as the game bakes it
 // (`bakeTexture`, below).
@@ -320,8 +316,7 @@ function recolour(
 // A texture baked from `layers`, bottom first: the base layer replaces, each other
 // mixes over it by its alpha, in linear light.
 function bakeTexture(folder: string, layers: BakeLayer[]) {
-  const key = `${folder}:${JSON.stringify(layers)}`;
-  return cached(textures, key, () =>
+  return shared(["ship-texture", folder, layers], () =>
     Promise.all(
       layers.flatMap(({ map }) => [
         imageOf(`${folder}/layer-${map}.png`),

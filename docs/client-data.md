@@ -43,6 +43,24 @@ It takes each quoted string the English catalogue holds as an id, and each templ
 own list does not render `PageMessages` under its own path. A message a server component passes a client one as an
 id is beyond its reach. `next build` prints a missing one as `MISSING_TRANSLATION` while it renders the static pages.
 
+## Server data in the browser
+
+Server state lives only in TanStack Query (the `react` rule, Server data), in the one `QueryClient` of
+`lib/query-client.ts`:
+
+- Reads are `useQuery`: the Database's lists, records and tabs, the home page's feed, and each ship builder's parts
+  (`["ship-parts", folder]`), stage, paint and tone (`components/archive/builder/Ship.tsx`, `PartTiles.tsx`).
+- The builders' pictures and baked textures, read outside React in `components/archive/builder/stage.ts`, go through the
+  same client's `fetchQuery` (`["ship-layer", url]`, `["ship-texture", folder, layers]`), kept for the page's life; a
+  failed load is asked again by the next caller.
+- Writes are `useMutation`: a like (`LikeButton`), a screenshot (`PictureUpload`), a builder's search request
+  (`Builder`, `search_requests`).
+- A builder's failed load shows its notice with a reload, which asks the parts again and mounts the picture again.
+
+`test/server-state.test.ts` reads every module a page may send to the browser. It fails on a module that calls
+`fetch` or the browser's Supabase client without Query, on a request inside an effect, and on a module's own `Map` of
+promises.
+
 ## The check
 
 `test/client-boundary.test.ts` follows every page's and layout's static imports. It fails when a client module reaches
