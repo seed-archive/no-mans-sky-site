@@ -17,6 +17,16 @@ import { localPath, type Language } from "@/lib/i18n/languages";
 import { messageOf } from "@/lib/i18n/messages";
 import { menuText } from "@/lib/i18n/statistics";
 
+// The footer's guides: one link a group, to its first guide under that guide's
+// name, since a group has no page of its own; built here so the client footer
+// gets two strings a link and no menu file.
+export function footerGuides(language: Language) {
+  return statisticsMenu.map((group) => ({
+    href: guidePath(group.pages[0].slug),
+    label: menuText(language, group.pages[0].title),
+  }));
+}
+
 // A guide's or a quest's line on an index is `menuLine.page` (`{fact}`), the
 // page's own fact from the catalogue, so the index and the page's description
 // share one sentence (the coordinator, 2026-11-30); the index draws the page's

@@ -1,4 +1,5 @@
 import { FREIGHTER_PAINT } from "@/lib/archive/freighter-paint";
+// The whole file, in the browser: the builder draws every part of its ship.
 import groups from "@/lib/archive/capital-freighter-groups.json";
 import type { PartGroup } from "@/lib/archive/builder/parts";
 import type { ShipModule } from "@/lib/archive/builder/ship";

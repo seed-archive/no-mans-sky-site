@@ -123,6 +123,24 @@ describe("data the browser receives", () => {
     expect(sent).toBe(RECIPE_PAGES.includes(entry));
   });
 
+  // A client module imports a whole data file only where the browser computes
+  // with all of it, and says so in a comment right above the import.
+  it.each(ENTRIES)("%s says why at every data file it sends", (entry) => {
+    const silent = [...browserModules(entry)].flatMap((file) => {
+      const lines = /\.tsx?$/.test(file) ? source(file).split("\n") : [];
+      return lines
+        .map((line, at) => ({ line, above: lines[at - 1] ?? "" }))
+        .filter(
+          ({ line, above }) =>
+            /^import .* from "[^"]+\.json";$/.test(line) &&
+            !/^\/\/ /.test(above) &&
+            !/^import .* from "[^"]+\.json";$/.test(above),
+        )
+        .map(({ line }) => `${file}: ${line}`);
+    });
+    expect(silent).toEqual([]);
+  });
+
   it("says why at the one browser import of the recipe book", () => {
     const lines = source(RECIPE_READER).split("\n");
     const at = lines.findIndex((line) =>

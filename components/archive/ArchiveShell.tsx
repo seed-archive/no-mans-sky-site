@@ -12,14 +12,11 @@ import type { PropsWithChildren, ReactNode } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import { HeaderLanguages } from "@/components/archive/HeaderLanguages";
-import { useText } from "@/components/archive/useText";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import game from "@/lib/archive/game.json";
 import { PAGE_KINDS } from "@/lib/archive/kinds";
-import statisticsMenu from "@/lib/archive/statistics-menu.json";
 import { kindPath, toolPath } from "@/lib/archive/paths";
 import { TOOLS } from "@/lib/archive/tools";
-import { guidePath, QUESTS_PATH, questPath } from "@/lib/archive/guides";
+import { QUESTS_PATH, questPath } from "@/lib/archive/guides";
 import { localPath } from "@/lib/i18n/languages";
 
 // `portal` marks a page of the domain's root (the shared legal pages): a plain link,
@@ -40,8 +37,9 @@ const FOOTER_QUESTS = [
 ] as const;
 
 // The sections in plain links, one column each, so a crawler reaches what the
-// menus hold.
-const COLUMNS: Column[] = [
+// menus hold: these before the guides' column, which the server gives
+// (`footerGuides`), and the rest after it.
+const BEFORE_GUIDES: Column[] = [
   {
     title: <FormattedMessage id="archive.game" />,
     links: [
@@ -80,15 +78,9 @@ const COLUMNS: Column[] = [
       label: <FormattedMessage id={`kinds.${kind}`} />,
     })),
   },
-  // One link a group of guides, to its first guide under that guide's name: a
-  // group has no page of its own.
-  {
-    title: <FormattedMessage id="archive.statistics" />,
-    links: statisticsMenu.map((group) => ({
-      href: guidePath(group.pages[0].slug),
-      label: group.pages[0].title,
-    })),
-  },
+];
+
+const AFTER_GUIDES: Column[] = [
   // The Quests section: the puzzle answers and the main story chains, then the
   // section's own page with every quest (the owner, 2026-11-14).
   {
@@ -113,18 +105,34 @@ const COLUMNS: Column[] = [
 // Air between the sticky bar and an anchor scrolled under it, pixels (our own choice).
 const ANCHOR_GAP = 8;
 
+// A link of the footer the server built, its label in the page's language.
+export type FooterLink = { href: string; label: string };
+
 export interface IArchiveShellProps {
   // The section's menu (`siteMenu`), built on the server in the page's language.
   menu: MenuItem[];
+  // The guides' column of the footer (`footerGuides`) and the game version the
+  // data comes from, read on the server so no data file reaches the browser.
+  guides: FooterLink[];
+  gameVersion: string;
 }
 
 export function ArchiveShell({
   menu,
+  guides,
+  gameVersion,
   children,
 }: PropsWithChildren<IArchiveShellProps>) {
   const language = useLanguage();
   const intl = useIntl();
-  const text = useText();
+  const columns: Column[] = [
+    ...BEFORE_GUIDES,
+    {
+      title: <FormattedMessage id="archive.statistics" />,
+      links: guides,
+    },
+    ...AFTER_GUIDES,
+  ];
   return (
     <Box
       sx={{
@@ -179,7 +187,7 @@ export function ArchiveShell({
             rowGap: 3,
           }}
         >
-          {COLUMNS.map((column, index) => (
+          {columns.map((column, index) => (
             <Stack key={index} spacing={0.75}>
               <Typography variant="subtitle2" component="h2">
                 {column.title}
@@ -193,9 +201,7 @@ export function ArchiveShell({
                   variant="body2"
                   underline="hover"
                 >
-                  {typeof link.label === "string"
-                    ? text(link.label)
-                    : link.label}
+                  {link.label}
                 </Link>
               ))}
             </Stack>
@@ -206,7 +212,7 @@ export function ArchiveShell({
           <Typography variant="body2" color="text.secondary">
             <FormattedMessage
               id="archive.gameVersion"
-              values={{ version: game.gameVersion }}
+              values={{ version: gameVersion }}
             />
           </Typography>
         </Container>
