@@ -21,8 +21,8 @@ const CATALOGUES = "lib/i18n/";
 // `recipes.json` (`docs/recipes.md`): the filter and the cards compute with all
 // of it. The guides draw recipe trees only through the lazy wrappers.
 const RECIPE_PAGES = [
-  "app/[lang]/tools/recipes/cooking-recipes/page.tsx",
-  "app/[lang]/tools/recipes/crafting-recipes/page.tsx",
+  "app/[lang]/tools/cooking-recipes/page.tsx",
+  "app/[lang]/tools/crafting-recipes/page.tsx",
 ];
 
 // The one module that imports `recipes.json` for the browser; the comment

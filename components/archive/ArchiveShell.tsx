@@ -19,7 +19,7 @@ import { PAGE_KINDS } from "@/lib/archive/kinds";
 import statisticsMenu from "@/lib/archive/statistics-menu.json";
 import { kindPath, toolPath } from "@/lib/archive/paths";
 import { TOOLS } from "@/lib/archive/tools";
-import { groupPath, QUESTS_PATH, questPath } from "@/lib/archive/guides";
+import { guidePath, QUESTS_PATH, questPath } from "@/lib/archive/guides";
 import { localPath } from "@/lib/i18n/languages";
 
 // `portal` marks a page of the domain's root (the shared legal pages): a plain link,
@@ -80,12 +80,13 @@ const COLUMNS: Column[] = [
       label: <FormattedMessage id={`kinds.${kind}`} />,
     })),
   },
-  // One link a group of guides, to the group's own page.
+  // One link a group of guides, to its first guide under that guide's name: a
+  // group has no page of its own.
   {
     title: <FormattedMessage id="archive.statistics" />,
     links: statisticsMenu.map((group) => ({
-      href: groupPath(group.slug),
-      label: group.title,
+      href: guidePath(group.pages[0].slug),
+      label: group.pages[0].title,
     })),
   },
   // The Quests section: the puzzle answers and the main story chains, then the
