@@ -4,18 +4,12 @@ import type { MenuItem } from "@seed-archive/ui/menu";
 
 import data from "@/lib/archive/statistics.json";
 import statisticsMenu from "@/lib/archive/statistics-menu.json";
-import {
-  groupPath,
-  guidePath,
-  QUESTS_PATH,
-  questPath,
-} from "@/lib/archive/guides";
+import { guidePath, QUESTS_PATH, questPath } from "@/lib/archive/guides";
 import { PAGE_KINDS } from "@/lib/archive/kinds";
 import {
   databasePath,
   kindPath,
   TOOLS_PATH,
-  toolGroupPath,
   toolPath,
 } from "@/lib/archive/paths";
 import { pageTopic } from "@/lib/archive/statistics";
@@ -23,21 +17,6 @@ import { TOOL_GROUPS } from "@/lib/archive/tools";
 import { localPath, type Language } from "@/lib/i18n/languages";
 import { messageOf } from "@/lib/i18n/messages";
 import { menuText } from "@/lib/i18n/statistics";
-
-// The entries from the menu's top down to the one at `href`, or none: the
-// way back of an index page, as `SectionIndex` draws it.
-export function menuPath(menu: MenuItem[], href: string): MenuItem[] {
-  for (const item of menu) {
-    if (item.href === href) {
-      return [item];
-    }
-    const below = menuPath(item.children ?? [], href);
-    if (below.length) {
-      return [item, ...below];
-    }
-  }
-  return [];
-}
 
 // A guide's or a quest's line on an index is `menuLine.page` (`{fact}`), the
 // page's own fact from the catalogue, so the index and the page's description
@@ -52,7 +31,9 @@ function pageValues(slug: string, language: Language) {
 // index page"): the header and every index page are built from it by
 // `@seed-archive/ui/menu`. Labels are in the page's language, every `href`
 // carries it, and each `line` is a message id of lib/i18n/<language>.json.
-// `tour` marks a section for the guided tour of /about.
+// `tour` marks a section for the guided tour of /about. A group of the guides
+// or the tools is a divider only, in `groups`: no page and no `href` (the
+// owner, 2026-12-06).
 export function siteMenu(language: Language): MenuItem[] {
   const href = (path: string) => localPath(language, path);
   const label = (id: string) => messageOf(language, id);
@@ -73,9 +54,8 @@ export function siteMenu(language: Language): MenuItem[] {
       href: href("/guides"),
       line: "menuLine.guides",
       tour: "statistics",
-      children: statisticsMenu.map((group) => ({
+      groups: statisticsMenu.map((group) => ({
         label: menuText(language, group.title),
-        href: href(groupPath(group.slug)),
         children: group.pages.map((page) => ({
           label: menuText(language, page.title),
           href: href(guidePath(page.slug)),
@@ -100,9 +80,8 @@ export function siteMenu(language: Language): MenuItem[] {
       href: href(TOOLS_PATH),
       line: "menuLine.tools",
       tour: "tools",
-      children: TOOL_GROUPS.map((group) => ({
+      groups: TOOL_GROUPS.map((group) => ({
         label: label(group.id),
-        href: href(toolGroupPath(group.slug)),
         line: `menuLine.toolGroup.${group.slug}`,
         children: group.tools.map((tool) => ({
           label: label(tool.id),

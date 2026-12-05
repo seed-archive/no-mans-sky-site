@@ -7,9 +7,10 @@ or what an item needs down to what he gathers.
 
 | Address | Stations | Component |
 |---|---|---|
-| `/tools/recipes/crafting-recipes` | the three refiners and crafting by hand | `components/archive/RecipeBook` with `stations={["refiner", "crafting"]}` |
-| `/tools/recipes/cooking-recipes` | the Nutrient Processor | the same, `stations={["cooking"]}` |
-| `/tools/recipes` | the group page that lists the two | `ToolGroupPage` |
+| `/tools/crafting-recipes` | the three refiners and crafting by hand | `components/archive/RecipeBook` with `stations={["refiner", "crafting"]}` |
+| `/tools/cooking-recipes` | the Nutrient Processor | the same, `stations={["cooking"]}` |
+
+The two stand under the Recipes group of the Tools menu, a divider only ([menu.md](menu.md)).
 
 The Nutrient Processor keeps a page of its own: it holds more recipes than the others together. The shape of both
 pages follows the portal's `docs/crafting.md` → The recipe tool, the same on every game's site. The old

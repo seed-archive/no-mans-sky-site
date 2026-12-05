@@ -12,7 +12,7 @@ import {
   TOPICS,
 } from "@/lib/archive/statistics";
 import { chartsOf } from "@/lib/archive/statistics-charts";
-import { groupOfGuide, groupPath, guidePath } from "@/lib/archive/guides";
+import { guidePath } from "@/lib/archive/guides";
 import { articleData } from "@/lib/archive/trail";
 import { messageOf } from "@/lib/i18n/messages";
 import {
@@ -21,9 +21,8 @@ import {
   pageLanguage,
   requireTranslation,
 } from "@/lib/i18n/page";
-import { menuText } from "@/lib/i18n/statistics";
 
-type Props = { params: Promise<{ group: string; slug: string }> };
+type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
@@ -51,14 +50,11 @@ const QUESTION_TITLES = new Set([
 ]);
 
 export function generateStaticParams() {
-  return TOPICS.map((topic) => ({
-    group: groupOfGuide(topic.slug)?.slug ?? "",
-    slug: topic.slug,
-  }));
+  return TOPICS.map((topic) => ({ slug: topic.slug }));
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { group, slug } = await props.params;
+  const { slug } = await props.params;
   const language = await pageLanguage();
   const topic = topicOf(slug, language);
   const named = QUESTION_TITLES.has(slug)
@@ -66,7 +62,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     : messageOf(language, "archive.guideTitle", {
         title: topic?.title ?? "",
       });
-  return topic && groupOfGuide(slug)?.slug === group
+  return topic
     ? localMetadata(guidePath(topic.slug), {
         title: messageOf(language, "meta.page", { title: named }),
         description: topic.fact,
@@ -75,17 +71,16 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function TopicPage(props: Props) {
-  const { group: groupSlug, slug } = await props.params;
-  const group = groupOfGuide(slug);
-  if (!topicOf(slug) || !group || group.slug !== groupSlug) {
+  const { slug } = await props.params;
+  if (!topicOf(slug)) {
     notFound();
   }
   const language = await requireTranslation(guidePath(slug));
   const topic = topicOf(slug, language)!;
+  // Home › Guides › the guide: a group is no step of the way back.
   const trail = [
     { name: messageOf(language, "archive.home"), href: "/" },
     { name: messageOf(language, "archive.statistics"), href: "/guides" },
-    { name: menuText(language, group.title), href: groupPath(group.slug) },
     { name: topic.title },
   ];
   const html = await fillCatalogExamples(

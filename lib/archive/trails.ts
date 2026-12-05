@@ -5,8 +5,6 @@ import {
   databasePath,
   kindPath,
   recordPath,
-  toolGroupOf,
-  toolGroupPath,
   TOOLS_PATH,
 } from "@/lib/archive/paths";
 import type { ToolSlug } from "@/lib/archive/tools";
@@ -69,20 +67,8 @@ function tools(language: Language): PageStep[] {
   ];
 }
 
-// Home › Tools › <group> › <tool>.
+// Home › Tools › <tool>: a group is no step of the way back.
 export function toolTrail(language: Language, slug: ToolSlug): PageStep[] {
-  const group = toolGroupOf(slug);
-  const tool = TOOLS.find((one) => one.slug === slug);
-  return [
-    ...tools(language),
-    ...(group
-      ? [
-          {
-            name: messageOf(language, group.id),
-            href: toolGroupPath(group.slug),
-          },
-        ]
-      : []),
-    { name: messageOf(language, tool?.id ?? "") },
-  ];
+  const tool = TOOLS.find((one) => one.slug === slug)!;
+  return [...tools(language), { name: messageOf(language, tool.id) }];
 }

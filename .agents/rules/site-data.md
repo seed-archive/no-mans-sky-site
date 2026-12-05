@@ -18,9 +18,9 @@ The stack, the principles, forms, localization and Supabase types follow the sha
 
 ## Data
 
-- Paths of guides are built with `guidePath` and `groupPath`, never typed; paths of the Database and the tools with
-  `lib/archive/paths.ts` (`databasePath`, `kindPath`, `recordPath`, `toolGroupPath`, `toolPath`), which also makes
-  the Markdown's short links long (`longArchiveLinks`).
+- Paths of guides are built with `guidePath`, never typed; paths of the Database and the tools with
+  `lib/archive/paths.ts` (`databasePath`, `kindPath`, `recordPath`, `toolPath`), which also makes
+  the Markdown's short Database links long (`longArchiveLinks`).
 - Statistics numbers print only through `lib/archive/statistics-format.ts`. A galaxy in a table goes through
   `GalaxyLink`; a new galaxy on a page needs a line in `lib/archive/galaxies.ts`.
 - Every table of numbers gets a chart, in `lib/archive/statistics-charts.ts`, on the server, from `rawTableOf`, drawn by

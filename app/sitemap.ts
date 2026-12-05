@@ -1,25 +1,18 @@
 import type { MetadataRoute } from "next";
 
-import statisticsMenu from "@/lib/archive/statistics-menu.json";
 import { FEED_KINDS, type Kind, STATION_BUILDING } from "@/lib/archive/kinds";
 import {
   databasePath,
   kindPath,
   recordPath,
-  toolGroupPath,
   TOOLS_PATH,
   toolPath,
 } from "@/lib/archive/paths";
-import { TOOL_GROUPS, TOOLS } from "@/lib/archive/tools";
+import { TOOLS } from "@/lib/archive/tools";
 import { indexable } from "@/lib/i18n/indexing";
 import { TOPICS } from "@/lib/archive/statistics";
 import { createArchiveClient } from "@/lib/db/supabase.server";
-import {
-  groupPath,
-  guidePath,
-  QUESTS_PATH,
-  questPath,
-} from "@/lib/archive/guides";
+import { guidePath, QUESTS_PATH, questPath } from "@/lib/archive/guides";
 import { QUESTS } from "@/lib/archive/quests";
 import { localPath } from "@/lib/i18n/languages";
 import { translationsOf } from "@/lib/i18n/translations";
@@ -123,29 +116,21 @@ async function pages(base: string): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.6,
     },
-    // The tools: their own page, each group's, and every tool.
-    ...[
-      TOOLS_PATH,
-      ...TOOL_GROUPS.map((group) => toolGroupPath(group.slug)),
-      ...TOOLS.map((tool) => toolPath(tool.slug)),
-    ].map((path) => ({
-      url: `${base}${path}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
+    // The tools: their own page and every tool.
+    ...[TOOLS_PATH, ...TOOLS.map((tool) => toolPath(tool.slug))].map(
+      (path) => ({
+        url: `${base}${path}`,
+        lastModified: new Date(),
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      }),
+    ),
     {
       url: `${base}/guides`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.6,
     },
-    ...statisticsMenu.map((group) => ({
-      url: `${base}${groupPath(group.slug)}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
-    })),
     ...TOPICS.map((topic) => ({
       url: `${base}${guidePath(topic.slug)}`,
       lastModified: new Date(),

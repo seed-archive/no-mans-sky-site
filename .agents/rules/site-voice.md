@@ -20,7 +20,7 @@ that answers no part of that question does not belong on the site.
 - Each page opens with its question in bold, in the words a player types, and answers it in the same line. The sections
   back the answer up, biggest point first.
 - A guide's `<title>` is `<title> in No Man's Sky — Seed Archive`, or its question for the pages worth the most
-  (`TITLES` in `app/guides/[group]/[slug]/page.tsx`); a group's is `<group> guides for No Man's Sky — Seed Archive`.
+  (`QUESTION_TITLES` in `app/[lang]/guides/[slug]/page.tsx`). A group has no page and so no title.
   A guide's description is its `fact`. A tool's `<title>` names No Man's Sky and the thing found.
 - The game's name stands once a page, in its `<title>`. The bold question, the headings, and the `fact` of a guide or
   a quest do not repeat it (the owner, 2026-11-11; `docs/seo.md`, "The game's name").
@@ -54,9 +54,8 @@ that answers no part of that question does not belong on the site.
 The rules of links are the portal's `docs/seo.md`. Here besides:
 
 - A galaxy's name links to its page; in a sentence, only the first Euclid of a page links.
-- A link to a guide is the short `/guides/<slug>`; the site makes it long.
-- A link to a database list or record is the short `/<kind>/<id>`; a link to a tool the short `/tools/<slug>`; the
-  site makes them long (`/database/<kind>/<id>`, `/tools/<group>/<slug>`).
+- A link to a guide is `/guides/<slug>`, to a tool `/tools/<slug>`: the page's own address.
+- A link to a database list or record is the short `/<kind>/<id>`; the site makes it long (`/database/<kind>/<id>`).
 
 ## Words
 

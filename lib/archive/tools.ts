@@ -1,9 +1,10 @@
 // The tools in groups, as the header's Tools menu and /tools show them (the
 // owner, 2026-11-24: grouped as the guides are), in the order a player looks
 // for them: ships first, then rating a find, the recipes, and the planets.
-// Each group is a level of the address, /tools/<group>/<tool>, with a page of
-// its own; its slug is short, stable and English (the owner, 2026-11-24). The
-// paths are built in `paths.ts`.
+// A group is a divider of the menu only: no page, no segment in a tool's
+// address, /tools/<tool> (the owner, 2026-12-06). Its slug names its line,
+// `menuLine.toolGroup.<slug>`, and the old addresses that held it. The paths are
+// built in `paths.ts`.
 export const TOOL_GROUPS = [
   {
     slug: "ships",
@@ -40,14 +41,9 @@ export const TOOL_GROUPS = [
   },
 ] as const;
 
-export type ToolGroup = (typeof TOOL_GROUPS)[number];
+export type ToolSlug = (typeof TOOL_GROUPS)[number]["tools"][number]["slug"];
 
-export type ToolGroupSlug = ToolGroup["slug"];
-
-export type ToolSlug = ToolGroup["tools"][number]["slug"];
-
-// Every tool with its group, in the groups' order: the footer and the
-// redirects.
+// Every tool, in the groups' order: the footer, the sitemap and the redirects.
 export const TOOLS = TOOL_GROUPS.flatMap((group) =>
-  group.tools.map((tool) => ({ ...tool, group: group.slug })),
+  group.tools.map((tool) => tool),
 );
