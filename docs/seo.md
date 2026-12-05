@@ -39,8 +39,10 @@ group leads straight to the first of the next. A guide's breadcrumb is Home › 
 guide. The text of the pages keeps short `/guides/<slug>` links, and `longGuideLinks` in `lib/archive/guides.ts` makes
 them long when a page is read, so a guide moved to another group needs no edit of the text; code builds the paths with
 `guidePath` and `groupPath`. `next.config.ts` redirects every old `/guides/<slug>` and `/statistics/<slug>` to the long
-path, from the menu file, except `galaxies`, `systems`, and `freighters`: there a group and its first guide share a
-word, so the short path is now the group's page, which links to the guide.
+path, from the menu file, except `systems` and `freighters`: there a group and its first guide share a word, so the
+short path is the group's page, which links to the guide. `galaxies` shares a word too, but its old short path goes to
+the guide (`GUIDE_OVER_GROUP`): it carries the searches for galaxy types, which the guide answers and the group's page
+does not. The group's page keeps its address with a language; `test/redirects.test.ts` holds both.
 
 **Quests** (the owner, 2026-11-08) is a section of its own beside the Guides, the Catalog, and the Tools, not a group of the guides menu: its index `/quests` lists each quest with its `fact`, as a group page does, and each quest stands at `/quests/<slug>` (breadcrumb Home › Quests › quest). It has a header item between Guides and Tools whose arrow opens the quests, an item in the phone drawer, a footer column, and its rows in the sitemap. Its pages stay off the guides menu and their trail: no guide leads into one, and battle-moves still leads back to `/about`. The No Man's Sky generator writes them into `statistics.json` beside the guides, listed under `quests`, so a quest is drawn as a guide is (`TopicScreen`, `{{name}}`, `<!-- widget:KEY -->`); its text is `content/en/quests/<slug>.md`. The paths are `QUESTS_PATH` and `questPath` in `lib/archive/guides.ts`, the pages `QUESTS` in `lib/archive/quests.ts`. Its first page is `puzzles`, the right answer to every puzzle of a building: the number sequences in one table by their numbers, the questions in words in another by their text. The second, `farming` (2026-11-14), is not a quest: the farm plants, what a harvest sells for, and how much to plant; it stands here as the owner placed it, beside the base quests.
 
