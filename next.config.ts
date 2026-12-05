@@ -5,8 +5,8 @@ import path from "node:path";
 import type { NextConfig } from "next";
 
 import { KINDS } from "./lib/archive/kinds";
-import { DATABASE_PATH, toolPath } from "./lib/archive/paths";
-import { TOOLS } from "./lib/archive/tools";
+import { DATABASE_PATH, TOOLS_PATH, toolPath } from "./lib/archive/paths";
+import { TOOL_GROUPS, TOOLS } from "./lib/archive/tools";
 import { DEFAULT_LANGUAGE, LANGUAGES } from "./lib/i18n/languages";
 import { BASE_PATH, LEGACY_HOST } from "./lib/site";
 
@@ -33,9 +33,42 @@ const LANGUAGE_PATTERN = LANGUAGES.join("|");
 // The game's name once more after the prefix, as outside links write it.
 const STRAY = "no-man(?:'|%27)s-sky|no-mans-sky";
 
-// The paths that name a language and moved on 2026-11-24 (the owner): the
-// catalog went under /database, and each tool under its group. The language
-// stays.
+// A group of the guides or the tools became a divider of the menu only on
+// 2026-12-06 (the owner, seed-archive/seed-archive#105): a page left its
+// group's segment, /guides/<group>/<slug> to /guides/<slug> and
+// /tools/<group>/<tool> to /tools/<tool>, and a group's own page went to its
+// section's index. Where a group and a guide share a word (galaxies, systems,
+// freighters) the address is the guide's page now, so it moves nowhere. The
+// paths carry no language; the callers add it.
+function groupMoves(): Move[] {
+  const pages = new Set(
+    MENU.flatMap((group) => group.pages.map((p) => p.slug)),
+  );
+  const guideGroups = MENU.map((group) => group.slug);
+  const toolGroups = TOOL_GROUPS.map((group) => group.slug);
+  return [
+    {
+      source: `/guides/:group(${guideGroups.join("|")})/:slug`,
+      destination: "/guides/:slug",
+    },
+    {
+      source: `/guides/:group(${guideGroups.filter((slug) => !pages.has(slug)).join("|")})`,
+      destination: "/guides",
+    },
+    {
+      source: `${TOOLS_PATH}/:group(${toolGroups.join("|")})/:slug`,
+      destination: `${TOOLS_PATH}/:slug`,
+    },
+    {
+      source: `${TOOLS_PATH}/:group(${toolGroups.join("|")})`,
+      destination: TOOLS_PATH,
+    },
+  ];
+}
+
+// The paths that name a language and moved since 2026-11-24 (the owner): the
+// catalog went under /database, a tool under /tools, and the groups' pages
+// above. The language stays.
 function languageMoves(): Move[] {
   return [
     // A list and a record apart: an empty `:rest*` would leave a trailing slash,
@@ -48,10 +81,6 @@ function languageMoves(): Move[] {
       source: `/:lang(${LANGUAGE_PATTERN})/:kind(${KIND_PATTERN})/:rest+`,
       destination: `/:lang${DATABASE_PATH}/:kind/:rest+`,
     },
-    ...TOOLS.map((tool) => ({
-      source: `/:lang(${LANGUAGE_PATTERN})/tools/${tool.slug}`,
-      destination: `/:lang${toolPath(tool.slug)}`,
-    })),
     // The living frigates became the organic frigates, the site's word for
     // them, on 2026-11-24 (the owner): every old address of the tool.
     ...OLD_FRIGATE_PATHS.map((old) => ({
@@ -61,6 +90,12 @@ function languageMoves(): Move[] {
     ...OLD_REFINER_PATHS.map((old) => ({
       source: `/:lang(${LANGUAGE_PATTERN})${old}`,
       destination: `/:lang${toolPath(CRAFTING_TOOL)}`,
+    })),
+    // Last, so an old tool path above that holds a group goes straight to its
+    // tool.
+    ...groupMoves().map(({ source, destination }) => ({
+      source: `/:lang(${LANGUAGE_PATTERN})${source}`,
+      destination: `/:lang${destination}`,
     })),
   ];
 }
@@ -82,24 +117,10 @@ const OLD_REFINER_PATHS = [
 ];
 
 // The old paths without a language, each to its page now, inside this section.
-// Statistics became Guides on 2026-11-03, and each guide moved under its group
-// on 2026-11-05: /guides/<slug> to /guides/<group>/<slug>. Where a group and a
-// guide share a word (systems, freighters) the short path is now the group's own
-// page and leads to the guide from there. Galaxies is the exception: its old
-// short path carries the searches for galaxy types, which the guide answers and
-// the group's page does not, so it goes to the guide (the owner, 2026-12-05,
-// seed-archive/seed-archive#94); the group's page keeps its address with a
-// language.
-const GUIDE_OVER_GROUP = ["galaxies"];
-
+// Statistics became Guides on 2026-11-03; a guide's page, /guides/<slug>, needs
+// no move of its own.
 function guideMoves(): Move[] {
-  const long = (slug: string) => {
-    const group = MENU.find((one) =>
-      one.pages.some((page) => page.slug === slug),
-    );
-    return group ? `/guides/${group.slug}/${slug}` : "/guides";
-  };
-  const groups = new Set(MENU.map((group) => group.slug));
+  const long = (slug: string) => `/guides/${slug}`;
   const guides = MENU.flatMap((group) => group.pages.map((page) => page.slug));
   return [
     { source: "/statistics", destination: "/guides" },
@@ -127,14 +148,11 @@ function guideMoves(): Move[] {
     // a header holds four questions, and farming answers "what pays best").
     { source: "/quests/farming", destination: long("farming") },
     // The tools moved under /tools on 2026-11-16 (the owner: a tool's address
-    // and trail name its section, as a guide's and a quest's do), and under
-    // their group on 2026-11-24.
-    ...TOOLS.flatMap((tool) =>
-      [`/${tool.slug}`, `/tools/${tool.slug}`].map((source) => ({
-        source,
-        destination: toolPath(tool.slug),
-      })),
-    ),
+    // and trail name its section, as a guide's and a quest's do).
+    ...TOOLS.map((tool) => ({
+      source: `/${tool.slug}`,
+      destination: toolPath(tool.slug),
+    })),
     ...OLD_FRIGATE_PATHS.map((source) => ({
       source,
       destination: toolPath(FRIGATE_TOOL),
@@ -157,9 +175,8 @@ function guideMoves(): Move[] {
       source: `/statistics/${slug}`,
       destination: long(slug),
     })),
-    ...guides
-      .filter((slug) => !groups.has(slug) || GUIDE_OVER_GROUP.includes(slug))
-      .map((slug) => ({ source: `/guides/${slug}`, destination: long(slug) })),
+    // Last, so an old path above that holds a group goes straight to its page.
+    ...groupMoves(),
   ];
 }
 
@@ -337,7 +354,6 @@ export default withSentryConfig(nextConfig, {
   project: process.env.SENTRY_PROJECT,
   authToken: process.env.SENTRY_AUTH_TOKEN,
   widenClientFileUpload: true,
-  tunnelRoute: "/monitoring",
   webpack: {
     automaticVercelMonitors: false,
   },

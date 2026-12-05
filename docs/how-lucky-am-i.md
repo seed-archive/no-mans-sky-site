@@ -1,11 +1,11 @@
 # How lucky am I
 
-The tool at `/tools/finds/how-lucky-am-i` scores one multitool or one claimed ship from 0 to 100 against the items
+The tool at `/tools/how-lucky-am-i` scores one multitool or one claimed ship from 0 to 100 against the items
 the game gives of its type and class.
 
 ## Pages and parts
 
-- `app/[lang]/tools/finds/how-lucky-am-i/page.tsx`: the page; its text is `content/<language>/how-lucky-am-i.md`,
+- `app/[lang]/tools/how-lucky-am-i/page.tsx`: the page; its text is `content/<language>/how-lucky-am-i.md`,
   and the form stands at the Markdown's `calculator` widget.
 - `components/archive/LuckCalculator.tsx`: four tabs, `multitool`, `staff`, `ship`, `interceptor`, each its own
   form in React Hook Form: the type (a tool's body or a ship's hull), the class, the supercharged slots on the

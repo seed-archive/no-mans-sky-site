@@ -60,7 +60,7 @@ describe.each(LANGUAGES)("%s", (language) => {
 const GUIDES = menu.flatMap((group) =>
   group.pages.map((page) => ({
     slug: page.slug,
-    path: `/guides/${group.slug}/${page.slug}`,
+    path: `/guides/${page.slug}`,
   })),
 );
 

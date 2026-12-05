@@ -6,6 +6,8 @@ import {
   replayIntegration,
 } from "@sentry/nextjs";
 
+import { BASE_PATH } from "@/lib/site";
+
 // Sentry runs on the production deploy alone, never locally or on a preview (the
 // owner, 2026-11-15; .claude/rules/architecture.md, "Sentry: production only").
 const dsn =
@@ -16,6 +18,8 @@ const dsn =
 if (dsn) {
   init({
     dsn,
+    // app/monitoring/route.ts, under the section's prefix.
+    tunnel: `${BASE_PATH}/monitoring`,
     integrations: [
       replayIntegration(),
       feedbackIntegration({ colorScheme: "system" }),
