@@ -4,7 +4,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import nextConfig from "../next.config";
 import menu from "../lib/archive/statistics-menu.json";
-import { TOOL_GROUPS } from "../lib/archive/tools";
 import { BASE_PATH, LEGACY_HOST } from "../lib/site";
 
 // A group of the guides or the tools is a divider only (seed-archive/seed-archive#105): every old address of a page
@@ -58,12 +57,37 @@ function hop(list: Redirect[], path: string, host?: string) {
   return undefined;
 }
 
+// The groups the addresses held when they lost them, the fixture of the old addresses: the guides' groups as the menu
+// had them then (Exosuit and Exocraft apart, joined since in the menu alone), and the tools' four groups.
+const OLD_GUIDE_GROUP: Record<string, string> = {
+  "exosuit-modules": "exosuit",
+};
 const GUIDE_PAGES = menu.flatMap((group) =>
-  group.pages.map((page) => ({ group: group.slug, slug: page.slug })),
+  group.pages.map((page) => ({
+    group:
+      group.slug === "exosuit-and-exocraft"
+        ? (OLD_GUIDE_GROUP[page.slug] ?? "exocraft")
+        : group.slug,
+    slug: page.slug,
+  })),
 );
+const OLD_GUIDE_GROUPS = [...new Set(GUIDE_PAGES.map((page) => page.group))];
 const PAGE_SLUGS = new Set(GUIDE_PAGES.map((page) => page.slug));
-const TOOL_PAGES = TOOL_GROUPS.flatMap((group) =>
-  group.tools.map((tool) => ({ group: group.slug, slug: tool.slug })),
+const OLD_TOOLS: Record<string, string[]> = {
+  ships: [
+    "interceptor-finder",
+    "capital-freighter-finder",
+    "freighter-finder",
+    "living-ship-finder",
+    "organic-frigate-finder",
+    "starship-finder",
+  ],
+  finds: ["how-lucky-am-i"],
+  recipes: ["crafting-recipes", "cooking-recipes"],
+  planets: ["planet-globe"],
+};
+const TOOL_PAGES = Object.entries(OLD_TOOLS).flatMap(([group, slugs]) =>
+  slugs.map((slug) => ({ group, slug })),
 );
 
 afterEach(() => {
@@ -124,31 +148,25 @@ describe("a guide under its group", () => {
 });
 
 describe("a group's own page", () => {
-  const plain = menu.filter((group) => !PAGE_SLUGS.has(group.slug));
-  const shared = menu.filter((group) => PAGE_SLUGS.has(group.slug));
+  const plain = OLD_GUIDE_GROUPS.filter((slug) => !PAGE_SLUGS.has(slug));
+  const shared = OLD_GUIDE_GROUPS.filter((slug) => PAGE_SLUGS.has(slug));
 
-  it.each(plain)(
-    "/de/guides/$slug leads to the guides' index",
-    async ({ slug }) => {
-      const list = await redirects();
-      const first = hop(list, `${BASE_PATH}/de/guides/${slug}`);
-      expect(first).toEqual({ to: `${BASE_PATH}/de/guides`, permanent: true });
-    },
-  );
+  it.each(plain)("/de/guides/%s leads to the guides' index", async (slug) => {
+    const list = await redirects();
+    const first = hop(list, `${BASE_PATH}/de/guides/${slug}`);
+    expect(first).toEqual({ to: `${BASE_PATH}/de/guides`, permanent: true });
+  });
 
   // Galaxies, systems, freighters: the guide of the same word wins the address.
-  it.each(shared)(
-    "/en/guides/$slug stays the guide's page",
-    async ({ slug }) => {
-      const list = await redirects();
-      const first = hop(list, `${BASE_PATH}/en/guides/${slug}`);
-      expect(first).toEqual(undefined);
-    },
-  );
+  it.each(shared)("/en/guides/%s stays the guide's page", async (slug) => {
+    const list = await redirects();
+    const first = hop(list, `${BASE_PATH}/en/guides/${slug}`);
+    expect(first).toEqual(undefined);
+  });
 
-  it.each(TOOL_GROUPS)(
-    "/es/tools/$slug leads to the tools' index",
-    async ({ slug }) => {
+  it.each(Object.keys(OLD_TOOLS))(
+    "/es/tools/%s leads to the tools' index",
+    async (slug) => {
       const list = await redirects();
       const first = hop(list, `${BASE_PATH}/es/tools/${slug}`);
       expect(first).toEqual({ to: `${BASE_PATH}/es/tools`, permanent: true });

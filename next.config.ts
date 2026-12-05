@@ -6,7 +6,7 @@ import type { NextConfig } from "next";
 
 import { KINDS } from "./lib/archive/kinds";
 import { DATABASE_PATH, TOOLS_PATH, toolPath } from "./lib/archive/paths";
-import { TOOL_GROUPS, TOOLS } from "./lib/archive/tools";
+import { TOOLS } from "./lib/archive/tools";
 import { DEFAULT_LANGUAGE, LANGUAGES } from "./lib/i18n/languages";
 import { BASE_PATH, LEGACY_HOST } from "./lib/site";
 
@@ -39,28 +39,43 @@ const STRAY = "no-man(?:'|%27)s-sky|no-mans-sky";
 // /tools/<group>/<tool> to /tools/<tool>, and a group's own page went to its
 // section's index. Where a group and a guide share a word (galaxies, systems,
 // freighters) the address is the guide's page now, so it moves nowhere. The
-// paths carry no language; the callers add it.
+// paths carry no language; the callers add it. The groups are those the
+// addresses held then, fixed here: the menu's groups change without moving a
+// page.
+const OLD_GUIDE_GROUPS = [
+  "galaxies",
+  "systems",
+  "stations",
+  "planets",
+  "multitools",
+  "ships",
+  "freighters",
+  "exosuit",
+  "exocraft",
+  "creatures",
+  "crafting",
+];
+const OLD_TOOL_GROUPS = ["ships", "finds", "recipes", "planets"];
+
 function groupMoves(): Move[] {
   const pages = new Set(
     MENU.flatMap((group) => group.pages.map((p) => p.slug)),
   );
-  const guideGroups = MENU.map((group) => group.slug);
-  const toolGroups = TOOL_GROUPS.map((group) => group.slug);
   return [
     {
-      source: `/guides/:group(${guideGroups.join("|")})/:slug`,
+      source: `/guides/:group(${OLD_GUIDE_GROUPS.join("|")})/:slug`,
       destination: "/guides/:slug",
     },
     {
-      source: `/guides/:group(${guideGroups.filter((slug) => !pages.has(slug)).join("|")})`,
+      source: `/guides/:group(${OLD_GUIDE_GROUPS.filter((slug) => !pages.has(slug)).join("|")})`,
       destination: "/guides",
     },
     {
-      source: `${TOOLS_PATH}/:group(${toolGroups.join("|")})/:slug`,
+      source: `${TOOLS_PATH}/:group(${OLD_TOOL_GROUPS.join("|")})/:slug`,
       destination: `${TOOLS_PATH}/:slug`,
     },
     {
-      source: `${TOOLS_PATH}/:group(${toolGroups.join("|")})`,
+      source: `${TOOLS_PATH}/:group(${OLD_TOOL_GROUPS.join("|")})`,
       destination: TOOLS_PATH,
     },
   ];

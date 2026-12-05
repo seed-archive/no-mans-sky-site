@@ -157,10 +157,6 @@
     "tools": "Herramientas",
     "guideTitle": "{title} en No Man's Sky",
     "questTitle": "{title}: cómo empezar, todos los pasos y las recompensas en No Man's Sky",
-    "toolsShips": "Constructores de naves",
-    "toolsFinds": "Tus hallazgos",
-    "toolsRecipes": "Fórmulas",
-    "toolsPlanets": "Planetas",
     "interceptorFinder": "Interceptores centinela",
     "capitalFreighterFinder": "Cargueros capitales",
     "freighterFinder": "Cargueros normales",
@@ -543,13 +539,13 @@
     "database": "Cada hallazgo al que llevan las guías, con los sistemas estelares, los planetas y las galaxias que lo contienen.",
     "guides": "Dónde buscar el mejor objeto, de lo más grande a lo más pequeño: qué galaxia, qué sistema, qué planeta y qué multiherramientas, naves y criaturas puede tener.",
     "quests": "Qué da cada misión y cómo superarla, desde las respuestas de los acertijos hasta las cadenas de la historia principal.",
-    "tools": "Dale a una herramienta lo que sabes, y te devuelve el resto: la forma que puede tomar una nave, qué suerte tiene un hallazgo o qué necesita una fórmula.",
-    "toolGroup": {
-      "ships": "Monta una nave con cada pieza que el juego puede darle, y ve cada forma que puede tomar su tipo.",
-      "finds": "Puntúa lo que encontraste frente a todo lo que el juego podría haberte dado.",
-      "recipes": "Lo que fabrican las refinerías, el procesador de nutrientes y la fabricación a mano, y lo que necesita cada fórmula.",
-      "planets": "Un planeta de la base de datos para girar, con cada hallazgo marcado donde está."
-    }
+    "tools": "Dale a una herramienta lo que sabes, y te devuelve el resto: la forma que puede tomar una nave, qué suerte tiene un hallazgo o qué necesita una fórmula."
+  },
+  "menuGroup": {
+    "story": "Historia",
+    "base": "Base e investigación",
+    "sideStories": "Historias secundarias",
+    "expeditions": "Expediciones y acertijos"
   },
   "affinity": {
     "tropical": "Tropical",

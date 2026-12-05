@@ -14,8 +14,13 @@ import { messageOf } from "../lib/i18n/messages";
 // above it (a word of the name may still stand inside the sentence).
 const MOST_CHARACTERS = 160;
 
+// Every entry with a page, a section's groups included: a group is a divider, its pages are entries.
 function entries(items: MenuItem[]): MenuItem[] {
-  return items.flatMap((item) => [item, ...entries(item.children ?? [])]);
+  return items.flatMap((item) => [
+    item,
+    ...entries(item.children ?? []),
+    ...entries((item.groups ?? []).flatMap((group) => group.children)),
+  ]);
 }
 
 function lineOf(language: (typeof LANGUAGES)[number], item: MenuItem): string {

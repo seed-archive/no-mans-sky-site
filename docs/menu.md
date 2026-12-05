@@ -9,20 +9,29 @@ structure and the styles are `@seed-archive/ui/menu`'s; this section gives only 
 language (`localPath`). A section and a page have one; a group is a divider only (the portal's `docs/seo.md`, A group
 is a divider only): a `MenuGroup` in the section's `groups`, with a label and its pages but no `href`, no index page
 and no step in a trail. A page's address is its section and its slug, `/guides/<slug>`, `/tools/<tool>`, so page slugs
-are unique within a section across its groups (`test/menu-slugs.test.ts`).
+are unique within a section across its groups.
+
+**Groups by meaning, all or none** (the portal's `docs/seo.md`): a section is split only where its pages fall into
+kinds a player tells apart, never to break up a long list; then every page is in a group, with at least two groups
+and none of one page.
 
 | Section | Its index | Under it |
 |---|---|---|
-| Database | `/database` | each list of `PAGE_KINDS` (`children`) |
-| Guides | `/guides` | each group of `statistics-menu.json` (`groups`), its guides under it |
-| Quests | `/quests` | each quest of `statistics.json` → `quests` (`children`) |
-| Tools | `/tools` | each group of `TOOL_GROUPS` (`groups`), its tools under it |
+| Database | `/database` | each list of `PAGE_KINDS`, one list: kinds of record, never split |
+| Guides | `/guides` | the groups of `statistics-menu.json` by item, written by the No Man's Sky generator |
+| Quests | `/quests` | `QUEST_GROUPS`: Story, Base and research, Side stories, Expeditions and puzzles |
+| Tools | `/tools` | `TOOLS`, one list |
 
-- **Labels** are the page's language: messages of `lib/i18n/<language>.json`, and for the guides and quests the
-  catalogue's titles (`menuText`, `pageTopic`).
+The quests are grouped by who sets them: the main story; the base computer and the base's specialists; the side
+stories a place or a find starts; the reference pages, which are no quests. The tools stay one list: their kinds
+(ship builders, recipes, a find's rating, the planet) include kinds of one page, which no group may be.
+`test/menu.test.ts` holds the rule, unique slugs, and that every quest, list and tool stands in the menu once, so a
+quest the generator adds fails until a group names it.
+
+- **Labels** are the page's language: messages of `lib/i18n/<language>.json` (a group's under `menuGroup.*`), and for
+  the guides and quests the catalogue's titles (`menuText`, `pageTopic`).
 - **Lines** (`line`, a message id) are the sentences an index shows, `<link>` around the words that name the page:
-  - a section's own sentence, the lead of its index: `menuLine.<section>`;
-  - a tool group's sentence under its heading on `/tools`: `menuLine.toolGroup.<group>`; a guide group has none;
+  - a section's own sentence, the lead of its index: `menuLine.<section>`; a group has none;
   - a list of the Database: `kindLine.<kind>`; a tool: `toolLine.<tool>`;
   - a guide or a quest: `line: "menuLine.page"` with `lineValues: { fact }`, the page's `fact` from the catalogue
     (`pageTopic`), drawn under the page's name, so the index and the page's description share one sentence.
@@ -54,8 +63,10 @@ A page's own trail is Home › its section › the page: a guide's in its page, 
 
 The old addresses of a group, `/guides/<group>/<slug>`, `/guides/<group>`, `/tools/<group>/<tool>` and
 `/tools/<group>`, answer 308 in one hop to the page or the section's index, the language kept (`groupMoves` in
-`next.config.ts`, `test/redirects.test.ts`). A group whose slug is also a guide's (`galaxies`, `systems`,
-`freighters`) leads nowhere: `/guides/<slug>` is that guide.
+`next.config.ts`, `test/redirects.test.ts`). The groups they name are the ones the addresses held,
+`OLD_GUIDE_GROUPS` and `OLD_TOOL_GROUPS`, fixed apart from the menu: a group renamed or joined in the menu moves no
+address. A group whose slug is also a guide's (`galaxies`, `systems`, `freighters`) leads nowhere: `/guides/<slug>` is
+that guide.
 
 A page added to the menu appears in the header, the drawer and its index at once; a new line needs its message in all
 four languages (`npm test` fails on one missing).
