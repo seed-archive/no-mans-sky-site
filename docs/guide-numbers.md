@@ -20,6 +20,10 @@ The recipe trees carry the whole recipe book (`docs/recipes.md`), so the screen 
 (`LazyDishList`, `LazyLoopList`, a `next/dynamic` in a client file beside each): only a page that draws them
 loads them, still rendered on the server. A server component's own dynamic import splits no code in this Next.js.
 
+`test/client-boundary.test.ts` follows every page's and layout's static imports and fails when a page or layout is
+a client component, when a client module reaches `statistics.json` or a file of `lib/i18n/`, or when a page other
+than the two recipe pages reaches `recipes.json` through a client module.
+
 ## How a number prints
 
 `printNumber(kind, value, style)` in `lib/archive/statistics-format.ts` is the one place a number becomes text:
