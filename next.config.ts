@@ -84,8 +84,14 @@ const OLD_REFINER_PATHS = [
 // The old paths without a language, each to its page now, inside this section.
 // Statistics became Guides on 2026-11-03, and each guide moved under its group
 // on 2026-11-05: /guides/<slug> to /guides/<group>/<slug>. Where a group and a
-// guide share a word (galaxies, systems, freighters) the short path is now the
-// group's own page and leads to the guide from there.
+// guide share a word (systems, freighters) the short path is now the group's own
+// page and leads to the guide from there. Galaxies is the exception: its old
+// short path carries the searches for galaxy types, which the guide answers and
+// the group's page does not, so it goes to the guide (the owner, 2026-12-05,
+// seed-archive/seed-archive#94); the group's page keeps its address with a
+// language.
+const GUIDE_OVER_GROUP = ["galaxies"];
+
 function guideMoves(): Move[] {
   const long = (slug: string) => {
     const group = MENU.find((one) =>
@@ -152,7 +158,7 @@ function guideMoves(): Move[] {
       destination: long(slug),
     })),
     ...guides
-      .filter((slug) => !groups.has(slug))
+      .filter((slug) => !groups.has(slug) || GUIDE_OVER_GROUP.includes(slug))
       .map((slug) => ({ source: `/guides/${slug}`, destination: long(slug) })),
   ];
 }
