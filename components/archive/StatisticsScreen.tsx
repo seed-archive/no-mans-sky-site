@@ -157,22 +157,14 @@ const PICTURES: Record<string, ReactNode> = {
 };
 
 function widgetOf(table: StatTable, spec: ChartSpec | undefined) {
-  if (table.dishes && table.texts) {
+  if (table.dishes && table.book) {
     return (
-      <LazyDishList
-        dishes={table.dishes}
-        note={table.note}
-        texts={table.texts}
-      />
+      <LazyDishList dishes={table.dishes} note={table.note} book={table.book} />
     );
   }
-  if (table.trees && table.texts) {
+  if (table.trees && table.book) {
     return (
-      <LazyLoopList
-        groups={table.trees}
-        note={table.note}
-        texts={table.texts}
-      />
+      <LazyLoopList groups={table.trees} note={table.note} book={table.book} />
     );
   }
   return spec ? (

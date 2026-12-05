@@ -2,6 +2,8 @@
   "archive": {
     "crafting": {
       "amount": "{unit, select, kg {{n} кг} kgs {{n} кг/с} nutrition {{n} сытости} other {×{n}}}",
+      "failed": "Не удалось загрузить рецепты. Попробуйте позже.",
+      "loading": "Загружаем рецепты",
       "oneOf": "Одно из",
       "short": "Кратко",
       "full": "Полностью",
@@ -713,13 +715,8 @@
     "count": "{count, plural, one {# рецепт} few {# рецепта} many {# рецептов} other {# рецепта}}",
     "ingredients": "Ингредиенты",
     "result": "Предмет",
-    "madeFrom": "Из чего делается",
-    "assembly": "Шаги сборки",
-    "usedIn": "Где используется",
     "showMade": "Показать эти рецепты",
     "showUsed": "Показать рецепты с ним",
-    "more": "и ещё {count}",
-    "close": "Закрыть",
     "needs": "Для этих ингредиентов нужен очиститель «{refiner}» или больше."
   },
   "languageNotice": {

@@ -2,6 +2,8 @@
   "archive": {
     "crafting": {
       "amount": "{unit, select, kg {{n} kg} kgs {{n} kg/s} nutrition {{n} nutrition} other {×{n}}}",
+      "failed": "The recipes could not be loaded. Try again later.",
+      "loading": "Loading the recipes",
       "oneOf": "One of",
       "short": "Short",
       "full": "Full",
@@ -713,13 +715,8 @@
     "count": "{count, plural, one {# recipe} other {# recipes}}",
     "ingredients": "Ingredients",
     "result": "Item",
-    "madeFrom": "Made from",
-    "assembly": "Assembly steps",
-    "usedIn": "Used in",
     "showMade": "Show these recipes",
     "showUsed": "Show recipes with it",
-    "more": "and {count} more",
-    "close": "Close",
     "needs": "These ingredients need a {refiner} Refiner or a larger one."
   },
   "languageNotice": {

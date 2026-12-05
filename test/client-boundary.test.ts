@@ -14,18 +14,6 @@ const STATISTICS = "lib/archive/statistics.json";
 const RECIPES = "lib/archive/recipes.json";
 const CATALOGUES = "lib/i18n/";
 
-// The pages that draw the recipe book in the browser and so carry
-// `recipes.json` (`docs/recipes.md`): the filter and the cards compute with all
-// of it. The guides draw recipe trees only through the lazy wrappers.
-const RECIPE_PAGES = [
-  "app/[lang]/tools/cooking-recipes/page.tsx",
-  "app/[lang]/tools/crafting-recipes/page.tsx",
-];
-
-// The one module that imports `recipes.json` for the browser; the comment
-// above its import says why.
-const RECIPE_READER = "lib/crafting.ts";
-
 describe("pages and layouts", () => {
   it.each(ENTRIES)("%s is a server component", (entry) => {
     const client = isClient(entry);
@@ -41,9 +29,11 @@ describe("data the browser receives", () => {
     expect(sent.filter((file) => file.endsWith(".json"))).toEqual([]);
   });
 
-  it.each(ENTRIES)("%s sends the recipe book only if it draws it", (entry) => {
-    const sent = browserModules(entry).has(RECIPES);
-    expect(sent).toBe(RECIPE_PAGES.includes(entry));
+  // The recipe book stays on the server: a page and the endpoints send slices
+  // of it (the portal's docs/crafting.md, The data), dynamic imports included.
+  it.each(ENTRIES)("%s never sends the recipe book", (entry) => {
+    const sent = browserModules(entry, true).has(RECIPES);
+    expect(sent).toBe(false);
   });
 
   // A client module imports a whole data file only where the browser computes
@@ -62,14 +52,5 @@ describe("data the browser receives", () => {
         .map(({ line }) => `${file}: ${line}`);
     });
     expect(silent).toEqual([]);
-  });
-
-  it("says why at the one browser import of the recipe book", () => {
-    const lines = source(RECIPE_READER).split("\n");
-    const at = lines.findIndex((line) =>
-      line.includes('from "@/lib/archive/recipes.json"'),
-    );
-    expect(lines[at - 1]).toMatch(/^\/\/ /);
-    expect(source(RECIPE_READER)).toContain("computes with all of it");
   });
 });

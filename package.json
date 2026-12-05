@@ -18,7 +18,7 @@
     "@seed-archive/globe": "2.9.0",
     "@seed-archive/globe-atmosphere": "0.9.0",
     "@seed-archive/globe-tiles": "1.9.0",
-    "@seed-archive/ui": "2.20.0",
+    "@seed-archive/ui": "2.23.0",
     "@sentry/nextjs": "11.13.0",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.119.0",

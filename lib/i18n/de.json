@@ -2,6 +2,8 @@
   "archive": {
     "crafting": {
       "amount": "{unit, select, kg {{n} kg} kgs {{n} kg/s} nutrition {{n} Nährwert} other {×{n}}}",
+      "failed": "Die Rezepte konnten nicht geladen werden. Versuch es später noch einmal.",
+      "loading": "Rezepte werden geladen",
       "oneOf": "Eins von",
       "short": "Kurz",
       "full": "Vollständig",
@@ -713,13 +715,8 @@
     "count": "{count, plural, one {# Rezept} other {# Rezepte}}",
     "ingredients": "Zutaten",
     "result": "Gegenstand",
-    "madeFrom": "Hergestellt aus",
-    "assembly": "Montageschritte",
-    "usedIn": "Verwendet in",
     "showMade": "Diese Rezepte anzeigen",
     "showUsed": "Rezepte damit anzeigen",
-    "more": "und {count} weitere",
-    "close": "Schließen",
     "needs": "Diese Zutaten brauchen eine Raffinerie der Größe „{refiner}“ oder eine größere."
   },
   "languageNotice": {

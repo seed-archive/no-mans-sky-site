@@ -12,10 +12,12 @@ const MISSING_PAGE = "_missing";
 const LANGUAGE_CODE = /^[a-z]{2}$/;
 
 // Paths that are not pages: Next.js's own, the error monitor's tunnel, Vercel's,
-// and every file of public/ (each has an extension).
+// the endpoints (`/api`, whose path names its own language), and every file of
+// public/ (each has an extension).
 function isPage(path: string) {
   return (
-    !/^\/(_next|_vercel|monitoring)(\/|$)/.test(path) && !/\.[^/]+$/.test(path)
+    !/^\/(_next|_vercel|monitoring|api)(\/|$)/.test(path) &&
+    !/\.[^/]+$/.test(path)
   );
 }
 
@@ -82,5 +84,5 @@ function localReferrer(request: NextRequest, response: NextResponse) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|monitoring).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|monitoring|api/).*)"],
 };
