@@ -1,4 +1,5 @@
 import { IntlMessageFormat } from "intl-messageformat";
+import type { Book } from "@seed-archive/ui/crafting";
 
 import { itemNumbers, itemTables } from "@/lib/archive/item-tables";
 import {
@@ -19,7 +20,23 @@ import type { Language } from "@/lib/i18n/languages";
 import { catalogueOf, recipeTexts, resolved } from "@/lib/i18n/statistics";
 import type { DishCard } from "@/components/archive/DishList";
 import type { LoopGroup } from "@/components/archive/LoopList";
-import { STORED, type RecipeTexts } from "@/lib/crafting";
+import type { TreeNode } from "@/components/archive/LoopList/loop";
+import { itemsSlice, STORED, treeSlice } from "@/lib/crafting";
+
+// Every item a loop's trees name, by its id in the recipe book.
+function loopItems(groups: LoopGroup[]): string[] {
+  const walk = (node: TreeNode): string[] => [
+    node.item[3],
+    ...node.parts.flatMap(walk),
+  ];
+  return [
+    ...new Set(
+      groups.flatMap((group) =>
+        group.variants.flatMap((variant) => walk(variant.tree)),
+      ),
+    ),
+  ];
+}
 
 // Each dish named by a table, in the page's language, with what it raises; the
 // page draws its whole recipe from the book.
@@ -59,8 +76,9 @@ export type StatTable = {
   trees?: LoopGroup[];
   // Dishes drawn with their whole recipe, built here from `recipes.json`.
   dishes?: DishCard[];
-  // The recipe items' texts in the page's language, for a table of trees.
-  texts?: RecipeTexts;
+  // The slice of the recipe book a table of trees reads, in the page's
+  // language: the dishes' whole trees, a loop's items.
+  book?: Book;
 };
 
 export type Topic = { slug: string; title: string; fact: string };
@@ -151,7 +169,8 @@ function printed(table: RawTable, language: Language): StatTable {
     ...(dishes
       ? { dishes: dishCards(dishes, recipeTexts(language).names) }
       : {}),
-    ...(trees || dishes ? { texts: recipeTexts(language) } : {}),
+    ...(dishes ? { book: treeSlice(language, dishes) } : {}),
+    ...(trees ? { book: itemsSlice(language, loopItems(trees)) } : {}),
   };
 }
 

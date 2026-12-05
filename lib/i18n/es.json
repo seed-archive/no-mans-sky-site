@@ -2,6 +2,8 @@
   "archive": {
     "crafting": {
       "amount": "{unit, select, kg {{n} kg} kgs {{n} kg/s} nutrition {{n} de nutrición} other {×{n}}}",
+      "failed": "No se pudieron cargar las fórmulas. Inténtalo más tarde.",
+      "loading": "Cargando las fórmulas",
       "oneOf": "Uno de",
       "short": "Corta",
       "full": "Completa",
@@ -713,13 +715,8 @@
     "count": "{count, plural, one {# fórmula} other {# fórmulas}}",
     "ingredients": "Ingredientes",
     "result": "Objeto",
-    "madeFrom": "Se fabrica con",
-    "assembly": "Pasos de montaje",
-    "usedIn": "Se usa en",
     "showMade": "Mostrar estas fórmulas",
     "showUsed": "Mostrar fórmulas con él",
-    "more": "y {count} más",
-    "close": "Cerrar",
     "needs": "Estos ingredientes necesitan una refinería {refiner} o una más grande."
   },
   "languageNotice": {
