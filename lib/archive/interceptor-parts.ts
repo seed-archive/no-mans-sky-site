@@ -1,3 +1,5 @@
+// The whole files, in the browser: the builder draws every part of its ship,
+// in every look.
 import groups from "@/lib/archive/interceptor-groups.json";
 import looks from "@/lib/archive/interceptor-looks.json";
 import {

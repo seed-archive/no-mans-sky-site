@@ -5,7 +5,10 @@ import type { NestedMessages } from "@seed-archive/ui/localization";
 import type { MenuItem } from "@seed-archive/ui/menu";
 import { Providers as SharedProviders } from "@seed-archive/ui/providers";
 
-import { ArchiveShell } from "@/components/archive/ArchiveShell";
+import {
+  ArchiveShell,
+  type FooterLink,
+} from "@/components/archive/ArchiveShell";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
 import { ReactQueryClientProvider } from "@/components/providers/ReactQueryClientProvider";
 import { getBrowserSupabase } from "@/lib/db/supabase.browser";
@@ -15,10 +18,12 @@ export interface ProvidersProps {
   language: Language;
   messages: NestedMessages;
   menu: MenuItem[];
+  guides: FooterLink[];
+  gameVersion: string;
 }
 
 export const Providers = (props: PropsWithChildren<ProvidersProps>) => {
-  const { children, language, messages, menu } = props;
+  const { children, language, messages, menu, guides, gameVersion } = props;
 
   return (
     <ReactQueryClientProvider>
@@ -29,7 +34,9 @@ export const Providers = (props: PropsWithChildren<ProvidersProps>) => {
         googleClientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID}
       >
         <LanguageProvider language={language}>
-          <ArchiveShell menu={menu}>{children}</ArchiveShell>
+          <ArchiveShell menu={menu} guides={guides} gameVersion={gameVersion}>
+            {children}
+          </ArchiveShell>
         </LanguageProvider>
       </SharedProviders>
     </ReactQueryClientProvider>

@@ -7,11 +7,12 @@ import { SharedAnalytics } from "@seed-archive/ui/analytics";
 
 import { Providers } from "@/components/providers/providers";
 import { LanguageNotice } from "@/components/archive/LanguageNotice";
-import { siteMenu } from "@/lib/archive/menu";
+import game from "@/lib/archive/game.json";
+import { footerGuides, siteMenu } from "@/lib/archive/menu";
 import { messagesOf, noticeTexts } from "@/lib/i18n";
 import { DEFAULT_LANGUAGE, isLanguage, LANGUAGES } from "@/lib/i18n/languages";
 import { messageOf } from "@/lib/i18n/messages";
-import { menuMessages } from "@/lib/i18n/statistics";
+import { pickMessages, SHELL_MESSAGES } from "@/lib/i18n/route-messages";
 import { BASE_PATH, SHARED_ANALYTICS } from "@/lib/site";
 
 const manrope = Manrope({
@@ -64,10 +65,8 @@ export default async function RootLayout(props: LayoutProps<"/[lang]">) {
   if (!isLanguage(lang)) {
     notFound();
   }
-  const messages = {
-    ...(await messagesOf(lang)),
-    ...menuMessages(lang),
-  };
+  // The shell's messages alone; a page adds its own (`PageMessages`).
+  const messages = pickMessages(await messagesOf(lang), SHELL_MESSAGES);
 
   return (
     <html
@@ -77,7 +76,13 @@ export default async function RootLayout(props: LayoutProps<"/[lang]">) {
     >
       <body>
         <InitColorSchemeScript attribute="class" />
-        <Providers language={lang} messages={messages} menu={siteMenu(lang)}>
+        <Providers
+          language={lang}
+          messages={messages}
+          menu={siteMenu(lang)}
+          guides={footerGuides(lang)}
+          gameVersion={game.gameVersion}
+        >
           {children}
           <LanguageNotice texts={await noticeTexts()} />
         </Providers>

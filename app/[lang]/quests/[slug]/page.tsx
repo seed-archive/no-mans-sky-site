@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { TopicScreen } from "@/components/archive/StatisticsScreen";
 import { StructuredData } from "@/components/archive/StructuredData";
 import { Trail } from "@/components/archive/Trail";
+import { PageMessages } from "@/components/providers/PageMessages";
 import { readContent } from "@/lib/archive/content";
 import { QUESTS_PATH, questPath } from "@/lib/archive/guides";
 import { QUESTS, questOf } from "@/lib/archive/quests";
@@ -70,7 +71,7 @@ export default async function QuestPage(props: Props) {
   ];
   const html = await readContent(`quests/${quest.slug}`);
   return (
-    <>
+    <PageMessages route="/quests/[slug]">
       <StructuredData
         data={articleData(quest.title, quest.fact, await localHref(path))}
       />
@@ -80,6 +81,6 @@ export default async function QuestPage(props: Props) {
         tables={tablesOf(quest.slug, language)}
         charts={chartsOf(quest.slug, language)}
       />
-    </>
+    </PageMessages>
   );
 }

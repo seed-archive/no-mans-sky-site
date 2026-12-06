@@ -16,13 +16,13 @@ server component, draws the tables and hands the client `Article` drawn widgets.
 are client components of their own: a chart's switch (`ChartBlock`), a ship's render, and the recipe trees.
 
 Every guide and quest shares one route, so a client component the screen imports statically loads on all of them.
-The recipe trees carry the whole recipe book (`docs/recipes.md`), so the screen imports them lazily
-(`LazyDishList`, `LazyLoopList`, a `next/dynamic` in a client file beside each): only a page that draws them
-loads them, still rendered on the server. A server component's own dynamic import splits no code in this Next.js.
+The recipe trees read a slice of the recipe book the server builds for the table (`book`, `docs/recipes.md`), and
+their code loads lazily (`LazyDishList`, `LazyLoopList`, a `next/dynamic` in a client file beside each): only a page
+that draws them loads them, still rendered on the server. A server component's own dynamic import splits no code in
+this Next.js.
 
 `test/client-boundary.test.ts` follows every page's and layout's static imports and fails when a page or layout is
-a client component, when a client module reaches `statistics.json` or a file of `lib/i18n/`, or when a page other
-than the two recipe pages reaches `recipes.json` through a client module.
+a client component, or when a client module reaches `statistics.json`, a file of `lib/i18n/`, or `recipes.json`.
 
 ## How a number prints
 

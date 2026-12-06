@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
+// The quests read the guides' data, which builds recipe slices on the server;
+// Next.js resolves `server-only` itself, so a test in Node stands it in.
+vi.mock("server-only", () => ({}));
 import { questOf, questsIn } from "../lib/archive/quests";
 import type { Language } from "../lib/i18n/languages";
 

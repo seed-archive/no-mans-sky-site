@@ -1,3 +1,6 @@
+// The whole file, in the browser too: the luck calculator rates any type and
+// class a visitor picks against all of it, so the browser computes with all of
+// it.
 import values from "@/lib/archive/item-values.json";
 
 // The raw values of tools and ships. The stat and upgrade tables of Statistics and

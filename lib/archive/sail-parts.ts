@@ -1,3 +1,4 @@
+// The whole file, in the browser: the builder draws every part of its ship.
 import groups from "@/lib/archive/sail-groups.json";
 import type { PartGroup } from "@/lib/archive/builder/parts";
 import type { ShipModule } from "@/lib/archive/builder/ship";

@@ -1,3 +1,4 @@
+// The whole files, in the browser: the builder draws every part of its ship.
 import groups from "@/lib/archive/shuttle-groups.json";
 import ids from "@/lib/archive/shuttle-ids.json";
 import type { PartGroup } from "@/lib/archive/builder/parts";

@@ -1,5 +1,7 @@
 import { IntlMessageFormat } from "intl-messageformat";
 
+// The whole file, in the browser: `/about` draws its funnel and tables from
+// nearly every number of it, so the browser computes with all of it.
 import stats from "@/lib/archive/about-stats.json";
 import { galaxyHref } from "@/lib/archive/galaxies";
 import { type Language, localPath } from "@/lib/i18n/languages";

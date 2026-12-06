@@ -1,4 +1,5 @@
 import { LikesScreen } from "@/components/archive/LikesScreen";
+import { PageMessages } from "@/components/providers/PageMessages";
 import { parseCatalogQuery } from "@/lib/archive/query";
 import { requireTranslation } from "@/lib/i18n/page";
 
@@ -12,5 +13,9 @@ export default async function LikesPage(props: {
     ["tool", "creature", "ship"],
     await props.searchParams,
   );
-  return <LikesScreen query={query} />;
+  return (
+    <PageMessages route="/likes">
+      <LikesScreen query={query} />
+    </PageMessages>
+  );
 }

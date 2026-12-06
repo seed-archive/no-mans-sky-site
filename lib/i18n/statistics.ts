@@ -1,5 +1,3 @@
-import menu from "@/lib/archive/statistics-menu.json";
-
 import { groupTexts } from "./catalogue-groups";
 import de from "./statistics/de.json";
 import en from "./statistics/en.json";
@@ -89,17 +87,4 @@ export function recipeTexts(language: Language): RecipeTexts {
 // A text of the guides menu (a group's or a guide's title) on the server.
 export function menuText(language: Language, key: string) {
   return catalogueOf(language)[key] ?? ENGLISH[key] ?? key;
-}
-
-// The texts of the guides menu in a language, as messages: the client's menus
-// read them through react-intl, so the catalogue itself never reaches a browser.
-export function menuMessages(language: Language) {
-  const catalogue = catalogueOf(language);
-  const keys = menu.flatMap((group) => [
-    group.title,
-    ...group.pages.map((page) => page.title),
-  ]);
-  return Object.fromEntries(
-    keys.map((key) => [key, catalogue[key] ?? ENGLISH[key] ?? key]),
-  );
 }

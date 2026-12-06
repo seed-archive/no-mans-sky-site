@@ -1,5 +1,6 @@
 import { RegularFreighterFinder } from "@/components/archive/RegularFreighterFinder";
 import { Trail } from "@/components/archive/Trail";
+import { PageMessages } from "@/components/providers/PageMessages";
 import { readContent } from "@/lib/archive/content";
 import { toolPath } from "@/lib/archive/paths";
 import { toolTrail } from "@/lib/archive/trails";
@@ -15,9 +16,9 @@ export function generateMetadata() {
 export default async function FreighterFinderPage() {
   const language = await requireTranslation(PATH);
   return (
-    <>
+    <PageMessages route={PATH}>
       <Trail steps={toolTrail(language, SLUG)} />
       <RegularFreighterFinder html={await readContent("freighter-finder")} />
-    </>
+    </PageMessages>
   );
 }

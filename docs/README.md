@@ -6,3 +6,4 @@
 - [how-lucky-am-i.md](how-lucky-am-i.md): the luck calculator, its address, and the link from a tool or ship record.
 - [quests.md](quests.md): the Quests section, its pages and how a quest is read in a page's language.
 - [recipes.md](recipes.md): the three recipe pages, an item's home, and the recipe trees of the Crafting guides.
+- [client-data.md](client-data.md): which data files and messages reach the browser and why, and the tests that hold it.
