@@ -72,8 +72,7 @@
     "test": "vitest run",
     "supabase:generate": "supabase gen types --lang=typescript --local > ./lib/db/supabase.types.ts",
     "supabase:login": "supabase login",
-    "supabase:logout": "supabase logout",
-    "builder:check": "npx -y tsx scripts/builder-check.ts"
+    "supabase:logout": "supabase logout"
   },
   "version": "1.0.0"
 }
