@@ -1,13 +1,12 @@
 import type { MetadataRoute } from "next";
 
 import { LANGUAGES } from "@/lib/i18n/languages";
-import { BASE_PATH } from "@/lib/site";
+import { BASE_PATH, siteUrl } from "@/lib/site";
 
 // Served at /no-mans-sky/robots.txt; the domain's /robots.txt redirects here
 // (next.config.ts). Its rules name paths from the root of the domain.
 export default function robots(): MetadataRoute.Robots {
-  const base =
-    process.env.NEXT_PUBLIC_BASE_URL ?? `http://localhost:5010${BASE_PATH}`;
+  const base = siteUrl();
 
   return {
     rules: {

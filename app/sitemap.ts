@@ -16,6 +16,7 @@ import { guidePath, QUESTS_PATH, questPath } from "@/lib/archive/guides";
 import { QUESTS } from "@/lib/archive/quests";
 import { localPath } from "@/lib/i18n/languages";
 import { translationsOf } from "@/lib/i18n/translations";
+import { siteUrl } from "@/lib/site";
 
 const BATCH = 1000;
 // The showcase star's galaxy stays off the map: a reader finds it, Google does not.
@@ -98,7 +99,7 @@ function inLanguages(
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:5010";
+  const base = siteUrl();
   return inLanguages(base, await pages(base));
 }
 
