@@ -12,7 +12,9 @@ import { isLanguage, LANGUAGES } from "@/lib/i18n/languages";
 // the CDN.
 
 export const dynamic = "force-static";
-export const dynamicParams = false;
+// An address no file has reaches the handler, which answers 404: with
+// `dynamicParams = false` Next.js answered it with a 308 to a page path (#186).
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return stationParams().flatMap((params) =>
