@@ -35,7 +35,7 @@ by the coordinator on a release.
 Checks before a pull request, all of them green:
 
 ```bash
-npx tsc --noEmit
+./node_modules/.bin/tsc --noEmit
 npm run lint
 npm test
 npm run build
@@ -46,8 +46,8 @@ Run:
 ```bash
 cp .env.sample .env.local      # the one local environment; fill it in (test/env-sample.test.ts keeps the sample whole)
 npm run dev                    # the site on localhost:5010/no-mans-sky
-npx supabase start             # the local database, Docker stack supabase_*_no-mans-sky-site
-npx supabase migration up --local
+./node_modules/.bin/supabase start   # the local database, Docker stack supabase_*_no-mans-sky-site
+./node_modules/.bin/supabase migration up --local
 npm run supabase:generate      # types from the local database
 ```
 

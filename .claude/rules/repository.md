@@ -8,7 +8,7 @@
   `db reset --linked`, `migration list --linked`, or `link`. The remote changes only through a migration, the owner's
   commit, and CI. The local database (the Docker stack `supabase_*_no-mans-sky-site`) is free to use; production is checked
   over HTTP.
-- A schema change is a new migration in `supabase/migrations`, applied locally with `npx supabase migration up --local`,
+- A schema change is a new migration in `supabase/migrations`, applied locally with `./node_modules/.bin/supabase migration up --local`,
   then the types are generated again. A migration that ran on production stays as it is.
 - The database stays small: it holds only what the site shows. Nothing the generator can give again (seeds, derived
   values) is stored, a short list of values is a checked enum, and a count that a query can give is not kept.

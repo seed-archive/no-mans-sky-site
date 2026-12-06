@@ -126,6 +126,20 @@ describe("a bench's endpoint", () => {
     expect(response.status).toEqual(404);
   });
 
+  // With `dynamicParams = false` an unknown address never reached the handler:
+  // Next.js answered it with a 308 to a page path (#186).
+  it("lets an unknown address reach the handler's own 404", () => {
+    const routes = [stationRoute.dynamicParams, itemRoute.dynamicParams];
+    expect(routes).toEqual([true, true]);
+  });
+
+  it("answers 404 for an item no card exists for", async () => {
+    const response = await itemRoute.GET(new Request("http://site"), {
+      params: Promise.resolve({ id: "NOT_AN_ITEM", lang: "en" }),
+    });
+    expect(response.status).toEqual(404);
+  });
+
   it("is a static file for every page, bench and language", () => {
     const params = stationRoute.generateStaticParams();
     const expected = Object.entries(RECIPE_PAGES).flatMap(([page, benches]) =>

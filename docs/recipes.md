@@ -49,8 +49,8 @@ The portal's `docs/crafting.md`, The data: the page never carries the whole book
   - `GET /no-mans-sky/api/recipes/<page>/<bench>/<lang>` (`app/api/recipes/[page]/[station]/[lang]/route.ts`): the
     bench's slice (`benchSlice`, the package's `stationSlice`): its recipes and only the items and sheet they name.
     `<page>` is `crafting-recipes` or `cooking-recipes`, `<bench>` a bench's address (`portable-refiner`,
-    `medium-refiner`, `large-refiner`, `by-hand`, `nutrient-processor`); only these files exist (`dynamicParams = false`), and an unknown address is not served
-    (it answers 308 to a page path today, #186);
+    `medium-refiner`, `large-refiner`, `by-hand`, `nutrient-processor`); an address no file has reaches the handler (`dynamicParams = true`), which answers 404,
+    as it does for a bench of another page, an unknown item or language;
   - `GET /no-mans-sky/api/recipes/item/<id>/<lang>` (`app/api/recipes/item/[id]/[lang]/route.ts`): an item card's
     slice (`itemSlice`, the package's `cardSlice`): the item's whole tree, its first `CARD_ROWS` (12) makers and
     users, and `more: { makers, users }` with the counts left.
